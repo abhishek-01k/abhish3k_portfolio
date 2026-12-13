@@ -1,0 +1,6 @@
+# Fit fix report
+1. `Fit` (now `src/components/fit.tsx`) renders text at the REV D size, measures its real width with a ResizeObserver, and scales it down only when it would overflow; stat rows share one size through a `group`.
+2. At 1440px every `Fit` is at its design size: About facts 44px, win cards 34px, timeline names 36 and stats 46, LinkedIn posts 56, Instagram trio 44, funnel steps 40, Push Chain metrics 76. The one exception is the pipeline words at 29.5px (design 32, REV D 27), because "Transcript" sets the size for that row.
+3. At 390px they are at their mobile sizes (facts 30, wins 24, posts 40, Instagram 29, timeline 32 and 36); only "Bangalore" shrinks, to 28.5px, and "2.4s → under 300ms" to 26.5px.
+4. `npm run typecheck`, `npm run lint`, `npm run build` and `npm run check:overflow` pass (also at 1920, 1100, 900, 700, 600, 480, 360 and 320). I compared screenshots of About, Work, Journey and Wins at 1440 and 390 with REV D; the screenshots were taken with reduced motion on.
+5. Open: before JavaScript runs, text uses an estimate and can be slightly off for one frame; win cards are 34px, a little above REV D's 30px. Committed locally, not pushed; the site is running at http://localhost:3008.
