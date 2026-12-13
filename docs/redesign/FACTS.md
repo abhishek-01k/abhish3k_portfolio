@@ -35,6 +35,16 @@ Ramenfi 1,000+ MAU · indexer 2.4s → under 300ms, 70% fewer API calls · explo
 | Instagram launch reel | sources disagree: 20k, 97k, 100k+ views | CONFIRM, placeholder until then |
 | Instagram followers, Threads | unknown | placeholder |
 
+
+## Instagram (@why_singh_why), scoreboard data as of 6 Dec 2026
+| Fact | Value | Status |
+|---|---|---|
+| Total reel views | 1M+ across 59 reels (1,025,057) | locked (scoreboard.csv) |
+| Follows from reels | 8,000+ (8,084) | locked |
+| Top reel | 162k views (Krish Naik course reel) | locked |
+| CourseIt launch reel | 138k views, 2,539 follows (posted 3 Nov 2026) | locked; replaces the 20k / 97k / 100k+ conflict |
+| Followers | about 6,900 (6,933 around 4 Dec 2026) | CONFIRM current count; show as 6,900+ |
+
 ## Other
 10x hackathon winner incl. BNB Chain and Circle ProDev; ETH SEA finalist; B.Tech DTU. Email abhishek@triggerfy.xyz. Omni Tutor, FluxDev (fluxdev.live), Farfield as in the frames.
 
