@@ -44,31 +44,53 @@ export const NAV = [
  *   nothing in production.
  */
 export const CONFIRM = {
-  /** Latest known (admin, 8 Dec). When shown it replaces the "biggest day" stat. */
-  courseitLearnersToday: {
-    show: false,
-    value: "7,200+",
-    label: "learners today",
-  },
-  /** Resume-only on LinkedIn. Set show to true once he wants them public. */
-  triggerfyUsage: {
-    show: false,
-    stats: [
-      { value: "23,000+", label: "DMs sent" },
-      { value: "14,000+", label: "contacts captured" },
-      { value: "6,700+", label: "link clicks" },
-    ],
-  },
   /** 960 on 27 Nov 2026. Update to the current count. */
   linkedinFollowers: { show: true, value: 960, label: "LinkedIn followers" },
-  /** About 6,900 around 4 Dec 2026. Update to the current count. */
-  instagramFollowers: "6,900+",
+  /** 7,574 on 13 Dec 2026 (Triggerfy dashboard). Update to the current count. */
+  instagramFollowers: "7,500+",
   /** Not in FACTS.md. Change once he confirms his title at Triggerfy. */
   triggerfyRole: "Builder",
   threadsFollowers: null as string | null,
 }
 
 export type Stat = { value: string; label: string }
+
+/**
+ * Admin numbers, from the "Admin numbers" section of docs/redesign/FACTS.md
+ * (13 Dec 2026). Update a value here and every page follows.
+ * A `null` value hides that stat: never guess a number.
+ */
+export const STATS = {
+  courseit: {
+    learners: { value: "7,600+", label: "learners" },
+    courses: { value: "420+", label: "courses built" },
+    hoursOfVideo: { value: "2,600+", label: "hours of video" },
+    quizQuestions: { value: "39,000+", label: "quiz questions" },
+    /** Not in FACTS.md yet. */
+    dailyPlanUsers: { value: null, label: "daily-plan users" },
+    creatorsCovered: { value: "245+", label: "creators covered" },
+    biggestDay: { value: "1,219", label: "learners, biggest day" },
+    enrollments: { value: "5,900+", label: "enrollments" },
+    hoursLearned: { value: "950+", label: "hours learned" },
+    activeLearners: { value: "4,500+", label: "active, last 30 days" },
+  },
+  triggerfy: {
+    dmsSent: { value: "23,000+", label: "DMs sent" },
+    contactsCaptured: { value: "14,000+", label: "contacts captured" },
+    linkClicks: { value: "6,700+", label: "link clicks" },
+    commentsReplied: { value: "14,000+", label: "comments replied" },
+    creators: { value: "20+", label: "creators" },
+    liveAutomations: { value: "70+", label: "live automations" },
+  },
+} satisfies Record<
+  string,
+  Record<string, { value: string | null; label: string }>
+>
+
+/** Keeps only the stats that have a value. */
+export const shownStats = (
+  stats: { value: string | null; label: string }[]
+): Stat[] => stats.filter((stat): stat is Stat => stat.value !== null)
 
 /** Images live in public/brand. Screenshots keep their own colours. */
 export type Shot = { src: string; alt: string; caption: string; source: string }
@@ -167,16 +189,12 @@ export const COURSEIT = {
     ],
   },
   counter: { value: 5000, suffix: "+", label: "learners in 2 weeks" },
-  stats: [
-    { value: "420+", label: "courses" },
-    { value: "39,000+", label: "quiz questions" },
-    CONFIRM.courseitLearnersToday.show
-      ? {
-          value: CONFIRM.courseitLearnersToday.value,
-          label: CONFIRM.courseitLearnersToday.label,
-        }
-      : { value: "1,219", label: "learners, biggest day" },
-  ] satisfies Stat[],
+  /** Under the counter in the story. */
+  stats: shownStats([
+    STATS.courseit.courses,
+    STATS.courseit.quizQuestions,
+    STATS.courseit.biggestDay,
+  ]),
   pipeline: {
     title: "Under the hood",
     line: ["one link in,", "one course out"],
@@ -275,9 +293,6 @@ export const TRIGGERFY = {
   ] satisfies Shot[],
   steps: ["Comment", "DM", "Click", "CRM"],
   stack: ["Fastify", "PostgreSQL", "Next.js", "Gemini"],
-  stats: (CONFIRM.triggerfyUsage.show
-    ? CONFIRM.triggerfyUsage.stats
-    : []) satisfies Stat[],
 }
 
 export const JOURNEY = {

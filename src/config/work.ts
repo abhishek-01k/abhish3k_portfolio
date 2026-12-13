@@ -7,10 +7,15 @@ import type { BrandName } from "@/src/components/icons"
 import {
   COURSEIT,
   PUSH_CHAIN,
+  shownStats,
+  STATS,
   TRIGGERFY,
   type Shot,
   type Stat,
 } from "@/src/config/constants"
+
+const CI = STATS.courseit
+const TF = STATS.triggerfy
 
 export type WorkBlock = {
   title: string
@@ -58,14 +63,21 @@ export const WORKS: Work[] = [
     href: COURSEIT.href,
     site: COURSEIT.site,
     hero: COURSEIT.shots[0],
-    tileStat: { value: "5,000+", label: "learners in 2 weeks" },
-    numbers: [
-      { value: "5,000+", label: "learners in 2 weeks" },
-      { value: "420+", label: "courses" },
-      { value: "39,000+", label: "quiz questions" },
-      { value: "99%", label: "build success" },
-    ],
-    more: [],
+    tileStat: shownStats([CI.learners])[0] ?? null,
+    numbers: shownStats([
+      CI.learners,
+      CI.courses,
+      CI.hoursOfVideo,
+      CI.quizQuestions,
+    ]),
+    more: shownStats([
+      CI.biggestDay,
+      CI.creatorsCovered,
+      CI.dailyPlanUsers,
+      CI.enrollments,
+      CI.hoursLearned,
+      CI.activeLearners,
+    ]),
     blocks: [
       {
         title: "From a link to a course",
@@ -120,9 +132,14 @@ export const WORKS: Work[] = [
     href: TRIGGERFY.href,
     site: TRIGGERFY.site,
     hero: TRIGGERFY.shots[0],
-    tileStat: null,
-    numbers: [],
-    more: [],
+    tileStat: shownStats([TF.dmsSent])[0] ?? null,
+    numbers: shownStats([
+      TF.dmsSent,
+      TF.contactsCaptured,
+      TF.linkClicks,
+      TF.commentsReplied,
+    ]),
+    more: shownStats([TF.creators, TF.liveAutomations]),
     blocks: [
       {
         title: "Connected to Instagram",

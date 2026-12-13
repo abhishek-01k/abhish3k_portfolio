@@ -50,3 +50,31 @@ Ramenfi 1,000+ MAU · indexer 2.4s → under 300ms, 70% fewer API calls · explo
 
 ## Remove from the current site
 "Full-stack engineer at Push Chain" (present tense), TreeHacks / ETHGlobal Paris / ETHGlobal NY / Tavastra seed achievements, picsum images, the Gmail address, the two unverified testimonials (keep them out until confirmed).
+
+## Admin numbers (read by Claude from the live admin panels, 13 Dec 2026)
+Abhishek asked to use these publicly (13 Dec 2026). Show them as rounded "N+" values. Do **not** show revenue, paying counts, retention %, or any learner's name.
+
+**CourseIt** (courseit.xyz/admin, since launch)
+| Stat | Exact | Show as |
+|---|---|---|
+| Learners | 7,689 signed up (7,681 opened) | 7,600+ |
+| Courses built | 422, by 355 learners | 420+ |
+| Enrollments | 5,944 | 5,900+ |
+| Hours learned | 950h | 950+ hours |
+| Lessons watched to 80% | 5,291 | 5,200+ |
+| Quiz answers | 11,822 (68% right) | 11,000+ |
+| Active learners, last 30 days | 4,540 | 4,500+ |
+| Biggest day | 1,219 new learners (10 Nov) | keep |
+| Longest learner streak | 27 days | 27-day streak |
+| Community roadmap "Gen AI Engineer Roadmap" | 5 stages, 7 courses, 81 followers | daily plan / roadmap example |
+
+**Triggerfy** (triggerfy.xyz/admin)
+| Stat | Exact | Show as |
+|---|---|---|
+| DMs sent, all time | 23,549 on 4 Dec (resume); 13,763 in the last 30 days | 23,000+ |
+| Live automations | 73 on 8 connected Instagram accounts | 70+ live automations |
+| Creators signed up | 21 | 20+ creators |
+| Peak day | 1,342 DMs (15 Nov) | 1,300+ DMs in a day |
+| Contacts captured, link clicks, comments replied | 14,000+, 6,700+, 14,000+ (resume, 4 Dec) | as is |
+
+**Instagram followers, live:** 7,574 on @why_singh_why (Triggerfy dashboard, 13 Dec 2026). Show as 7,500+. This replaces 6,900+.
