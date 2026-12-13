@@ -1,6 +1,7 @@
 "use client"
 
-import { Dimension, Fig, SectionTitle } from "@/src/components/blueprint"
+import { Dimension, Fig, Fit } from "@/src/components/blueprint"
+import { CaseHeader, Shot } from "@/src/components/media"
 import { Needs } from "@/src/components/needs"
 import { PUSH_CHAIN } from "@/src/config/constants"
 import {
@@ -54,19 +55,31 @@ export const PushGallery = () => {
   return (
     <section
       ref={ref}
+      id={PUSH_CHAIN.id}
       data-nav="#work"
-      className="gallery relative overflow-hidden"
+      className="gallery relative scroll-mt-16 overflow-hidden"
     >
-      <div className="gallery-pin flex flex-col pt-10 pb-10 lg:pt-12">
+      <div className="mx-auto max-w-[1440px] border-t border-ink px-5 pt-11 pb-10 lg:px-16 lg:pt-[72px] lg:pb-16">
+        <CaseHeader {...PUSH_CHAIN} />
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:mt-11 lg:grid-cols-3">
+          {PUSH_CHAIN.shots.map((shot) => (
+            <Shot key={shot.src} {...shot} />
+          ))}
+        </div>
+      </div>
+
+      <div className="gallery-pin flex flex-col pt-8 pb-10 lg:pt-10">
         <div className="mx-auto w-full max-w-[1440px] px-5 lg:px-16">
-          <SectionTitle title={PUSH_CHAIN.name}>
-            {PUSH_CHAIN.role}{" "}
-            <span className="text-blue">{PUSH_CHAIN.years}</span>
-          </SectionTitle>
+          <p className="font-mono text-[13px] font-medium tracking-[0.1em] text-blue uppercase">
+            {PUSH_CHAIN.label} · {PUSH_CHAIN.name}
+          </p>
         </div>
 
-        <div className="gallery-view mt-10 min-h-0 overflow-x-auto pb-3 lg:mt-14">
-          <div className="gallery-track flex w-max gap-5 px-5 lg:gap-8 lg:px-[max(64px,calc(50vw-656px))]">
+        <div className="gallery-view mt-6 min-h-0 overflow-x-auto pb-3 lg:mt-8">
+          <div
+            data-overflow-ok
+            className="gallery-track flex w-max gap-5 px-5 lg:gap-8 lg:px-[max(64px,calc(50vw-656px))]"
+          >
             {PUSH_CHAIN.cards.map((card) => (
               <article
                 key={card.name}
@@ -79,15 +92,12 @@ export const PushGallery = () => {
                   screenshot
                 </Needs>
                 {card.metric ? (
-                  <div
-                    className={
-                      card.dimension
-                        ? "mt-auto pt-4 text-[23px] leading-none font-extrabold tracking-[-0.035em] whitespace-nowrap text-blue sm:text-[34px] lg:text-[47px]"
-                        : "mt-auto pt-4 text-6xl leading-none font-extrabold tracking-[-0.045em] whitespace-nowrap text-blue lg:text-[76px]"
-                    }
-                  >
-                    {card.metric}
-                  </div>
+                  <Fit
+                    value={card.metric}
+                    max={76}
+                    className="mt-auto pt-4"
+                    numClassName="font-extrabold tracking-[-0.045em] text-blue"
+                  />
                 ) : (
                   <Needs className="mt-auto h-16">metric</Needs>
                 )}
@@ -109,7 +119,7 @@ export const PushGallery = () => {
           </div>
         </div>
 
-        <div aria-hidden className="gallery-mq mt-4 lg:mt-6">
+        <div aria-hidden data-overflow-ok className="gallery-mq mt-4 lg:mt-6">
           {[0, 1, 2, 3].map((i) => (
             <span key={i}>
               {PUSH_CHAIN.marquee[0]} <em>{PUSH_CHAIN.marquee[1]}</em>{" "}
@@ -117,7 +127,7 @@ export const PushGallery = () => {
           ))}
         </div>
       </div>
-      <Fig n={4} />
+      <Fig label="02.3" />
     </section>
   )
 }

@@ -23,11 +23,14 @@ export const SITE = {
     { label: "GitHub", href: "https://github.com/abhishek-01k" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/abhishek-01k/" },
     { label: "X", href: "https://x.com/abhish_3k" },
+    { label: "Instagram", href: "https://www.instagram.com/why_singh_why/" },
   ],
 }
 
 export const NAV = [
+  { label: "About", href: "#about" },
   { label: "Work", href: "#work" },
+  { label: "Projects", href: "#projects" },
   { label: "Journey", href: "#journey" },
   { label: "Wins", href: "#wins" },
   { label: "Contact", href: "#contact" },
@@ -56,16 +59,79 @@ export const CONFIRM = {
   },
   /** 960 on 27 Nov 2026. Update to the current count. */
   linkedinFollowers: { show: true, value: 960, label: "LinkedIn followers" },
-  /** Sources disagree (20k, 97k, 100k+). Set a string once confirmed. */
-  instagramReelViews: null as string | null,
-  instagramFollowers: null as string | null,
+  /** About 6,900 around 4 Dec 2026. Update to the current count. */
+  instagramFollowers: "6,900+",
+  /** Not in FACTS.md. Change once he confirms his title at Triggerfy. */
+  triggerfyRole: "Builder",
   threadsFollowers: null as string | null,
 }
 
 export type Stat = { value: string; label: string }
 
+/** Images live in public/brand. Screenshots keep their own colours. */
+export type Shot = { src: string; alt: string; caption: string; source: string }
+
+export const ABOUT = {
+  title: "About",
+  subtitle: "who is behind this",
+  /** Plain text and emphasised runs, in order. */
+  lede: [
+    { text: "I am a software engineer who builds " },
+    { text: "full-stack and AI", em: true },
+    { text: " products. After 4 years at Push Chain, I am now building " },
+    { text: "CourseIt", em: true },
+    { text: " and " },
+    { text: "Triggerfy", em: true },
+    { text: "." },
+  ],
+  facts: [
+    { value: "B.Tech", label: "DTU", icon: "cap" },
+    { value: "4 years", label: "at Push Chain", icon: "clock" },
+    { value: "10x", label: "hackathon winner", icon: "trophy" },
+    { value: "Bangalore", label: "based in", icon: "pin" },
+  ] as const,
+  doTitle: "What I do",
+  does: [
+    { title: "Full-stack", line: "Web apps, from database to interface" },
+    { title: "AI products", line: "LLM pipelines and multi-agent tutors" },
+    { title: "On-chain", line: "DeFi apps, wallets and explorers" },
+  ],
+  stack: [
+    { icon: "nextdotjs", label: "Next.js" },
+    { icon: "typescript", label: "TypeScript" },
+    { icon: "nodedotjs", label: "Node.js" },
+    { icon: "fastify", label: "Fastify" },
+    { icon: "postgresql", label: "PostgreSQL" },
+    { icon: "python", label: "Python" },
+    { icon: "langgraph", label: "LangGraph" },
+    { icon: "googlecloud", label: "GCP" },
+    { icon: "solidity", label: "Solidity" },
+  ] as const,
+}
+
 export const COURSEIT = {
   name: "CourseIt",
+  id: "courseit",
+  label: "02.1 / Work",
+  logo: "/brand/courseit-logo.svg",
+  href: "https://www.courseit.xyz",
+  site: "courseit.xyz",
+  dates: "Oct 2026 to now",
+  line: "Turns any YouTube playlist into a structured course in about a minute.",
+  shots: [
+    {
+      src: "/shots/courseit-home.webp",
+      alt: "CourseIt home page",
+      caption: "FIG. 02.1 A · Home",
+      source: "courseit.xyz",
+    },
+    {
+      src: "/shots/courseit-course.webp",
+      alt: "A CourseIt course page with its daily plan",
+      caption: "FIG. 02.1 B · A course",
+      source: "courseit.xyz",
+    },
+  ] satisfies Shot[],
   role: "Co-founder & Lead Engineer",
   url: "youtube.com/playlist?list=…",
   counter: { value: 5000, suffix: "+", label: "learners in 2 weeks" },
@@ -102,7 +168,32 @@ export const COURSEIT = {
 
 export const PUSH_CHAIN = {
   name: "Push Chain",
-  role: "Software Engineer,",
+  id: "pushchain",
+  label: "02.3 / Work",
+  logo: "/brand/push-chain-logo.svg",
+  dates: "Jul 2022 to Jul 2026",
+  line: "A Web3 communication protocol. I built its exchange, indexer, explorer and wallet.",
+  shots: [
+    {
+      src: "/shots/push-explorer.webp",
+      alt: "Push Chain block explorer",
+      caption: "FIG. 02.3 A · Explorer",
+      source: "screenshot",
+    },
+    {
+      src: "/shots/push-rewards.webp",
+      alt: "Push Chain rewards portal",
+      caption: "FIG. 02.3 B · Rewards",
+      source: "screenshot",
+    },
+    {
+      src: "/shots/push-wallet.webp",
+      alt: "Push Wallet",
+      caption: "FIG. 02.3 C · Wallet",
+      source: "screenshot",
+    },
+  ] satisfies Shot[],
+  role: "Software Engineer",
   years: "4 years",
   marquee: ["Push Chain", "four years"],
   cards: [
@@ -126,7 +217,30 @@ export const PUSH_CHAIN = {
 
 export const TRIGGERFY = {
   name: "Triggerfy",
-  line: "a creator economy platform",
+  id: "triggerfy",
+  label: "02.2 / Work",
+  logo: "/brand/triggerfy-logo.png",
+  /** The live site shows this mark in a circle, zoomed in. */
+  logoRound: true,
+  href: "https://triggerfy.xyz",
+  site: "triggerfy.xyz",
+  role: CONFIRM.triggerfyRole,
+  dates: "Sep 2026 to now",
+  line: "Turns Instagram comments into DMs, contacts and sales.",
+  shots: [
+    {
+      src: "/shots/triggerfy-home.webp",
+      alt: "Triggerfy home page",
+      caption: "FIG. 02.2 A · Home",
+      source: "triggerfy.xyz",
+    },
+    {
+      src: "/shots/triggerfy-features.webp",
+      alt: "Triggerfy features page",
+      caption: "FIG. 02.2 B · Features",
+      source: "triggerfy.xyz",
+    },
+  ] satisfies Shot[],
   steps: ["Comment", "DM", "Click", "CRM"],
   stack: ["Fastify", "PostgreSQL", "Next.js", "Gemini"],
   stats: (CONFIRM.triggerfyUsage.show
@@ -137,54 +251,152 @@ export const TRIGGERFY = {
 export const JOURNEY = {
   title: "Building in public",
   line: "the content journey",
-  axis: "impressions",
-  /** Heights are to scale with impressions. x positions are illustrative. */
-  posts: [
-    { impressions: "86.7k", hook: "YC and EdTech" },
-    { impressions: "54k", hook: "“A stranger paid $19”" },
-    { impressions: "9k", hook: "Sahayak, AI for Bharat" },
-  ],
-  marker: "8 Dec 2026: daily posts",
+  arc: ["Engineer", "Builds in public", "Audience"],
+  linkedin: {
+    name: "LinkedIn",
+    note: "top posts, impressions",
+    axis: "impressions",
+    /** Heights are to scale with impressions. x positions are illustrative. */
+    posts: [
+      { impressions: "86.7k", hook: "YC and EdTech" },
+      { impressions: "54k", hook: "“A stranger paid $19”" },
+      { impressions: "9k", hook: "Sahayak, AI for Bharat" },
+      { impressions: "7.6k", hook: "Claude Code" },
+    ],
+    marker: "8 Dec 2026: daily posts",
+  },
+  instagram: {
+    name: "Instagram",
+    handle: "@why_singh_why",
+    href: "https://www.instagram.com/why_singh_why/",
+    stats: [
+      { value: "1M+", label: "reel views" },
+      { value: "8,000+", label: "follows from reels" },
+      { value: CONFIRM.instagramFollowers, label: "followers" },
+    ] satisfies Stat[],
+    reels: [
+      {
+        views: "138k",
+        title: "CourseIt launch reel",
+        src: "/shots/reel-courseit-launch.webp",
+      },
+      {
+        views: "162k",
+        title: "Krish Naik course reel",
+        src: "/shots/reel-krish-naik.webp",
+      },
+    ],
+  },
 }
 
 export const MORE = {
-  title: "More builds",
+  title: "Projects",
   line: "side projects and hackathon work",
 }
 
-export const PROJECTS = [
-  {
-    name: "Omni Tutor",
-    line: "Multi-agent tutor on LangGraph",
-    href: "https://omnitutor.live/",
-  },
+export const PROJECTS: {
+  name: string
+  line: string
+  href: string
+  thumb: string
+  thumbPosition?: string
+  logo: string | null
+  logoFit?: "contain"
+}[] = [
   {
     name: "FluxDev",
     line: "AI product-building platform",
     href: "https://www.fluxdev.live/",
+    thumb: "/shots/fluxdev-still.webp",
+    logo: null,
+  },
+  {
+    name: "Omni Tutor",
+    line: "Multi-agent tutor on LangGraph",
+    href: "https://omnitutor.live/",
+    thumb: "/shots/omnitutor-still.webp",
+    logo: "/brand/omnitutor-logo.webp",
+    logoFit: "contain",
   },
   {
     name: "Farfield",
     line: "Social commerce for Farcaster",
     href: "https://www.farfield.shop/",
+    thumb: "/brand/farfield-logo.png",
+    thumbPosition: "50% 30%",
+    logo: "/brand/farfield-logo.png",
   },
 ]
 
 export const WINS = {
+  title: "Wins",
   count: "10x",
   line: "hackathon winner",
   cards: [
-    { title: "BNB Chain", tag: "Winner" },
-    { title: "Circle ProDev", tag: "Winner" },
-    { title: "ETH SEA", tag: "Finalist" },
-    { title: "NVIDIA Inception", tag: "Accepted" },
-  ],
+    { title: "BNB Chain", tag: "Winner", icon: "bnbchain" },
+    { title: "Circle ProDev", tag: "Winner", icon: "circle" },
+    { title: "ETH SEA", tag: "Finalist", icon: "ethereum" },
+    { title: "NVIDIA Inception", tag: "Accepted", icon: "nvidia" },
+  ] as const,
   /** Unnamed wins still to confirm. Shown as dashed cards in development only. */
   placeholders: 2,
 }
 
 export const CONTACT = {
+  title: "Contact",
+  subtitle: "one email away",
   lead: "Let's",
   accent: "talk",
   timeLabel: "Bangalore",
+}
+
+/** 02 Work: the experience timeline. Each row links to its case study. */
+export const WORK = {
+  title: "Work",
+  subtitle: "where I have built",
+  rows: [
+    {
+      id: COURSEIT.id,
+      name: COURSEIT.name,
+      logo: COURSEIT.logo,
+      logoRound: false,
+      role: COURSEIT.role,
+      dates: COURSEIT.dates,
+      what: "Turns any YouTube playlist into a structured course with quizzes.",
+      stat: { value: "5,000+", label: "learners in 2 weeks" } as Stat | null,
+      chips: [] as string[],
+      current: true,
+    },
+    {
+      id: TRIGGERFY.id,
+      name: TRIGGERFY.name,
+      logo: TRIGGERFY.logo,
+      logoRound: true,
+      role: TRIGGERFY.role,
+      dates: TRIGGERFY.dates,
+      what: TRIGGERFY.line,
+      stat: (CONFIRM.triggerfyUsage.show
+        ? CONFIRM.triggerfyUsage.stats[0]
+        : null) as Stat | null,
+      chips: TRIGGERFY.stack,
+      current: true,
+    },
+    {
+      id: PUSH_CHAIN.id,
+      name: PUSH_CHAIN.name,
+      logo: PUSH_CHAIN.logo,
+      logoRound: false,
+      role: PUSH_CHAIN.role,
+      dates: PUSH_CHAIN.dates,
+      what: "Web3 communication protocol.",
+      stat: { value: "$16M+", label: "held at peak" } as Stat | null,
+      chips: [] as string[],
+      current: false,
+    },
+  ],
+}
+
+export const FOOTER = {
+  year: "2026",
+  top: "Back to top",
 }

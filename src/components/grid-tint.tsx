@@ -75,6 +75,7 @@ export const GridTint = ({ anchor }: { anchor: string }) => {
     <div
       ref={layer}
       aria-hidden
+      data-overflow-ok
       className="pointer-events-none absolute inset-0 z-0 opacity-0"
     >
       <div ref={cells} className="absolute top-0 left-0">

@@ -1,0 +1,137 @@
+import Image from "next/image"
+
+import { cn, withBasePath } from "@/src/lib/utils"
+
+/** Square product logo in a hairline box. Keeps its own brand colours. */
+export const Logo = ({
+  src,
+  alt = "",
+  fit = "cover",
+  position,
+  round = false,
+  className,
+}: {
+  src: string
+  alt?: string
+  fit?: "cover" | "contain"
+  position?: string
+  round?: boolean
+  className?: string
+}) => (
+  <span
+    // a round logo is the zoomed-in mark cropped by this box, on purpose
+    data-overflow-ok={round ? "" : undefined}
+    className={cn(
+      "relative block size-11 shrink-0 overflow-hidden border border-ink bg-paper",
+      round && "rounded-full",
+      className
+    )}
+  >
+    <Image
+      src={withBasePath(src)}
+      alt={alt}
+      fill
+      sizes="96px"
+      unoptimized={src.endsWith(".svg")}
+      className={cn(
+        fit === "contain" ? "object-contain p-1.5" : "object-cover",
+        round && "scale-150"
+      )}
+      style={position ? { objectPosition: position } : undefined}
+    />
+  </span>
+)
+
+/** A real screenshot in a thin blueprint frame with corner ticks and a FIG caption. */
+export const Shot = ({
+  src,
+  alt,
+  caption,
+  source,
+  position = "top",
+  className,
+}: {
+  src: string
+  alt: string
+  caption: string
+  source: string
+  position?: string
+  className?: string
+}) => (
+  <figure className={cn("card p-2.5", className)}>
+    <div className="relative aspect-[16/10] overflow-hidden border border-ink">
+      <Image
+        src={withBasePath(src)}
+        alt={alt}
+        fill
+        sizes="(min-width: 1024px) 45vw, 92vw"
+        className="object-cover"
+        style={{ objectPosition: position }}
+      />
+    </div>
+    <figcaption className="mt-2 flex justify-between gap-2.5 font-mono text-[10.5px] font-medium tracking-[0.08em] text-ink/70 uppercase">
+      <span>{caption}</span>
+      <span>{source}</span>
+    </figcaption>
+  </figure>
+)
+
+/** Context first: every case study opens with what it is, before any animation. */
+export const CaseHeader = ({
+  label,
+  name,
+  logo,
+  logoRound = false,
+  line,
+  role,
+  dates,
+  href,
+  site,
+}: {
+  label: string
+  name: string
+  logo: string
+  logoRound?: boolean
+  line: string
+  role: string
+  dates: string
+  href?: string
+  site?: string
+}) => (
+  <div>
+    <p className="font-mono text-[13px] font-medium tracking-[0.1em] text-blue uppercase">
+      {label}
+    </p>
+    <div className="mt-4 flex items-center gap-3.5 lg:gap-6">
+      <Logo
+        src={logo}
+        round={logoRound}
+        className="size-12 sm:size-16 lg:size-24"
+      />
+      <h3 className="text-[12.5vw] leading-[0.9] font-extrabold tracking-[-0.05em] sm:text-[88px] lg:text-[132px]">
+        {name}
+      </h3>
+    </div>
+    <p className="mt-4 max-w-[980px] text-[23px] leading-tight font-medium tracking-[-0.02em] lg:mt-[22px] lg:text-[32px]">
+      {line}
+    </p>
+    <p className="mt-5 flex flex-wrap items-center gap-x-3.5 gap-y-2 font-mono text-[12.5px] font-medium text-ink/70 lg:text-sm">
+      <span className="text-ink">{role}</span>
+      <span aria-hidden>·</span>
+      <span>{dates}</span>
+      {href && site ? (
+        <>
+          <span aria-hidden>·</span>
+          <a
+            href={href}
+            target="_blank"
+            rel="noreferrer"
+            className="border-b border-blue text-blue hover:border-deep hover:text-deep"
+          >
+            {site} ↗
+          </a>
+        </>
+      ) : null}
+    </p>
+  </div>
+)

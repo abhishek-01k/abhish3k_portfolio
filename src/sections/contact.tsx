@@ -1,6 +1,7 @@
 "use client"
 
-import { Fig, RolesPill } from "@/src/components/blueprint"
+import { Fig, RolesPill, SectionHeader } from "@/src/components/blueprint"
+import { BrandIcon, type BrandName } from "@/src/components/icons"
 import { LocalTime } from "@/src/components/local-time"
 import { Magnetic } from "@/src/components/motion/magnetic"
 import { Needs } from "@/src/components/needs"
@@ -27,6 +28,13 @@ const scene: Scene = (mm, root) => {
   })
 }
 
+/** simple-icons has no LinkedIn mark, so LinkedIn stays text only. */
+const ICONS: Record<string, BrandName | undefined> = {
+  GitHub: "github",
+  X: "x",
+  Instagram: "instagram",
+}
+
 const Letters = ({ text }: { text: string }) =>
   text.split("").map((ch, i) => (
     <span key={i} className="ch inline-block">
@@ -45,10 +53,16 @@ export const Contact = () => {
       data-nav="#contact"
       className="relative scroll-mt-16 overflow-hidden"
     >
-      <div className="mx-auto flex min-h-[calc(100svh-64px)] max-w-[1440px] flex-col px-5 pt-8 pb-20 lg:px-16 lg:pb-24">
-        <div className="flex justify-end">
-          <RolesPill>{SITE.openTo}</RolesPill>
-        </div>
+      <div className="mx-auto flex min-h-[calc(100svh-64px)] max-w-[1440px] flex-col px-5 pt-16 pb-20 lg:px-16 lg:pt-28 lg:pb-24">
+        <SectionHeader
+          index="06"
+          title={CONTACT.title}
+          subtitle={CONTACT.subtitle}
+        >
+          <RolesPill className="self-center sm:ml-auto">
+            {SITE.openTo}
+          </RolesPill>
+        </SectionHeader>
 
         <h2
           aria-label={`${CONTACT.lead} ${CONTACT.accent}`}
@@ -65,7 +79,7 @@ export const Contact = () => {
           </em>
         </h2>
 
-        <div className="mt-10 flex flex-wrap items-end justify-between gap-8 lg:mt-14">
+        <div className="mt-10 mb-12 flex flex-wrap items-end justify-between gap-8 lg:mt-14 lg:mb-16">
           <Magnetic className="contact-rise inline-block" strength={0.2}>
             <a
               href={`mailto:${SITE.email}`}
@@ -79,18 +93,24 @@ export const Contact = () => {
 
         <div className="contact-rise mt-auto flex flex-wrap items-end justify-between gap-x-10 gap-y-8 border-t border-ink pt-6">
           <ul className="flex flex-wrap gap-x-7 gap-y-3 text-2xl font-semibold tracking-[-0.02em] lg:gap-x-11 lg:text-4xl">
-            {SITE.socials.slice(0, 3).map((social) => (
-              <li key={social.label}>
-                <a
-                  href={social.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-deep"
-                >
-                  {social.label} ↗
-                </a>
-              </li>
-            ))}
+            {SITE.socials.map((social) => {
+              const icon = ICONS[social.label]
+              return (
+                <li key={social.label}>
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-3 hover:text-deep"
+                  >
+                    {icon ? (
+                      <BrandIcon name={icon} className="text-[0.8em]" />
+                    ) : null}
+                    {social.label}
+                  </a>
+                </li>
+              )
+            })}
           </ul>
           <p className="font-mono text-xs text-ink/70 sm:text-right">
             <b className="block font-sans text-3xl leading-none font-bold tracking-[-0.03em] text-ink tabular-nums lg:text-[44px]">
@@ -100,7 +120,7 @@ export const Contact = () => {
           </p>
         </div>
       </div>
-      <Fig n={9} />
+      <Fig label="06" />
     </section>
   )
 }

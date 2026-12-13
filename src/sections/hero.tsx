@@ -1,7 +1,10 @@
 import { Fig, RolesPill } from "@/src/components/blueprint"
 import { GridTint } from "@/src/components/grid-tint"
+import { Logo } from "@/src/components/media"
 import { Magnetic } from "@/src/components/motion/magnetic"
-import { SITE } from "@/src/config/constants"
+import { COURSEIT, PUSH_CHAIN, SITE, TRIGGERFY } from "@/src/config/constants"
+
+const BUILT = [COURSEIT, TRIGGERFY, PUSH_CHAIN]
 
 const Letters = ({ text, from = 0 }: { text: string; from?: number }) =>
   text.split("").map((ch, i) => (
@@ -16,12 +19,16 @@ const Letters = ({ text, from = 0 }: { text: string; from?: number }) =>
 
 /** F1. Name snaps onto the grid, construction circle draws, cells tint under the cursor. */
 export const Hero = () => (
-  <section data-nav="" className="relative isolate overflow-hidden">
+  <section
+    data-nav=""
+    className="relative isolate overflow-hidden border-b border-ink"
+  >
     <GridTint anchor="[data-construction]" />
 
     <svg
       aria-hidden
       data-construction
+      data-overflow-ok
       viewBox="0 0 704 704"
       className="pointer-events-none absolute top-24 -right-24 z-0 size-[400px] sm:size-[560px] lg:top-10 lg:right-[max(-64px,calc(50vw-800px))] lg:size-[704px]"
       fill="none"
@@ -78,12 +85,27 @@ export const Hero = () => (
             {SITE.role}
           </p>
           <p
-            className="hero-rise mt-4 flex items-start gap-2.5 font-mono text-xs font-medium sm:text-[15px]"
+            className="hero-rise mt-4 flex items-center gap-2.5 font-mono text-xs font-medium sm:text-[15px]"
             style={{ "--d": "1.9s" } as React.CSSProperties}
           >
-            <i className="mt-[0.45em] size-[7px] shrink-0 bg-blue" />
+            <Logo src={COURSEIT.logo} className="size-[22px]" />
             {SITE.proof}
           </p>
+          <ul
+            className="hero-rise mt-[18px] flex flex-wrap items-center gap-x-5 gap-y-2.5 font-mono text-xs font-medium text-ink/70"
+            style={{ "--d": "2s" } as React.CSSProperties}
+          >
+            {BUILT.map((item) => (
+              <li key={item.name} className="inline-flex items-center gap-2">
+                <Logo
+                  src={item.logo}
+                  round={"logoRound" in item}
+                  className="size-5"
+                />
+                {item.name}
+              </li>
+            ))}
+          </ul>
         </div>
         <div
           className="hero-rise flex flex-col gap-3 sm:flex-row"
@@ -102,6 +124,6 @@ export const Hero = () => (
         </div>
       </div>
     </div>
-    <Fig n={1} />
+    <Fig label="00" />
   </section>
 )

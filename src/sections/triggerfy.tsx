@@ -2,7 +2,8 @@
 
 import { Fragment } from "react"
 
-import { Fig, SectionTitle, StatBlock } from "@/src/components/blueprint"
+import { Fig, Fit, StatBlock } from "@/src/components/blueprint"
+import { CaseHeader, Shot } from "@/src/components/media"
 import { Needs } from "@/src/components/needs"
 import { TRIGGERFY } from "@/src/config/constants"
 import {
@@ -13,6 +14,8 @@ import {
   useScene,
   type Scene,
 } from "@/src/lib/motion"
+
+const STEP_CHARS = Math.max(...TRIGGERFY.steps.map((s) => s.length))
 
 const Avatar = ({ on = false }: { on?: boolean }) => (
   <span
@@ -117,16 +120,31 @@ export const Triggerfy = () => {
   const ref = useScene(scene)
 
   return (
-    <section ref={ref} data-nav="#work" className="relative">
-      <div className="mx-auto max-w-[1440px] px-5 py-24 lg:px-16 lg:py-32">
-        <SectionTitle title={TRIGGERFY.name}>{TRIGGERFY.line}</SectionTitle>
+    <section
+      ref={ref}
+      id={TRIGGERFY.id}
+      data-nav="#work"
+      className="relative scroll-mt-16"
+    >
+      <div className="mx-auto max-w-[1440px] border-t border-ink px-5 pt-11 pb-24 lg:px-16 lg:pt-[72px] lg:pb-32">
+        <CaseHeader {...TRIGGERFY} />
+        <div className="mt-8 grid gap-5 lg:mt-11 lg:grid-cols-2">
+          {TRIGGERFY.shots.map((shot) => (
+            <Shot key={shot.src} {...shot} />
+          ))}
+        </div>
 
         <div className="funnel mt-12 grid grid-cols-2 gap-4 lg:mt-16 lg:flex lg:gap-0">
           {TRIGGERFY.steps.map((step, i) => (
             <Fragment key={step}>
               <div className="funnel-step card flex h-[220px] min-w-0 flex-col p-4 lg:h-[400px] lg:flex-1 lg:p-[22px]">
-                <h3 className="text-2xl leading-none font-bold tracking-[-0.03em] lg:text-[40px]">
-                  {step}
+                <h3>
+                  <Fit
+                    value={step}
+                    max={40}
+                    chars={STEP_CHARS}
+                    numClassName="font-bold tracking-[-0.03em]"
+                  />
                 </h3>
                 <div
                   aria-hidden
@@ -171,11 +189,10 @@ export const Triggerfy = () => {
             {TRIGGERFY.stats.length ? null : (
               <Needs>usage numbers: confirm they can be public</Needs>
             )}
-            <Needs>role, dates, screenshot</Needs>
           </div>
         </div>
       </div>
-      <Fig n={5} />
+      <Fig label="02.2" />
     </section>
   )
 }

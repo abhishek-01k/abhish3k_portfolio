@@ -5,6 +5,7 @@ import { Fragment } from "react"
 import {
   Dimension,
   Fig,
+  Fit,
   SectionTitle,
   StatBlock,
 } from "@/src/components/blueprint"
@@ -13,6 +14,7 @@ import { COURSEIT } from "@/src/config/constants"
 import { boxIn, MOTION, onEnter, useScene, type Scene } from "@/src/lib/motion"
 
 const P = COURSEIT.pipeline
+const WORD_CHARS = Math.max(...P.steps.map((s) => s.word.length))
 
 const scene: Scene = (mm, root) => {
   mm.add(MOTION, () => {
@@ -73,11 +75,16 @@ export const Pipeline = () => {
                 }
               >
                 <b className="bn">{i + 1}</b>
-                <h3 className="pl-10 text-2xl leading-none font-bold tracking-[-0.025em] lg:pl-0 lg:text-[32px]">
-                  {step.word}
+                <h3 className="min-w-0 flex-1 pl-10 lg:w-full lg:flex-none lg:pl-0">
+                  <Fit
+                    value={step.word}
+                    max={32}
+                    chars={WORD_CHARS}
+                    numClassName="font-bold tracking-[-0.025em]"
+                  />
                 </h3>
                 {step.tool ? (
-                  <span className="ml-auto text-right font-mono text-[11px] leading-snug font-medium text-blue lg:mt-auto lg:ml-0 lg:text-left lg:text-xs">
+                  <span className="ml-auto max-w-[45%] text-right font-mono text-[11px] leading-snug font-medium text-blue lg:mt-auto lg:ml-0 lg:max-w-none lg:text-left lg:text-xs">
                     {step.tool}
                   </span>
                 ) : null}
@@ -110,14 +117,15 @@ export const Pipeline = () => {
               <StatBlock
                 value={P.stat.value}
                 label={P.stat.label}
-                className="[&>b]:text-blue lg:[&>b]:text-[56px]"
+                max={56}
+                numClassName="text-blue"
               />
             </div>
             <Needs>day 2 cause and fix</Needs>
           </div>
         </div>
       </div>
-      <Fig n={3} />
+      <Fig label="02.1" />
     </section>
   )
 }

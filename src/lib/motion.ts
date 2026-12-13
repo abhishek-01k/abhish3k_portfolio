@@ -53,4 +53,20 @@ export const boxIn = (
 export const onEnter = (trigger: Element, start = "top 72%") =>
   gsap.timeline({ scrollTrigger: { trigger, start, once: true } })
 
+/**
+ * Generic entrance: inside every [data-reveal] group, the .rv items
+ * outline then fill, one after another, when the group scrolls in.
+ */
+export const revealScene: Scene = (mm, root) => {
+  mm.add(MOTION, () => {
+    const groups = root.matches("[data-reveal]")
+      ? [root]
+      : Array.from(root.querySelectorAll<HTMLElement>("[data-reveal]"))
+    groups.forEach((group) => {
+      const items = group.querySelectorAll(".rv")
+      if (items.length) boxIn(onEnter(group, "top 82%"), items, 0)
+    })
+  })
+}
+
 export { gsap, ScrollTrigger }

@@ -1,11 +1,7 @@
 "use client"
 
-import {
-  Dimension,
-  Fig,
-  SectionTitle,
-  StatBlock,
-} from "@/src/components/blueprint"
+import { Dimension, Fig, Fit, StatBlock } from "@/src/components/blueprint"
+import { CaseHeader, Shot } from "@/src/components/media"
 import { Needs } from "@/src/components/needs"
 import { COURSEIT } from "@/src/config/constants"
 import {
@@ -19,6 +15,7 @@ import {
 } from "@/src/lib/motion"
 
 const ROWS = ["52%", "64%", "41%", "58%"]
+const STAT_CHARS = Math.max(...COURSEIT.stats.map((s) => s.value.length))
 const fmt = (v: number) =>
   `${Math.round(v).toLocaleString("en-US")}${COURSEIT.counter.suffix}`
 
@@ -134,19 +131,33 @@ export const CourseItStory = () => {
   return (
     <section
       ref={ref}
-      id="work"
+      id={COURSEIT.id}
       data-nav="#work"
       className="story relative scroll-mt-16"
     >
-      <div className="story-pin relative mx-auto flex max-w-[1440px] flex-col px-5 pt-10 pb-12 lg:px-16 lg:pt-12 lg:pb-14">
-        <SectionTitle title={COURSEIT.name}>{COURSEIT.role}</SectionTitle>
+      <div className="mx-auto max-w-[1440px] border-t border-ink px-5 pt-11 pb-10 lg:px-16 lg:pt-[72px] lg:pb-16">
+        <CaseHeader {...COURSEIT} />
+        <div className="mt-8 grid gap-5 lg:mt-11 lg:grid-cols-2">
+          {COURSEIT.shots.map((shot) => (
+            <Shot key={shot.src} {...shot} />
+          ))}
+        </div>
+      </div>
 
-        <div className="story-body relative mt-8 min-h-0 flex-1 lg:mt-10">
-          <div className="story-stage relative grid h-full gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
+      <div className="story-pin relative mx-auto flex max-w-[1440px] flex-col px-5 pt-8 pb-12 lg:px-16 lg:pt-10 lg:pb-14">
+        <p className="font-mono text-[13px] font-medium tracking-[0.1em] text-blue uppercase">
+          {COURSEIT.label} · {COURSEIT.name}
+        </p>
+
+        <div className="story-body relative mt-6 min-h-0 flex-1 lg:mt-8">
+          <div className="story-stage relative grid h-full grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
             <div className="story-left flex min-h-0 flex-col gap-3.5">
               <div className="story-input card flex h-[60px] shrink-0 items-center gap-3 pr-2 pl-4 font-mono text-xs font-medium sm:text-base lg:h-[76px] lg:pr-2.5 lg:pl-5">
                 <span className="yt" aria-hidden />
-                <span className="story-url min-w-0 flex-1 truncate">
+                <span
+                  data-overflow-ok
+                  className="story-url min-w-0 flex-1 truncate"
+                >
                   {COURSEIT.url}
                 </span>
                 <span className="shrink-0 bg-blue px-3 py-3 font-sans text-sm font-semibold text-paper lg:px-[18px] lg:py-[15px] lg:text-base">
@@ -253,9 +264,12 @@ export const CourseItStory = () => {
           </div>
 
           <div className="story-land text-center">
-            <div className="text-[25vw] leading-[0.86] font-extrabold tracking-[-0.055em] text-blue tabular-nums sm:text-[20vw] lg:text-[min(18.2vw,262px,30svh)]">
-              <span className="story-count">{fmt(COURSEIT.counter.value)}</span>
-            </div>
+            <Fit
+              value={fmt(COURSEIT.counter.value)}
+              max={262}
+              cap="30svh"
+              numClassName="story-count font-extrabold tracking-[-0.055em] text-blue tabular-nums"
+            />
             <Dimension className="mx-auto mt-5 w-full max-w-[872px] lg:mt-6" />
             <p className="mt-3 font-serif text-4xl leading-none italic sm:text-5xl lg:text-[62px]">
               {COURSEIT.counter.label}
@@ -263,6 +277,7 @@ export const CourseItStory = () => {
             <div className="mx-auto mt-9 grid max-w-[900px] grid-cols-2 gap-x-5 gap-y-6 border-t border-ink pt-5 text-left sm:grid-cols-3 lg:mt-12">
               {COURSEIT.stats.map((s) => (
                 <StatBlock
+                  chars={STAT_CHARS}
                   key={s.label}
                   value={s.value}
                   label={s.label}
@@ -277,7 +292,7 @@ export const CourseItStory = () => {
           <b />
         </div>
       </div>
-      <Fig n={2} />
+      <Fig label="02.1" />
     </section>
   )
 }
