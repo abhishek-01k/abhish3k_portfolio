@@ -3,6 +3,7 @@ import { NAV } from "@/src/config/constants"
 import { CourseItStory } from "@/src/sections/courseit-story"
 import { Hero } from "@/src/sections/hero"
 import { Pipeline } from "@/src/sections/pipeline"
+import { PushGallery } from "@/src/sections/push-gallery"
 
 export default function Page() {
   return (
@@ -10,6 +11,7 @@ export default function Page() {
       <Hero />
       <CourseItStory />
       <Pipeline />
+      <PushGallery />
       {NAV.slice(1).map((item) => (
         <section
           key={item.href}

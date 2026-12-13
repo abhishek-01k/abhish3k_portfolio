@@ -512,3 +512,58 @@ html.lenis body {
     top: -7px;
   }
 }
+
+/* ── F4 Push Chain gallery ──────────────────────────────────── */
+.gallery-card {
+  height: 400px;
+}
+.gallery-bar {
+  display: none;
+}
+.gallery-mq {
+  padding-left: 20px;
+  white-space: nowrap;
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-blue);
+}
+.gallery-mq em {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  color: var(--color-blue);
+  -webkit-text-stroke: 0;
+}
+@media (min-width: 1024px) {
+  .gallery-card {
+    height: 452px;
+  }
+  .gallery-mq {
+    font-size: 100px;
+  }
+}
+.gallery[data-pinned] .gallery-pin {
+  height: calc(100svh - 64px);
+}
+.gallery[data-pinned] .gallery-view {
+  flex: 1 1 0;
+  overflow: visible;
+  padding-bottom: 0;
+}
+.gallery[data-pinned] .gallery-track {
+  height: 100%;
+}
+.gallery[data-pinned] .gallery-card {
+  height: 100%;
+  max-height: 452px;
+}
+.gallery[data-pinned] .gallery-bar {
+  display: block;
+}
+@media (max-height: 700px) {
+  .gallery[data-pinned] .gallery-mq {
+    display: none;
+  }
+}
