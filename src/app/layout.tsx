@@ -1,22 +1,29 @@
 import type { Metadata, Viewport } from "next"
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google"
+import {
+  Bricolage_Grotesque,
+  Instrument_Serif,
+  JetBrains_Mono,
+} from "next/font/google"
 
 import "./globals.css"
-import { Cursor } from "@/src/components/cursor"
-import { Preloader } from "@/src/components/preloader"
-import { ScrollProgress } from "@/src/components/scroll-progress"
+import { SmoothScroll } from "@/src/components/smooth-scroll"
+import { TopBar } from "@/src/components/top-bar"
 import { SITE } from "@/src/config/constants"
 import { cn, withBasePath } from "@/src/lib/utils"
-import { Header } from "../components/layout"
-import { SmoothScroll } from "../components/smooth-scroll"
 
-const fontSans = Geist({ subsets: ["latin"], variable: "--font-sans" })
-const fontMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" })
+const fontSans = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-bricolage",
+})
 const fontSerif = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-serif",
+  style: "italic",
+  variable: "--font-instrument",
+})
+const fontMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains",
 })
 
 const siteIcon = withBasePath("/Abhishek_logo.png")
@@ -25,19 +32,20 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
     default: SITE.title,
-    template: `%s — ${SITE.name}`,
+    template: `%s · ${SITE.name}`,
   },
   applicationName: SITE.name,
   description: SITE.description,
   authors: [{ name: SITE.name, url: SITE.url }],
   keywords: [
-    "Abhishek",
+    "Abhishek Kumar",
     "abhish3k",
+    "software engineer",
     "full-stack engineer",
-    "web3 developer",
     "AI engineer",
+    "forward deployed engineer",
+    "CourseIt",
     "Push Chain",
-    "portfolio",
     "Bangalore",
   ],
   icons: { icon: siteIcon, shortcut: siteIcon, apple: siteIcon },
@@ -57,8 +65,8 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0b",
-  colorScheme: "dark",
+  themeColor: "#F5F4EF",
+  colorScheme: "light",
 }
 
 const personJsonLd = {
@@ -66,8 +74,9 @@ const personJsonLd = {
   "@type": "Person",
   name: SITE.name,
   url: SITE.url,
+  email: `mailto:${SITE.email}`,
   jobTitle: SITE.role,
-  worksFor: { "@type": "Organization", name: SITE.company },
+  worksFor: { "@type": "Organization", name: "CourseIt" },
   address: {
     "@type": "PostalAddress",
     addressLocality: "Bangalore",
@@ -84,12 +93,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
       className={cn(
         "antialiased",
         fontSans.variable,
-        fontMono.variable,
-        fontSerif.variable
+        fontSerif.variable,
+        fontMono.variable
       )}
     >
       <body>
@@ -97,14 +105,10 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-        <Preloader />
-        <ScrollProgress />
         <SmoothScroll>
-          <Header />
+          <TopBar />
           {children}
         </SmoothScroll>
-        <Cursor />
-        <div className="grain" aria-hidden />
       </body>
     </html>
   )

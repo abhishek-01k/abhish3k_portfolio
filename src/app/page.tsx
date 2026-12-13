@@ -1,25 +1,22 @@
-import { Manifesto } from "@/src/modules/about/components/manifesto"
-import { SkillSlashGame } from "@/src/modules/about/components/skill-slash-game"
-import { ContactCta } from "@/src/modules/contact/components/contact-cta"
-import { Changelog } from "@/src/modules/experience/components/changelog"
-import { FooterSection } from "@/src/modules/footer/footer-section"
-import HomePage from "@/src/modules/home/home-page"
-import { WorkSection } from "@/src/modules/projects/components/work-section"
-import { Testimonials } from "@/src/modules/recommendations/components/testimonials"
-import { WinsWall } from "@/src/modules/wins/wins-wall"
+import { SectionTitle } from "@/src/components/blueprint"
+import { NAV, SITE } from "@/src/config/constants"
 
 export default function Page() {
   return (
-    <main>
-      <HomePage />
-      <WorkSection />
-      <WinsWall />
-      <Changelog />
-      <Manifesto />
-      <SkillSlashGame />
-      <Testimonials />
-      <ContactCta />
-      <FooterSection />
+    <main id="top" className="pt-16">
+      <section className="mx-auto flex min-h-[calc(100svh-64px)] max-w-[1440px] flex-col justify-center px-5 lg:px-16">
+        <SectionTitle title={SITE.name}>{SITE.role}</SectionTitle>
+      </section>
+      {NAV.map((item) => (
+        <section
+          key={item.href}
+          id={item.href.slice(1)}
+          data-nav={item.href}
+          className="mx-auto min-h-[60svh] max-w-[1440px] px-5 py-24 lg:px-16"
+        >
+          <SectionTitle title={item.label} />
+        </section>
+      ))}
     </main>
   )
 }

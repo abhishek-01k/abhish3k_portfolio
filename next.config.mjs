@@ -10,7 +10,6 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ""
 const nextConfig = {
   images: {
     unoptimized: isStaticExport,
-    remotePatterns: [{ protocol: "https", hostname: "picsum.photos" }],
   },
   ...(isStaticExport && {
     output: "export",
