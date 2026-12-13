@@ -4,7 +4,6 @@ import { Fragment } from "react"
 
 import {
   Dimension,
-  Fig,
   Fit,
   SectionTitle,
   StatBlock,
@@ -56,7 +55,7 @@ export const Pipeline = () => {
   const ref = useScene(scene)
 
   return (
-    <section ref={ref} data-nav="#work" className="relative">
+    <section ref={ref} className="relative border-t border-ink">
       <div className="mx-auto max-w-[1440px] px-5 py-24 lg:px-16 lg:py-32">
         <SectionTitle title={P.title}>
           {P.line[0]} <span className="text-blue">{P.line[1]}</span>
@@ -125,7 +124,6 @@ export const Pipeline = () => {
           </div>
         </div>
       </div>
-      <Fig label="02.1" />
     </section>
   )
 }

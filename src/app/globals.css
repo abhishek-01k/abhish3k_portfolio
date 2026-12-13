@@ -960,3 +960,11 @@ html.lenis body {
 .reel-views {
   font-size: clamp(16px, 11cqi, 30px);
 }
+
+/* ── Work tiles and project pages ───────────────────────────── */
+.work-nav:hover,
+.work-nav:focus-visible {
+  border-color: var(--color-blue);
+  background: var(--ticks), var(--color-tint);
+  box-shadow: 8px 8px 0 var(--color-blue);
+}

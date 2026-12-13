@@ -30,7 +30,6 @@ export const SITE = {
 export const NAV = [
   { label: "About", href: "#about" },
   { label: "Work", href: "#work" },
-  { label: "Projects", href: "#projects" },
   { label: "Journey", href: "#journey" },
   { label: "Wins", href: "#wins" },
   { label: "Contact", href: "#contact" },
@@ -289,45 +288,6 @@ export const JOURNEY = {
   },
 }
 
-export const MORE = {
-  title: "Projects",
-  line: "side projects and hackathon work",
-}
-
-export const PROJECTS: {
-  name: string
-  line: string
-  href: string
-  thumb: string
-  thumbPosition?: string
-  logo: string | null
-  logoFit?: "contain"
-}[] = [
-  {
-    name: "FluxDev",
-    line: "AI product-building platform",
-    href: "https://www.fluxdev.live/",
-    thumb: "/shots/fluxdev-still.webp",
-    logo: null,
-  },
-  {
-    name: "Omni Tutor",
-    line: "Multi-agent tutor on LangGraph",
-    href: "https://omnitutor.live/",
-    thumb: "/shots/omnitutor-still.webp",
-    logo: "/brand/omnitutor-logo.webp",
-    logoFit: "contain",
-  },
-  {
-    name: "Farfield",
-    line: "Social commerce for Farcaster",
-    href: "https://www.farfield.shop/",
-    thumb: "/brand/farfield-logo.png",
-    thumbPosition: "50% 30%",
-    logo: "/brand/farfield-logo.png",
-  },
-]
-
 export const WINS = {
   title: "Wins",
   count: "10x",
@@ -350,50 +310,9 @@ export const CONTACT = {
   timeLabel: "Bangalore",
 }
 
-/** 02 Work: the experience timeline. Each row links to its case study. */
 export const WORK = {
   title: "Work",
-  subtitle: "where I have built",
-  rows: [
-    {
-      id: COURSEIT.id,
-      name: COURSEIT.name,
-      logo: COURSEIT.logo,
-      logoRound: false,
-      role: COURSEIT.role,
-      dates: COURSEIT.dates,
-      what: "Turns any YouTube playlist into a structured course with quizzes.",
-      stat: { value: "5,000+", label: "learners in 2 weeks" } as Stat | null,
-      chips: [] as string[],
-      current: true,
-    },
-    {
-      id: TRIGGERFY.id,
-      name: TRIGGERFY.name,
-      logo: TRIGGERFY.logo,
-      logoRound: true,
-      role: TRIGGERFY.role,
-      dates: TRIGGERFY.dates,
-      what: TRIGGERFY.line,
-      stat: (CONFIRM.triggerfyUsage.show
-        ? CONFIRM.triggerfyUsage.stats[0]
-        : null) as Stat | null,
-      chips: TRIGGERFY.stack,
-      current: true,
-    },
-    {
-      id: PUSH_CHAIN.id,
-      name: PUSH_CHAIN.name,
-      logo: PUSH_CHAIN.logo,
-      logoRound: false,
-      role: PUSH_CHAIN.role,
-      dates: PUSH_CHAIN.dates,
-      what: "Web3 communication protocol.",
-      stat: { value: "$16M+", label: "held at peak" } as Stat | null,
-      chips: [] as string[],
-      current: false,
-    },
-  ],
+  subtitle: "what I have built",
 }
 
 export const FOOTER = {

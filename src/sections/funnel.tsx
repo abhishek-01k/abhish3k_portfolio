@@ -2,9 +2,7 @@
 
 import { Fragment } from "react"
 
-import { Fig, Fit, StatBlock } from "@/src/components/blueprint"
-import { CaseHeader, Shot } from "@/src/components/media"
-import { Needs } from "@/src/components/needs"
+import { Fit } from "@/src/components/blueprint"
 import { TRIGGERFY } from "@/src/config/constants"
 import {
   boxIn,
@@ -103,36 +101,22 @@ const scene: Scene = (mm, root) => {
       )
       if (i < links.length - 1) tl.set(packet, { autoAlpha: 0 })
     })
-    tl.from(
-      ".funnel-foot > *",
-      { autoAlpha: 0, y: 16, duration: 0.3, stagger: 0.1 },
-      ">"
-    )
   }
   mm.add(DESKTOP, () => run(true))
   mm.add(MOBILE, () => run(false))
 }
 
 /** F5. Triggerfy funnel: comment, DM, click, CRM. */
-export const Triggerfy = () => {
+export const Funnel = () => {
   const ref = useScene(scene)
 
   return (
-    <section
-      ref={ref}
-      id={TRIGGERFY.id}
-      data-nav="#work"
-      className="relative scroll-mt-16"
-    >
-      <div className="mx-auto max-w-[1440px] border-t border-ink px-5 pt-11 pb-24 lg:px-16 lg:pt-[72px] lg:pb-32">
-        <CaseHeader {...TRIGGERFY} />
-        <div className="mt-8 grid gap-5 lg:mt-11 lg:grid-cols-2">
-          {TRIGGERFY.shots.map((shot) => (
-            <Shot key={shot.src} {...shot} />
-          ))}
-        </div>
-
-        <div className="funnel mt-12 grid grid-cols-2 gap-4 lg:mt-16 lg:flex lg:gap-0">
+    <section ref={ref} className="relative border-t border-ink">
+      <div className="mx-auto max-w-[1440px] px-5 pt-11 pb-16 lg:px-16 lg:pt-[72px] lg:pb-24">
+        <p className="font-mono text-[13px] font-medium tracking-[0.1em] text-blue uppercase">
+          How it works
+        </p>
+        <div className="funnel mt-6 grid grid-cols-2 gap-4 lg:mt-8 lg:flex lg:gap-0">
           {TRIGGERFY.steps.map((step, i) => (
             <Fragment key={step}>
               <div className="funnel-step card flex h-[220px] min-w-0 flex-col p-4 lg:h-[400px] lg:flex-1 lg:p-[22px]">
@@ -160,38 +144,7 @@ export const Triggerfy = () => {
             </Fragment>
           ))}
         </div>
-
-        {TRIGGERFY.stats.length ? (
-          <div className="funnel-foot mt-10 grid grid-cols-2 gap-5 border-t border-ink pt-5 sm:grid-cols-3">
-            {TRIGGERFY.stats.slice(0, 3).map((s) => (
-              <StatBlock key={s.label} value={s.value} label={s.label} />
-            ))}
-          </div>
-        ) : null}
-
-        <div className="funnel-foot mt-10 flex flex-wrap items-center justify-between gap-5">
-          <ul className="flex flex-wrap gap-2.5">
-            {TRIGGERFY.stack.slice(0, 4).map((chip, i) => (
-              <li
-                key={chip}
-                className={
-                  i === 3
-                    ? "border border-blue bg-paper px-3.5 py-2 font-mono text-[13px] font-medium text-blue"
-                    : "border border-ink bg-paper px-3.5 py-2 font-mono text-[13px] font-medium"
-                }
-              >
-                {chip}
-              </li>
-            ))}
-          </ul>
-          <div className="flex flex-wrap gap-3">
-            {TRIGGERFY.stats.length ? null : (
-              <Needs>usage numbers: confirm they can be public</Needs>
-            )}
-          </div>
-        </div>
       </div>
-      <Fig label="02.2" />
     </section>
   )
 }

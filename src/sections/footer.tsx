@@ -21,7 +21,10 @@ export const Footer = () => (
           </li>
         ))}
       </ul>
-      <a href="#top" className="hover:text-deep">
+      <a
+        href="#top"
+        className="inline-flex min-h-11 items-center hover:text-deep"
+      >
         {FOOTER.top} ↑
       </a>
     </div>

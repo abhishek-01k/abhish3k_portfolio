@@ -1,7 +1,6 @@
 "use client"
 
-import { Dimension, Fig, Fit, StatBlock } from "@/src/components/blueprint"
-import { CaseHeader, Shot } from "@/src/components/media"
+import { Dimension, Fit, StatBlock } from "@/src/components/blueprint"
 import { Needs } from "@/src/components/needs"
 import { COURSEIT } from "@/src/config/constants"
 import {
@@ -128,24 +127,10 @@ export const CourseItStory = () => {
   const ref = useScene(scene)
 
   return (
-    <section
-      ref={ref}
-      id={COURSEIT.id}
-      data-nav="#work"
-      className="story relative scroll-mt-16"
-    >
-      <div className="mx-auto max-w-[1440px] border-t border-ink px-5 pt-11 pb-10 lg:px-16 lg:pt-[72px] lg:pb-16">
-        <CaseHeader {...COURSEIT} />
-        <div className="mt-8 grid gap-5 lg:mt-11 lg:grid-cols-2">
-          {COURSEIT.shots.map((shot) => (
-            <Shot key={shot.src} {...shot} />
-          ))}
-        </div>
-      </div>
-
+    <section ref={ref} className="story relative border-t border-ink">
       <div className="story-pin relative mx-auto flex max-w-[1440px] flex-col px-5 pt-8 pb-12 lg:px-16 lg:pt-10 lg:pb-14">
         <p className="font-mono text-[13px] font-medium tracking-[0.1em] text-blue uppercase">
-          {COURSEIT.label} · {COURSEIT.name}
+          How it works
         </p>
 
         <div className="story-body relative mt-6 min-h-0 flex-1 lg:mt-8">
@@ -291,7 +276,6 @@ export const CourseItStory = () => {
           <b />
         </div>
       </div>
-      <Fig label="02.1" />
     </section>
   )
 }

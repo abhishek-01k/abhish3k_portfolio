@@ -1,7 +1,6 @@
 "use client"
 
-import { Dimension, Fig, Fit } from "@/src/components/blueprint"
-import { CaseHeader, Shot } from "@/src/components/media"
+import { Dimension, Fit } from "@/src/components/blueprint"
 import { Needs } from "@/src/components/needs"
 import { PUSH_CHAIN } from "@/src/config/constants"
 import {
@@ -55,23 +54,12 @@ export const PushGallery = () => {
   return (
     <section
       ref={ref}
-      id={PUSH_CHAIN.id}
-      data-nav="#work"
-      className="gallery relative scroll-mt-16 overflow-hidden"
+      className="gallery relative overflow-hidden border-t border-ink"
     >
-      <div className="mx-auto max-w-[1440px] border-t border-ink px-5 pt-11 pb-10 lg:px-16 lg:pt-[72px] lg:pb-16">
-        <CaseHeader {...PUSH_CHAIN} />
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:mt-11 lg:grid-cols-3">
-          {PUSH_CHAIN.shots.map((shot) => (
-            <Shot key={shot.src} {...shot} />
-          ))}
-        </div>
-      </div>
-
       <div className="gallery-pin flex flex-col pt-8 pb-10 lg:pt-10">
         <div className="mx-auto w-full max-w-[1440px] px-5 lg:px-16">
           <p className="font-mono text-[13px] font-medium tracking-[0.1em] text-blue uppercase">
-            {PUSH_CHAIN.label} · {PUSH_CHAIN.name}
+            At a glance
           </p>
         </div>
 
@@ -128,7 +116,6 @@ export const PushGallery = () => {
           ))}
         </div>
       </div>
-      <Fig label="02.3" />
     </section>
   )
 }

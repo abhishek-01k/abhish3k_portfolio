@@ -37,8 +37,13 @@ const loadFont = async (
   }
 }
 
-/** Shared Open Graph / Twitter card in the Blueprint look. */
-export const renderOgImage = async () => {
+export type OgCard = { title: string; line: string; kicker: string }
+
+/**
+ * Shared Open Graph / Twitter card in the Blueprint look.
+ * With a `card` it shows a project in place of the name.
+ */
+export const renderOgImage = async (card?: OgCard) => {
   const fonts = (
     await Promise.all([
       loadFont("Bricolage Grotesque", "wght@800", {
@@ -101,32 +106,46 @@ export const renderOgImage = async () => {
         </span>
       </div>
 
-      <div style={{ display: "flex", flexDirection: "column" }}>
+      {card ? (
         <span
           style={{
             fontFamily: "Bricolage, sans-serif",
             fontWeight: 800,
-            fontSize: 176,
-            lineHeight: 0.84,
-            letterSpacing: -9,
-          }}
-        >
-          {SITE.firstName}
-        </span>
-        <span
-          style={{
-            fontFamily: "Instrument, serif",
-            fontStyle: "italic",
-            fontSize: 196,
+            fontSize: card.title.length > 9 ? 150 : 190,
             lineHeight: 0.9,
-            letterSpacing: -5,
-            color: BLUE,
-            paddingLeft: 280,
+            letterSpacing: -8,
           }}
         >
-          {SITE.lastName}
+          {card.title}
         </span>
-      </div>
+      ) : (
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <span
+            style={{
+              fontFamily: "Bricolage, sans-serif",
+              fontWeight: 800,
+              fontSize: 176,
+              lineHeight: 0.84,
+              letterSpacing: -9,
+            }}
+          >
+            {SITE.firstName}
+          </span>
+          <span
+            style={{
+              fontFamily: "Instrument, serif",
+              fontStyle: "italic",
+              fontSize: 196,
+              lineHeight: 0.9,
+              letterSpacing: -5,
+              color: BLUE,
+              paddingLeft: 280,
+            }}
+          >
+            {SITE.lastName}
+          </span>
+        </div>
+      )}
 
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         <span
@@ -137,7 +156,7 @@ export const renderOgImage = async () => {
             letterSpacing: -1,
           }}
         >
-          {SITE.role}
+          {card ? card.line : SITE.role}
         </span>
         <span
           style={{
@@ -148,7 +167,7 @@ export const renderOgImage = async () => {
           }}
         >
           <span style={{ width: 9, height: 9, backgroundColor: BLUE }} />
-          {SITE.proof}
+          {card ? `${card.kicker} · ${SITE.name}` : SITE.proof}
         </span>
       </div>
     </div>,

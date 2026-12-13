@@ -49,6 +49,7 @@ export const Shot = ({
   caption,
   source,
   position = "top",
+  priority = false,
   className,
 }: {
   src: string
@@ -56,6 +57,7 @@ export const Shot = ({
   caption: string
   source: string
   position?: string
+  priority?: boolean
   className?: string
 }) => (
   <figure className={cn("card p-2.5", className)}>
@@ -65,6 +67,7 @@ export const Shot = ({
         alt={alt}
         fill
         sizes="(min-width: 1024px) 45vw, 92vw"
+        priority={priority}
         className="object-cover"
         style={{ objectPosition: position }}
       />
@@ -82,6 +85,8 @@ export const CaseHeader = ({
   name,
   logo,
   logoRound = false,
+  logoFit,
+  logoPosition,
   line,
   role,
   dates,
@@ -90,8 +95,10 @@ export const CaseHeader = ({
 }: {
   label: string
   name: string
-  logo: string
+  logo: string | null
   logoRound?: boolean
+  logoFit?: "contain"
+  logoPosition?: string
   line: string
   role: string
   dates: string
@@ -103,14 +110,18 @@ export const CaseHeader = ({
       {label}
     </p>
     <div className="mt-4 flex items-center gap-3.5 lg:gap-6">
-      <Logo
-        src={logo}
-        round={logoRound}
-        className="size-12 sm:size-16 lg:size-24"
-      />
-      <h3 className="text-[12.5vw] leading-[0.9] font-extrabold tracking-[-0.05em] sm:text-[88px] lg:text-[132px]">
+      {logo ? (
+        <Logo
+          src={logo}
+          round={logoRound}
+          fit={logoFit}
+          position={logoPosition}
+          className="size-12 sm:size-16 lg:size-24"
+        />
+      ) : null}
+      <h1 className="text-[12.5vw] leading-[0.9] font-extrabold tracking-[-0.05em] sm:text-[88px] lg:text-[132px]">
         {name}
-      </h3>
+      </h1>
     </div>
     <p className="mt-4 max-w-[980px] text-[23px] leading-tight font-medium tracking-[-0.02em] lg:mt-[22px] lg:text-[32px]">
       {line}
