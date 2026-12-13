@@ -173,3 +173,123 @@ html.lenis body {
   background: var(--color-deep);
   color: var(--color-paper);
 }
+
+/* ── F1 hero ────────────────────────────────────────────────── */
+.hero-name {
+  line-height: 0.84;
+  letter-spacing: -0.05em;
+  font-size: 21.3vw;
+}
+.hero-name .l2 {
+  font-size: 1.28em;
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+  padding-left: 19.5vw;
+}
+@media (min-width: 640px) {
+  .hero-name {
+    font-size: min(16.4vw, 236px);
+  }
+  .hero-name .l2 {
+    font-size: 1.11em;
+    padding-left: min(25.8vw, 372px);
+  }
+}
+.hero-name .ch {
+  display: inline-block;
+}
+
+.crosshair {
+  width: 0;
+  height: 0;
+}
+.crosshair::before {
+  content: "";
+  position: absolute;
+  left: -32px;
+  top: -32px;
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--color-blue);
+  border-radius: 50%;
+}
+.crosshair::after {
+  content: "";
+  position: absolute;
+  left: -44px;
+  top: -44px;
+  width: 88px;
+  height: 88px;
+  background:
+    linear-gradient(var(--color-blue), var(--color-blue)) center / 100% 1px no-repeat,
+    linear-gradient(var(--color-blue), var(--color-blue)) center / 1px 100% no-repeat;
+}
+
+@keyframes ch-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-96px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ch-fill {
+  from {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-blue);
+  }
+  to {
+    -webkit-text-stroke: 1.5px transparent;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Motion only when the visitor allows it. Without it everything is simply visible. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-name .ch {
+    animation:
+      ch-drop 0.3s steps(3, end) both,
+      ch-fill 0.35s linear both;
+    animation-delay:
+      calc(0.3s + var(--i) * 95ms),
+      calc(0.75s + var(--i) * 95ms);
+  }
+  .hero-rise {
+    animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: var(--d, 2.3s);
+  }
+  .hero-fade {
+    animation: fade-in 0.6s 0.2s both;
+  }
+  .hero-draw {
+    stroke-dasharray: 100;
+    animation: draw 1.8s steps(48, end) 0.2s both;
+  }
+}

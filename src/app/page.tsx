@@ -1,12 +1,11 @@
 import { SectionTitle } from "@/src/components/blueprint"
-import { NAV, SITE } from "@/src/config/constants"
+import { NAV } from "@/src/config/constants"
+import { Hero } from "@/src/sections/hero"
 
 export default function Page() {
   return (
     <main id="top" className="pt-16">
-      <section className="mx-auto flex min-h-[calc(100svh-64px)] max-w-[1440px] flex-col justify-center px-5 lg:px-16">
-        <SectionTitle title={SITE.name}>{SITE.role}</SectionTitle>
-      </section>
+      <Hero />
       {NAV.map((item) => (
         <section
           key={item.href}

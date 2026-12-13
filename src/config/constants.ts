@@ -40,7 +40,11 @@ export const NAV = [
  */
 export const CONFIRM = {
   /** Latest known (admin, 8 Dec). When shown it replaces the "biggest day" stat. */
-  courseitLearnersToday: { show: false, value: "7,200+", label: "learners today" },
+  courseitLearnersToday: {
+    show: false,
+    value: "7,200+",
+    label: "learners today",
+  },
   /** Resume-only on LinkedIn. Set show to true once he wants them public. */
   triggerfyUsage: {
     show: false,
