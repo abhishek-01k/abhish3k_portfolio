@@ -156,10 +156,40 @@ export const WORKS: Work[] = [
       { value: "$16M+", label: "held at peak" },
     ],
     more: [],
-    blocks: PUSH_CHAIN.cards.map((card) => ({
-      title: card.name,
-      body: card.label,
-    })),
+    blocks: [
+      {
+        title: "Ramenfi",
+        body: "Ramenfi is a cross-chain exchange, the first one on Push Chain. People use it to swap tokens between chains in one place.",
+        stat: { value: "1,000+", label: "monthly active users" },
+        shot: {
+          src: "/shots/ramenfi-still.webp",
+          alt: "Ramenfi swap screen",
+          caption: "FIG. A · Ramenfi",
+          source: "demo still",
+        },
+      },
+      {
+        title: "Data indexer",
+        body: "The indexer collects the exchange's data ahead of time, so a page does not have to ask for it piece by piece. Pages loaded much faster, with 70% fewer API calls.",
+        stat: { value: "2.4s → under 300ms", label: "load time" },
+      },
+      {
+        title: "Block explorer",
+        body: "The block explorer is where anyone can look up what happened on the chain: a transaction, a block or an address.",
+        stat: { value: "10,000+", label: "transactions a day" },
+        shot: PUSH_CHAIN.shots[0],
+      },
+      {
+        title: "Yield Farming V2",
+        body: "Yield Farming V2 let people stake their tokens and earn rewards. They staked 9M PUSH plus 12k Uni-V2, at about 15% APY.",
+        stat: { value: "$16M+", label: "held at peak" },
+      },
+      {
+        title: "Push Wallet",
+        body: "Push Wallet is a universal account for Push Chain: one account that works across its apps.",
+        shot: PUSH_CHAIN.shots[2],
+      },
+    ],
     stack: [
       { label: "TypeScript", icon: "typescript" },
       { label: "React", icon: "react" },
