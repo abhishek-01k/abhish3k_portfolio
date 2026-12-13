@@ -69,12 +69,23 @@ export const WORKS: Work[] = [
     blocks: [
       {
         title: "From a link to a course",
-        body: "Paste a YouTube video or playlist. CourseIt reads the transcript and splits it into lessons, each with study notes and a quiz. A course takes about a minute to build.",
-        shot: COURSEIT.shots[1],
+        body: `Paste a YouTube video or playlist. CourseIt reads the transcript and splits it into lessons, each with study notes and a quiz. ${COURSEIT.example.short} became ${COURSEIT.example.lessons} lessons.`,
+        shot: {
+          src: "/shots/courseit-karpathy.webp",
+          alt: `CourseIt course built from ${COURSEIT.example.short}`,
+          caption: "FIG. A · A real course",
+          source: "courseit.xyz",
+        },
       },
       {
         title: "A plan you can finish",
-        body: "A short placement test skips the lessons you already know. The rest becomes a daily plan, so a long video turns into a few focused sessions.",
+        body: `A short placement test skips the lessons you already know. The rest becomes a daily plan: this ${COURSEIT.example.length} video turns into ${COURSEIT.example.plan}.`,
+        shot: {
+          src: "/shots/courseit-karpathy-day2.webp",
+          alt: "Day 2 of the daily plan for the same course",
+          caption: "FIG. B · The daily plan",
+          source: "courseit.xyz",
+        },
       },
       {
         title: "Launch week",

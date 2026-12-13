@@ -1,7 +1,6 @@
 "use client"
 
 import { Dimension, Fit, StatBlock } from "@/src/components/blueprint"
-import { Needs } from "@/src/components/needs"
 import { COURSEIT } from "@/src/config/constants"
 import {
   BAR,
@@ -13,7 +12,8 @@ import {
   type Scene,
 } from "@/src/lib/motion"
 
-const ROWS = ["52%", "64%", "41%", "58%"]
+const EX = COURSEIT.example
+const MOST = Math.max(...EX.days.map((d) => d.lessons))
 const fmt = (v: number) =>
   `${Math.round(v).toLocaleString("en-US")}${COURSEIT.counter.suffix}`
 
@@ -56,7 +56,7 @@ const build = (root: HTMLElement, desktop: boolean) => {
   )
 
   // b: lesson rows, outline then fill
-  boxIn(tl, q(".story-row, .story-left .needs"), 2, 0.15)
+  boxIn(tl, q(".story-row, .story-row-note"), 2, 0.15)
   tl.from(
     q(".story-row > *"),
     { autoAlpha: 0, duration: 0.2, stagger: 0.04 },
@@ -142,23 +142,34 @@ export const CourseItStory = () => {
                   data-overflow-ok
                   className="story-url min-w-0 flex-1 truncate"
                 >
-                  {COURSEIT.url}
+                  {EX.source}
                 </span>
                 <span className="shrink-0 bg-blue px-3 py-3 font-sans text-sm font-semibold text-paper lg:px-[18px] lg:py-[15px] lg:text-base">
                   Build course
                 </span>
               </div>
-              {ROWS.map((w, i) => (
+              {EX.firstLessons.map((lesson, i) => (
                 <div
-                  key={i}
-                  aria-hidden
+                  key={lesson.title}
                   className="story-row flex items-center gap-3.5 border border-ink bg-paper px-4"
                 >
-                  <i className="plus" />
-                  <b className="sk" style={{ width: w }} />
+                  <span className="grid size-6 shrink-0 place-items-center border border-blue font-mono text-xs font-medium text-blue">
+                    {i + 1}
+                  </span>
+                  <span
+                    data-overflow-ok
+                    className="min-w-0 flex-1 truncate text-[15px] font-medium lg:text-lg"
+                  >
+                    {lesson.title}
+                  </span>
+                  <span className="shrink-0 font-mono text-xs text-ink/70">
+                    {lesson.length}
+                  </span>
                 </div>
               ))}
-              <Needs className="self-start">course example</Needs>
+              <p className="story-row-note font-mono text-[11px] font-medium text-ink/70 lg:text-xs">
+                {EX.author} · {EX.lessons} lessons · {EX.length}
+              </p>
             </div>
 
             <div className="story-right grid min-h-0 gap-6 lg:grid-rows-[1.25fr_1fr]">
@@ -199,25 +210,27 @@ export const CourseItStory = () => {
               <div className="grid min-h-0 gap-6 lg:grid-cols-[1.9fr_1fr]">
                 <div className="story-pane card flex min-h-[190px] flex-col p-5 lg:min-h-0 lg:p-6">
                   <h3 className="pane-title">Daily plan</h3>
-                  <div
-                    aria-hidden
-                    className="mt-4 grid min-h-0 flex-1 grid-cols-7 gap-2"
-                  >
-                    {[1, 1, 0.45, 0, 0, 0, 0].map((done, i) => (
-                      <i
-                        key={i}
-                        className="border border-ink"
-                        style={
-                          done
-                            ? {
-                                borderColor: "var(--color-blue)",
-                                background: `linear-gradient(to top, var(--color-blue) ${done * 100}%, transparent ${done * 100}%)`,
-                              }
-                            : undefined
-                        }
-                      />
+                  <ul className="mt-4 flex min-h-0 flex-1 flex-col justify-center gap-3">
+                    {EX.days.map((day) => (
+                      <li key={day.label}>
+                        <span className="flex justify-between font-mono text-xs font-medium">
+                          <span>{day.label}</span>
+                          <span className="text-ink/70">
+                            {day.lessons} lessons
+                          </span>
+                        </span>
+                        <span className="mt-1.5 block h-3.5 border border-blue">
+                          <i
+                            className="block h-full bg-blue"
+                            style={{ width: `${(day.lessons / MOST) * 100}%` }}
+                          />
+                        </span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
+                  <p className="mt-3 font-mono text-[11px] font-medium text-ink/70">
+                    {EX.plan}
+                  </p>
                 </div>
                 <div className="story-pane card hidden min-h-0 flex-col p-6 lg:flex">
                   <h3 className="pane-title">Placement test</h3>

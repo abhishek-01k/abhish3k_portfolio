@@ -135,7 +135,37 @@ export const COURSEIT = {
     },
   ] satisfies Shot[],
   role: "Co-founder & Lead Engineer",
-  url: "youtube.com/playlist?list=…",
+  /**
+   * A real public course, used in the story animation and on the project page.
+   * Facts and URLs are recorded in docs/redesign/COURSEIT-EXAMPLE.md.
+   */
+  example: {
+    author: "Andrej Karpathy",
+    title:
+      "The spelled-out intro to neural networks and backpropagation: building micrograd",
+    short: "Karpathy's micrograd video",
+    source: "youtube.com/watch?v=VMj-3S1tku0",
+    sourceHref: "https://www.youtube.com/watch?v=VMj-3S1tku0",
+    courseHref:
+      "https://www.courseit.xyz/courses/the-spelled-out-intro-to-neural-networks-and-mck3",
+    lessons: 14,
+    length: "2h 26m",
+    plan: "2 days at 90 min a day",
+    days: [
+      { label: "Day 1", lessons: 9 },
+      { label: "Day 2", lessons: 5 },
+    ],
+    /** The first four lesson titles, as they appear on the course page. */
+    firstLessons: [
+      { title: "Course Introduction and Micrograd Overview", length: "8m" },
+      { title: "Intuition for Derivatives and Gradients", length: "11m" },
+      {
+        title: "Building the Value Object and Expression Graph",
+        length: "13m",
+      },
+      { title: "Manual Backpropagation: Simple Expression", length: "19m" },
+    ],
+  },
   counter: { value: 5000, suffix: "+", label: "learners in 2 weeks" },
   stats: [
     { value: "420+", label: "courses" },
