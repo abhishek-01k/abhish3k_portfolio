@@ -1,0 +1,42 @@
+# Facts for the site (the only numbers allowed)
+
+Rechecked 13 Dec 2026 from Abhishek's files. Live dashboards (CourseIt admin, Instagram, LinkedIn) need his login, so anything marked **CONFIRM** must stay a value in `src/config/constants.ts` that he can update; build it so changing one constant updates the site.
+
+## CourseIt (Co-founder & Lead Engineer, Oct 2026 to now)
+| Fact | Value | Source / date | Status |
+|---|---|---|---|
+| Launch | 3 Nov 2026, one Instagram reel, $0 ads | answer bank | locked |
+| Headline proof | 5,000+ learners in the first 2 weeks | LinkedIn locked facts | locked, use everywhere |
+| Biggest day | 1,219 new learners (10 Nov) | admin 16 Nov | locked |
+| Learners today | 7,200+ | admin 8 Dec | CONFIRM (latest known) |
+| Courses | 420+ from 2,600+ hours of video, 99% build success, about 1 minute each | admin 1 Dec / 8 Dec | locked |
+| Quiz questions | 39,000+ | admin | locked |
+| Creators covered | 245+ | admin 16 Nov (249 on 1 Dec) | ok |
+| Paying | paying customers in India and Canada (no count, no revenue on the site) | Dodo | locked wording |
+| Program | NVIDIA Inception, Nov 2026 | acceptance email | locked |
+| Launch incident | builds broke on day 2; back at 99% two days later | posts | locked |
+| Stack | Supadata, Inngest, Tavily, NVIDIA Nemotron via Nebius | LinkedIn | locked |
+
+## Triggerfy (creator economy platform, Sep 2026 to now)
+| Fact | Value | Source / date | Status |
+|---|---|---|---|
+| What | turns Instagram engagement into an owned audience and tracked sales: comment → DM → click funnel, audience CRM, AI reply variants on Gemini, subscription billing | LinkedIn 3.6 | locked |
+| Usage | 23,000+ DMs sent, 14,000+ contacts captured, 6,700+ link clicks, 14,000+ comments replied, 8 creators | resumes, 4 Dec | CONFIRM he wants these public (LinkedIn keeps them resume-only) |
+| Stack | Fastify, PostgreSQL, Next.js, GCP, Gemini | LinkedIn | locked |
+
+## Push Chain (Software Engineer, Jul 2022 to Jul 2026)
+Ramenfi 1,000+ MAU · indexer 2.4s → under 300ms, 70% fewer API calls · explorer 10,000+ transactions a day · Yield Farming V2 $16M+ at peak, 9M PUSH + 12k Uni-V2, about 15% APY · Push Wallet. All locked.
+
+## Content (building in public)
+| Fact | Value | Status |
+|---|---|---|
+| LinkedIn top posts | 86.7k impressions (YC and EdTech), 54k ($19 from a stranger), 9k (Sahayak), 7.6k (Claude Code) | locked |
+| LinkedIn followers | 960 on 27 Nov 2026; daily posting since 8 Dec | CONFIRM current count |
+| Instagram launch reel | sources disagree: 20k, 97k, 100k+ views | CONFIRM, placeholder until then |
+| Instagram followers, Threads | unknown | placeholder |
+
+## Other
+10x hackathon winner incl. BNB Chain and Circle ProDev; ETH SEA finalist; B.Tech DTU. Email abhishek@triggerfy.xyz. Omni Tutor, FluxDev (fluxdev.live), Farfield as in the frames.
+
+## Remove from the current site
+"Full-stack engineer at Push Chain" (present tense), TreeHacks / ETHGlobal Paris / ETHGlobal NY / Tavastra seed achievements, picsum images, the Gmail address, the two unverified testimonials (keep them out until confirmed).
