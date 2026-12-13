@@ -1,5 +1,5 @@
 # Round 5 report
-Branch `redesign/blueprint`, committed locally, nothing pushed. Step 0 (Fit fix) was already done.
+Branch `redesign/blueprint`, committed locally, nothing pushed. Step 0 (Fit fix) was already done. Steps 1 and 2 are one commit: moving the animations off the landing page is a single change.
 
 ## Commits
 | Commit | Step |
@@ -12,14 +12,11 @@ Branch `redesign/blueprint`, committed locally, nothing pushed. Step 0 (Fit fix)
 | `2479455` | 7: `STATS` block from the "Admin numbers" section of FACTS.md |
 | `ae338b0` | 8: mobile menu, no pinning under 768px, 44px tap targets, wider overflow check |
 
-Steps 1 and 2 are one commit because moving the animations off the landing page and onto the project pages is a single change.
-
 ## Checks
 - `npm run typecheck`, `npm run lint`, `npm run build` pass; all 6 `/work/*` pages and their OG images build statically (also with `STATIC_EXPORT=1`).
 - `npm run check:overflow` passes on `/` and all 6 project pages at 1440, 1280, 1024, 800, 768, 390 and 360, with and without reduced motion. It now also fails on tap targets under 44px.
 - No em dashes. Every number on the 7 pages is in FACTS.md, constants or COURSEIT-EXAMPLE.md.
-- I looked at full-page screenshots of `/` and the CourseIt and Push Chain pages at 1440 and 390, and the open menu at 390. The other four project pages loaded with no broken images or console errors, but I only looked at their screenshots' sizes, not the pictures. Screenshots were taken with reduced motion on, so I did not watch the animations.
-- Server is running on **http://localhost:3009**.
+- I looked at screenshots of `/` and the CourseIt page at 1440 and 390, the Push Chain page at 1440, and the open menu at 390. The other pages loaded with no broken images or console errors, but I did not look at them. Screenshots used reduced motion, so I did not watch the animations. Server: **http://localhost:3009**.
 
 ## Wins: what I could verify
 Source for the three ETHGlobal wins is the Medalist index of the ETHGlobal showcase (ethglobal.com itself blocks automated reads); the cards link to the showcase pages.
@@ -27,8 +24,7 @@ Source for the three ETHGlobal wins is the Medalist index of the ETHGlobal showc
 - **Encode Bitcoin** (One-click BTC Investments, BOB and Rootstock) and **BNB Chain Bangkok** (TradeX): from his GitHub profile README, which names 2 Encode prizes, not 3. The card says "3 prizes" as the brief does.
 - **Circle ProDev:** the README says "3rd Prize". The card says "Winner" with no track. Please confirm the wording.
 - **ETH SEA:** project ZK MultiPlayer Card Game (Devfolio, through Medalist); finalist status not verified online.
-- **Base Fellowship, Nebius x NVIDIA, NVIDIA Inception:** not verified online; shown with no track.
-- No Devpost profile turned up. No prize amounts or placements are shown.
+- **Base Fellowship, Nebius x NVIDIA, NVIDIA Inception:** not verified online; no track shown. No Devpost profile turned up. No prize amounts or placements are shown.
 
 ## Karpathy course
 "The spelled-out intro to neural networks and backpropagation: building micrograd": 14 lessons, 2h 26m, 2 days at 90 min a day. It is built from **one video**, the first of "Zero to Hero"; the public library has no course from the whole playlist. Lesson and quiz pages need a login, so there is no lesson or quiz screenshot and no real quiz question.
