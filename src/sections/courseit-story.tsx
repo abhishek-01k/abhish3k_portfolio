@@ -15,7 +15,6 @@ import {
 } from "@/src/lib/motion"
 
 const ROWS = ["52%", "64%", "41%", "58%"]
-const STAT_CHARS = Math.max(...COURSEIT.stats.map((s) => s.value.length))
 const fmt = (v: number) =>
   `${Math.round(v).toLocaleString("en-US")}${COURSEIT.counter.suffix}`
 
@@ -24,7 +23,7 @@ const build = (root: HTMLElement, desktop: boolean) => {
   const pin = q(".story-pin")[0]
   const stage = q(".story-stage")[0]
   const input = q(".story-input")[0]
-  const count = q(".story-count")[0]
+  const count = q(".story-count [data-w]")[0]
   root.dataset.pinned = ""
 
   const tl = gsap.timeline({
@@ -277,7 +276,7 @@ export const CourseItStory = () => {
             <div className="mx-auto mt-9 grid max-w-[900px] grid-cols-2 gap-x-5 gap-y-6 border-t border-ink pt-5 text-left sm:grid-cols-3 lg:mt-12">
               {COURSEIT.stats.map((s) => (
                 <StatBlock
-                  chars={STAT_CHARS}
+                  group="story-stats"
                   key={s.label}
                   value={s.value}
                   label={s.label}

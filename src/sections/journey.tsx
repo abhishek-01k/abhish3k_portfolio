@@ -223,7 +223,8 @@ export const Journey = () => {
                   <Fit
                     value={post.impressions}
                     max={56}
-                    chars={5}
+                    maxMobile={40}
+                    group="posts"
                     numClassName="font-extrabold tracking-[-0.045em] text-blue"
                   />
                   <p className="mt-2.5 text-base leading-tight font-medium lg:text-lg">
@@ -256,7 +257,8 @@ export const Journey = () => {
                     <Fit
                       value={stat.value}
                       max={44}
-                      chars={6}
+                      maxMobile={29}
+                      group="ig"
                       numClassName="font-extrabold tracking-[-0.045em] text-blue"
                     />
                   </dd>

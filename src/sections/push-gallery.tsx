@@ -95,6 +95,7 @@ export const PushGallery = () => {
                   <Fit
                     value={card.metric}
                     max={76}
+                    maxMobile={60}
                     className="mt-auto pt-4"
                     numClassName="font-extrabold tracking-[-0.045em] text-blue"
                   />

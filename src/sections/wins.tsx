@@ -33,11 +33,6 @@ const scene: Scene = (mm, root) => {
   })
 }
 
-/** Longest single word across the card titles, so every card shares one type size. */
-const TITLE_CHARS = Math.max(
-  ...WINS.cards.flatMap((c) => c.title.split(" ").map((w) => w.length))
-)
-
 /**
  * How far a card may travel from its pin, in px. A fixed leash instead of a
  * measured container: with measured bounds a card could leave the section on
@@ -105,7 +100,7 @@ export const Wins = () => {
                     <Fit
                       value={card.title}
                       max={34}
-                      chars={TITLE_CHARS}
+                      maxMobile={24}
                       wrap
                       numClassName="font-extrabold tracking-[-0.03em]"
                     />

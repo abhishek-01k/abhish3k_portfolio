@@ -83,12 +83,18 @@ html.lenis body {
   }
   .fit {
     display: block;
-    font-size: clamp(var(--fit-min, 16px), var(--fit, 20cqi), var(--fit-max, 46px));
+    --fit-max: var(--fit-max-m, 30px);
+    font-size: clamp(var(--fit-min, 14px), var(--fit, 20cqi), var(--fit-max));
     line-height: 1;
     white-space: nowrap;
   }
   .fit-wrap {
     white-space: normal;
+  }
+  @media (min-width: 1024px) {
+    .fit {
+      --fit-max: var(--fit-max-d, 46px);
+    }
   }
 
   .card {

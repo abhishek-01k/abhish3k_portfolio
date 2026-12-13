@@ -5,8 +5,6 @@ import { Logo } from "@/src/components/media"
 import { WORK } from "@/src/config/constants"
 import { revealScene, useScene } from "@/src/lib/motion"
 
-const NAME_CHARS = Math.max(...WORK.rows.map((r) => r.name.length))
-
 /** 02. The experience timeline. Each row jumps to its case study. */
 export const WorkIntro = () => {
   const ref = useScene(revealScene)
@@ -43,7 +41,8 @@ export const WorkIntro = () => {
                     <Fit
                       value={row.name}
                       max={36}
-                      chars={NAME_CHARS}
+                      maxMobile={32}
+                      group="work-names"
                       numClassName="font-extrabold tracking-[-0.035em]"
                     />
                     <span className="mt-2 block font-mono text-[13px] font-medium text-ink/70">
@@ -57,7 +56,8 @@ export const WorkIntro = () => {
                     <Fit
                       value={row.stat.value}
                       max={46}
-                      chars={6}
+                      maxMobile={36}
+                      group="work-stats"
                       numClassName="font-extrabold tracking-[-0.04em] text-blue"
                     />
                     <span className="mt-2 block font-mono text-xs font-medium tracking-[0.06em] text-ink/70 uppercase">

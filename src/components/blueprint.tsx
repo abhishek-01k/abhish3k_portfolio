@@ -1,4 +1,7 @@
+import { Fit } from "@/src/components/fit"
 import { cn } from "@/src/lib/utils"
+
+export { Fit }
 
 /** Small drawing annotation in the corner of a section, for example FIG. 02. */
 export const Fig = ({ label }: { label: string }) => (
@@ -102,73 +105,22 @@ export const RolesPill = ({
   </span>
 )
 
-/** Average glyph width of the display face, in em. Slightly generous so text never touches the edge. */
-const GLYPH = 0.78
-
-/**
- * Big text that always fits its box. The wrapper is a size container and the
- * text is sized in container units from its character count, capped at `max`,
- * so it shrinks with the box and a number never wraps or spills.
- * Pass `chars` to give a group of siblings one shared size.
- * With `wrap`, words may break onto lines and the longest word sets the size.
- */
-export const Fit = ({
-  value,
-  max,
-  min = 16,
-  chars,
-  cap,
-  wrap = false,
-  className,
-  numClassName,
-}: {
-  value: string
-  max: number
-  min?: number
-  chars?: number
-  /** Extra upper bound, for example "30svh". */
-  cap?: string
-  wrap?: boolean
-  className?: string
-  numClassName?: string
-}) => {
-  const longest =
-    chars ??
-    (wrap
-      ? Math.max(...value.split(" ").map((word) => word.length))
-      : value.length)
-  const fit = `${Math.floor(1000 / (longest * GLYPH)) / 10}cqi`
-  return (
-    <span className={cn("fit-box", className)}>
-      <b
-        className={cn("fit", wrap && "fit-wrap", numClassName)}
-        style={
-          {
-            "--fit": cap ? `min(${fit}, ${cap})` : fit,
-            "--fit-min": `${min}px`,
-            "--fit-max": `${max}px`,
-          } as React.CSSProperties
-        }
-      >
-        {value}
-      </b>
-    </span>
-  )
-}
-
 /** A number plus a short label. */
 export const StatBlock = ({
   value,
   label,
-  chars,
+  group,
   max = 46,
+  maxMobile = 30,
   className,
   numClassName,
 }: {
   value: string
   label: string
-  chars?: number
+  /** Stats in one row share a size. */
+  group?: string
   max?: number
+  maxMobile?: number
   className?: string
   numClassName?: string
 }) => (
@@ -176,7 +128,8 @@ export const StatBlock = ({
     <Fit
       value={value}
       max={max}
-      chars={chars}
+      maxMobile={maxMobile}
+      group={group}
       numClassName={cn("font-bold tracking-[-0.03em]", numClassName)}
     />
     <span className="mt-2 block font-mono text-[11px] text-ink/70 sm:text-[13px]">

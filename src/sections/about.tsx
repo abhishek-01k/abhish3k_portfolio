@@ -5,8 +5,6 @@ import { BrandIcon, LineIcon } from "@/src/components/icons"
 import { ABOUT } from "@/src/config/constants"
 import { revealScene, useScene } from "@/src/lib/motion"
 
-const FACT_CHARS = Math.max(...ABOUT.facts.map((f) => f.value.length))
-
 /** 01. Who he is, before any work is shown. */
 export const About = () => {
   const ref = useScene(revealScene)
@@ -53,7 +51,7 @@ export const About = () => {
                 <Fit
                   value={fact.value}
                   max={44}
-                  chars={FACT_CHARS}
+                  maxMobile={30}
                   numClassName="font-extrabold tracking-[-0.04em] text-blue"
                 />
                 <span className="mt-2.5 block font-mono text-[10.5px] font-medium tracking-[0.06em] text-ink/70 uppercase lg:text-xs">

@@ -15,8 +15,6 @@ import {
   type Scene,
 } from "@/src/lib/motion"
 
-const STEP_CHARS = Math.max(...TRIGGERFY.steps.map((s) => s.length))
-
 const Avatar = ({ on = false }: { on?: boolean }) => (
   <span
     className={
@@ -142,7 +140,8 @@ export const Triggerfy = () => {
                   <Fit
                     value={step}
                     max={40}
-                    chars={STEP_CHARS}
+                    maxMobile={24}
+                    group="funnel"
                     numClassName="font-bold tracking-[-0.03em]"
                   />
                 </h3>

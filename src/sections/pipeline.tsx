@@ -14,7 +14,6 @@ import { COURSEIT } from "@/src/config/constants"
 import { boxIn, MOTION, onEnter, useScene, type Scene } from "@/src/lib/motion"
 
 const P = COURSEIT.pipeline
-const WORD_CHARS = Math.max(...P.steps.map((s) => s.word.length))
 
 const scene: Scene = (mm, root) => {
   mm.add(MOTION, () => {
@@ -79,7 +78,8 @@ export const Pipeline = () => {
                   <Fit
                     value={step.word}
                     max={32}
-                    chars={WORD_CHARS}
+                    maxMobile={24}
+                    group="pipe"
                     numClassName="font-bold tracking-[-0.025em]"
                   />
                 </h3>
