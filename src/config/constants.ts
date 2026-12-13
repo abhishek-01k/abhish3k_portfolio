@@ -147,6 +147,11 @@ export const JOURNEY = {
   marker: "8 Dec 2026: daily posts",
 }
 
+export const MORE = {
+  title: "More builds",
+  line: "side projects and hackathon work",
+}
+
 export const PROJECTS = [
   {
     name: "Omni Tutor",
@@ -176,4 +181,10 @@ export const WINS = {
   ],
   /** Unnamed wins still to confirm. Shown as dashed cards in development only. */
   placeholders: 2,
+}
+
+export const CONTACT = {
+  lead: "Let's",
+  accent: "talk",
+  timeLabel: "Bangalore",
 }
