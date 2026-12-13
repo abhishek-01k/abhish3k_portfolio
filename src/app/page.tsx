@@ -1,12 +1,16 @@
 import { SectionTitle } from "@/src/components/blueprint"
 import { NAV } from "@/src/config/constants"
+import { CourseItStory } from "@/src/sections/courseit-story"
 import { Hero } from "@/src/sections/hero"
+import { Pipeline } from "@/src/sections/pipeline"
 
 export default function Page() {
   return (
     <main id="top" className="pt-16">
       <Hero />
-      {NAV.map((item) => (
+      <CourseItStory />
+      <Pipeline />
+      {NAV.slice(1).map((item) => (
         <section
           key={item.href}
           id={item.href.slice(1)}

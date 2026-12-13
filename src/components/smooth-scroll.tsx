@@ -23,6 +23,8 @@ export const SmoothScroll = ({ children }: { children: React.ReactNode }) => {
     const tick = (time: number) => lenis.raf(time * 1000)
     gsap.ticker.add(tick)
     gsap.ticker.lagSmoothing(0)
+    // pins measure the page, so measure again once the web fonts are in
+    document.fonts.ready.then(() => ScrollTrigger.refresh())
 
     return () => {
       gsap.ticker.remove(tick)
