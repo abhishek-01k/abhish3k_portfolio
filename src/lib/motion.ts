@@ -11,6 +11,9 @@ gsap.config({ nullTargetWarn: false })
 export const MOTION = "(prefers-reduced-motion: no-preference)"
 export const DESKTOP = `(min-width: 1024px) and ${MOTION}`
 export const MOBILE = `(max-width: 1023.98px) and ${MOTION}`
+/** Pinned and sideways scenes need room. Below this they are a plain vertical stack. */
+export const PIN = `(min-width: 768px) and ${MOTION}`
+export const PIN_TABLET = `(min-width: 768px) and (max-width: 1023.98px) and ${MOTION}`
 
 /** Height of the fixed top bar. Pins start below it. */
 export const BAR = 64

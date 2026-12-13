@@ -121,7 +121,7 @@ export const Journey = () => {
     >
       <div className="mx-auto max-w-[1440px] px-5 pt-16 pb-[72px] lg:px-16 lg:pt-28 lg:pb-[120px]">
         <SectionHeader
-          index="04"
+          index="03"
           title={JOURNEY.title}
           subtitle={JOURNEY.line}
         />
@@ -244,7 +244,7 @@ export const Journey = () => {
                 href={IG.href}
                 target="_blank"
                 rel="noreferrer"
-                className="ml-auto font-mono text-[13px] font-medium tracking-normal text-ink/70 hover:text-deep"
+                className="ml-auto inline-flex min-h-11 items-center font-mono text-[13px] font-medium tracking-normal text-ink/70 hover:text-deep"
               >
                 {IG.handle}
               </a>
@@ -296,7 +296,7 @@ export const Journey = () => {
           </div>
         </div>
       </div>
-      <Fig label="04" />
+      <Fig label="03" />
     </section>
   )
 }

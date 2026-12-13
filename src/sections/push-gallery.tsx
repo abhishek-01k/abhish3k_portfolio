@@ -6,14 +6,14 @@ import { PUSH_CHAIN } from "@/src/config/constants"
 import {
   BAR,
   gsap,
-  MOTION,
+  PIN,
   ScrollTrigger,
   useScene,
   type Scene,
 } from "@/src/lib/motion"
 
 const scene: Scene = (mm, root) => {
-  mm.add(MOTION, () => {
+  mm.add(PIN, () => {
     const q = gsap.utils.selector(root)
     const pin = q(".gallery-pin")[0]
     const track = q(".gallery-track")[0]

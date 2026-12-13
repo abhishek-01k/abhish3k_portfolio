@@ -137,9 +137,9 @@ export const CaseHeader = ({
             href={href}
             target="_blank"
             rel="noreferrer"
-            className="border-b border-blue text-blue hover:border-deep hover:text-deep"
+            className="inline-flex min-h-11 items-center text-blue hover:text-deep"
           >
-            {site} ↗
+            <span className="border-b border-current">{site} ↗</span>
           </a>
         </>
       ) : null}

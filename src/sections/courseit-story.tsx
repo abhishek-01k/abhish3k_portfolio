@@ -7,7 +7,7 @@ import {
   boxIn,
   DESKTOP,
   gsap,
-  MOBILE,
+  PIN_TABLET,
   useScene,
   type Scene,
 } from "@/src/lib/motion"
@@ -119,7 +119,7 @@ const build = (root: HTMLElement, desktop: boolean) => {
 
 const scene: Scene = (mm, root) => {
   mm.add(DESKTOP, () => build(root, true))
-  mm.add(MOBILE, () => build(root, false))
+  mm.add(PIN_TABLET, () => build(root, false))
 }
 
 /** F2. Pinned story: a YouTube link becomes a course, then the counter lands. */

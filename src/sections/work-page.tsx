@@ -116,9 +116,13 @@ export const WorkPage = ({
             {work.blocks.slice(0, 6).map((block, i) => (
               <div
                 key={block.title}
-                className="grid items-start gap-6 lg:grid-cols-2 lg:gap-16"
+                className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-2 lg:gap-16"
               >
-                <div className={i % 2 && block.shot ? "lg:order-2" : undefined}>
+                <div
+                  className={
+                    i % 2 && block.shot ? "min-w-0 lg:order-2" : "min-w-0"
+                  }
+                >
                   <span className="font-mono text-[13px] font-medium text-blue">
                     0{i + 1}
                   </span>
@@ -129,14 +133,17 @@ export const WorkPage = ({
                     {block.body}
                   </p>
                   {block.stat ? (
-                    <p className="mt-6 flex items-baseline gap-3">
-                      <b className="text-[40px] leading-none font-extrabold tracking-[-0.045em] whitespace-nowrap text-blue lg:text-[64px]">
-                        {block.stat.value}
-                      </b>
-                      <span className="font-mono text-[11px] font-medium tracking-[0.06em] text-ink/70 uppercase lg:text-xs">
+                    <div className="mt-6">
+                      <Fit
+                        value={block.stat.value}
+                        max={64}
+                        maxMobile={40}
+                        numClassName="font-extrabold tracking-[-0.045em] text-blue"
+                      />
+                      <span className="mt-2 block font-mono text-[11px] font-medium tracking-[0.06em] text-ink/70 uppercase lg:text-xs">
                         {block.stat.label}
                       </span>
-                    </p>
+                    </div>
                   ) : null}
                 </div>
                 {block.shot ? <Shot {...block.shot} /> : null}

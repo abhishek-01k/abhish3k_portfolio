@@ -7,14 +7,14 @@ export const Footer = () => (
       <span>
         {SITE.name} · © {FOOTER.year}
       </span>
-      <ul className="flex flex-wrap gap-x-6 gap-y-2 text-ink/70">
+      <ul className="flex flex-wrap gap-x-4 text-ink/70">
         {SITE.socials.map((social) => (
           <li key={social.label}>
             <a
               href={social.href}
               target="_blank"
               rel="noreferrer"
-              className="hover:text-deep"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-deep"
             >
               {social.label}
             </a>

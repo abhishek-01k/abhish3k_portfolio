@@ -7,13 +7,15 @@
  *
  * Needs Playwright's Chromium once: npx playwright install chromium --only-shell
  *
- * At each width it loads the page twice (motion on, then prefers-reduced-motion)
- * and fails if:
+ * It checks the landing page and every /work/* page. At each width it loads the
+ * page twice (motion on, then prefers-reduced-motion) and fails if:
  *   1. the document scrolls sideways,
  *   2. anything inside a card or stat box is wider than its box
  *      (scrollWidth > clientWidth + 1),
  *   3. a card or stat box sticks out past the viewport, even where a parent clips it,
- *   4. any other visible element sticks out past the viewport without being clipped.
+ *   4. any other visible element sticks out past the viewport without being clipped,
+ *   5. at 768px and below, a link or button is smaller than 44px in both directions
+ *      (links inside a sentence are exempt).
  *
  * Elements under [data-overflow-ok] are skipped: the hero construction drawing,
  * the Push Chain card track and marquee (they move sideways on purpose) and the
@@ -28,12 +30,29 @@ if (!process.env.PLAYWRIGHT_BROWSERS_PATH && existsSync(LOCAL_BROWSERS))
   process.env.PLAYWRIGHT_BROWSERS_PATH = LOCAL_BROWSERS
 const { chromium } = await import("playwright")
 
-const HEIGHTS = { 1440: 900, 1280: 800, 1024: 768, 800: 1000, 390: 844 }
+const HEIGHTS = {
+  1440: 900,
+  1280: 800,
+  1024: 768,
+  800: 1000,
+  768: 1024,
+  390: 844,
+  360: 740,
+}
+const PAGES = [
+  "/",
+  "/work/courseit",
+  "/work/triggerfy",
+  "/work/push-chain",
+  "/work/fluxdev",
+  "/work/omni-tutor",
+  "/work/farfield",
+]
 const argWidths = process.argv.indexOf("--widths")
 const VIEWPORTS = (
   argWidths > -1
     ? process.argv[argWidths + 1].split(",").map(Number)
-    : [1440, 1280, 1024, 800, 390]
+    : [1440, 1280, 1024, 800, 768, 390, 360]
 ).map((width) => ({ width, height: HEIGHTS[width] ?? 900 }))
 const PORT = 3010
 const argUrl = process.argv.indexOf("--url")
@@ -136,42 +155,61 @@ const inspect = () => {
       `element past the viewport by ${Math.round(outside(el))}px: ${name(el)}`
     )
   })
+
+  // 5. tap targets on small screens
+  if (vw <= 768)
+    document.querySelectorAll("a[href], button").forEach((el) => {
+      if (el.closest(OK) || !shown(el)) return
+      const r = el.getBoundingClientRect()
+      if (!r.width || !r.height) return
+      if (r.height < 43.5 && r.width < 43.5)
+        out.push(
+          `tap target ${Math.round(r.width)}x${Math.round(r.height)}px: ${name(el)}`
+        )
+      else if (r.height < 43.5)
+        out.push(`tap target only ${Math.round(r.height)}px tall: ${name(el)}`)
+    })
   return out
 }
 
 const browser = await chromium.launch()
 let failures = 0
 
-for (const viewport of VIEWPORTS) {
-  for (const reducedMotion of ["no-preference", "reduce"]) {
-    const context = await browser.newContext({ viewport, reducedMotion })
-    const page = await context.newPage()
-    await page.goto(url, { waitUntil: "networkidle" })
-    await page.evaluate(() => document.fonts.ready)
-    await page.waitForTimeout(600)
+for (const path of PAGES) {
+  console.log(`\n${path}`)
+  for (const viewport of VIEWPORTS) {
+    const failed = []
+    for (const reducedMotion of ["no-preference", "reduce"]) {
+      const context = await browser.newContext({ viewport, reducedMotion })
+      const page = await context.newPage()
+      await page.goto(url + path, { waitUntil: "networkidle" })
+      await page.evaluate(() => document.fonts.ready)
+      await page.waitForTimeout(500)
 
-    const problems = new Set()
-    const height = await page.evaluate(
-      () => document.documentElement.scrollHeight
-    )
-    // walk the whole page so every scroll-driven state gets checked
-    for (let y = 0; y <= height; y += Math.round(viewport.height * 0.8)) {
-      await page.evaluate((top) => window.scrollTo(0, top), y)
-      await page.waitForTimeout(reducedMotion === "reduce" ? 30 : 160)
+      const problems = new Set()
+      const height = await page.evaluate(
+        () => document.documentElement.scrollHeight
+      )
+      // walk the whole page so every scroll-driven state gets checked
+      for (let y = 0; y <= height; y += Math.round(viewport.height * 0.8)) {
+        await page.evaluate((top) => window.scrollTo(0, top), y)
+        await page.waitForTimeout(reducedMotion === "reduce" ? 30 : 140)
+        for (const problem of await page.evaluate(inspect))
+          problems.add(problem)
+      }
+      await page.waitForTimeout(300)
       for (const problem of await page.evaluate(inspect)) problems.add(problem)
-    }
-    await page.waitForTimeout(400)
-    for (const problem of await page.evaluate(inspect)) problems.add(problem)
 
-    const label = `${viewport.width}px ${reducedMotion === "reduce" ? "reduced motion" : "motion"}`
-    if (problems.size) {
-      failures += problems.size
-      console.log(`FAIL ${label}`)
-      for (const problem of problems) console.log(`  - ${problem}`)
-    } else {
-      console.log(`ok   ${label}`)
+      const mode = reducedMotion === "reduce" ? "reduced motion" : "motion"
+      if (problems.size) {
+        failures += problems.size
+        failed.push(mode)
+        console.log(`  FAIL ${viewport.width}px ${mode}`)
+        for (const problem of problems) console.log(`    - ${problem}`)
+      }
+      await context.close()
     }
-    await context.close()
+    if (!failed.length) console.log(`  ok   ${viewport.width}px`)
   }
 }
 
@@ -182,4 +220,4 @@ if (failures) {
   console.log(`\n${failures} overflow problem(s).`)
   process.exit(1)
 }
-console.log("\nNo overflow at any width.")
+console.log("\nNo overflow on any page at any width.")

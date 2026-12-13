@@ -55,7 +55,7 @@ export const Contact = () => {
     >
       <div className="mx-auto flex min-h-[calc(100svh-64px)] max-w-[1440px] flex-col px-5 pt-16 pb-20 lg:px-16 lg:pt-28 lg:pb-24">
         <SectionHeader
-          index="06"
+          index="05"
           title={CONTACT.title}
           subtitle={CONTACT.subtitle}
         >
@@ -83,9 +83,11 @@ export const Contact = () => {
           <Magnetic className="contact-rise inline-block" strength={0.2}>
             <a
               href={`mailto:${SITE.email}`}
-              className="border-b-2 border-blue pb-1.5 text-[6.3vw] leading-tight font-semibold tracking-[-0.03em] hover:text-deep sm:text-4xl lg:text-[54px]"
+              className="inline-flex min-h-11 items-center text-[6.3vw] leading-tight font-semibold tracking-[-0.03em] hover:text-deep sm:text-4xl lg:text-[54px]"
             >
-              {SITE.email} ↗
+              <span className="border-b-2 border-blue pb-1.5">
+                {SITE.email} ↗
+              </span>
             </a>
           </Magnetic>
           <Needs className="h-28 w-24">photo</Needs>
@@ -101,7 +103,7 @@ export const Contact = () => {
                     href={social.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-3 hover:text-deep"
+                    className="inline-flex min-h-11 items-center gap-3 hover:text-deep"
                   >
                     {icon ? (
                       <BrandIcon name={icon} className="text-[0.8em]" />
@@ -120,7 +122,7 @@ export const Contact = () => {
           </p>
         </div>
       </div>
-      <Fig label="06" />
+      <Fig label="05" />
     </section>
   )
 }
