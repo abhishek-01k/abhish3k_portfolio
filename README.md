@@ -1,33 +1,34 @@
-# Abhishek Portfolio
+# abhish3k.xyz
 
-Personal portfolio for Abhishek, a software developer, AI engineer, and
-blockchain developer who designs and ships full-stack applications, AI-powered
-tools, and on-chain protocols from idea to production.
-
-The site highlights my projects, experience, skills, recommendations, and ways
-to get in touch.
+Portfolio of Abhishek Kumar, Software Engineer (Full-Stack & AI). One page in
+the Blueprint look: paper, ink, one blue and a 32px drawing grid.
 
 ## Editing content
 
-All copy lives in `src/config/constants.ts`:
+All copy and every number lives in `src/config/constants.ts`. The only numbers
+allowed on the site are the ones in `docs/redesign/FACTS.md`.
 
-- `SITE` — name, role, email, resume link and socials
-- `PROJECTS` — the work section, the `/projects` page and each case study
-- `ACHIEVEMENTS` — cards on the wins wall (`type`, `pin`, `rotation` and
-  `position` control how each one is pinned to the board)
-- `TIMELINE` — the experience changelog
-- `RECOMMENDATIONS` — testimonials
+- `SITE`: name, role, proof line, email and socials
+- `CONFIRM`: values that still need the owner's confirmation. Change one here
+  and the site follows. Unconfirmed items render a dashed `NEEDS` box in
+  development and nothing in production.
+- `COURSEIT`, `PUSH_CHAIN`, `TRIGGERFY`, `JOURNEY`, `PROJECTS`, `WINS`,
+  `CONTACT`: one block per section
 
-### Adding the showreel
+Sections are in `src/sections`, shared pieces in `src/components`, and the GSAP
+helpers in `src/lib/motion.ts`. The approved frames and the text limits are in
+`docs/redesign`.
 
-Drop the video into `public/` (e.g. `public/reel.mp4`) and set
-`REEL_SRC = "/reel.mp4"` in `src/config/constants.ts`. Until then the hero
-shows the "in production" reel frame.
+## Motion
+
+Pinned scenes use GSAP ScrollTrigger with Lenis smooth scroll. Every scene runs
+inside `prefers-reduced-motion: no-preference`; without it the page is plain,
+fully visible markup.
 
 ## Development
 
 ```bash
 npm install
 npm run dev
-npm run typecheck && npm run lint
+npm run typecheck && npm run lint && npm run build
 ```
