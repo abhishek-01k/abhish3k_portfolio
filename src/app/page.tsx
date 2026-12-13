@@ -2,8 +2,10 @@ import { SectionTitle } from "@/src/components/blueprint"
 import { NAV } from "@/src/config/constants"
 import { CourseItStory } from "@/src/sections/courseit-story"
 import { Hero } from "@/src/sections/hero"
+import { Journey } from "@/src/sections/journey"
 import { Pipeline } from "@/src/sections/pipeline"
 import { PushGallery } from "@/src/sections/push-gallery"
+import { Triggerfy } from "@/src/sections/triggerfy"
 
 export default function Page() {
   return (
@@ -12,7 +14,9 @@ export default function Page() {
       <CourseItStory />
       <Pipeline />
       <PushGallery />
-      {NAV.slice(1).map((item) => (
+      <Triggerfy />
+      <Journey />
+      {NAV.slice(2).map((item) => (
         <section
           key={item.href}
           id={item.href.slice(1)}

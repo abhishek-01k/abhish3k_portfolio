@@ -73,105 +73,107 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* ── Blueprint parts ────────────────────────────────────────── */
-.card {
-  border: 1px solid var(--color-ink);
-  background: var(--ticks), var(--color-paper);
-}
+@layer components {
+  /* ── Blueprint parts ────────────────────────────────────────── */
+  .card {
+    border: 1px solid var(--color-ink);
+    background: var(--ticks), var(--color-paper);
+  }
 
-.needs {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 6px 12px;
-  border: 1px dashed var(--color-ink);
-  background:
-    repeating-linear-gradient(45deg, var(--color-grid) 0 1px, transparent 1px 9px),
-    var(--color-paper);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1.4;
-  text-align: center;
-}
+  .needs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    border: 1px dashed var(--color-ink);
+    background:
+      repeating-linear-gradient(45deg, var(--color-grid) 0 1px, transparent 1px 9px),
+      var(--color-paper);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+  }
 
-.dim {
-  position: relative;
-  height: 15px;
-  border-left: 1px solid var(--color-blue);
-  border-right: 1px solid var(--color-blue);
-}
-.dim::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 7px;
-  border-top: 1px solid var(--color-blue);
-}
-.dim i {
-  position: absolute;
-  top: 3px;
-  border: 4px solid transparent;
-}
-.dim i:first-of-type {
-  left: 0;
-  border-left: 0;
-  border-right: 9px solid var(--color-blue);
-}
-.dim i:last-of-type {
-  right: 0;
-  border-right: 0;
-  border-left: 9px solid var(--color-blue);
-}
-.dim span {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  padding: 0 10px;
-  background: var(--color-paper);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-blue);
-  white-space: nowrap;
-}
+  .dim {
+    position: relative;
+    height: 15px;
+    border-left: 1px solid var(--color-blue);
+    border-right: 1px solid var(--color-blue);
+  }
+  .dim::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 7px;
+    border-top: 1px solid var(--color-blue);
+  }
+  .dim i {
+    position: absolute;
+    top: 3px;
+    border: 4px solid transparent;
+  }
+  .dim i:first-of-type {
+    left: 0;
+    border-left: 0;
+    border-right: 9px solid var(--color-blue);
+  }
+  .dim i:last-of-type {
+    right: 0;
+    border-right: 0;
+    border-left: 9px solid var(--color-blue);
+  }
+  .dim span {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    padding: 0 10px;
+    background: var(--color-paper);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-blue);
+    white-space: nowrap;
+  }
 
-.sk {
-  display: block;
-  height: 10px;
-  background: var(--color-grid);
-}
+  .sk {
+    display: block;
+    height: 10px;
+    background: var(--color-grid);
+  }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  border: 1px solid var(--color-ink);
-  border-radius: 9999px;
-  background: var(--color-paper);
-  padding: 17px 28px;
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1;
-}
-.btn:hover {
-  border-color: var(--color-deep);
-  color: var(--color-deep);
-}
-.btn-primary {
-  border-color: var(--color-blue);
-  background: var(--color-blue);
-  color: var(--color-paper);
-}
-.btn-primary:hover {
-  border-color: var(--color-deep);
-  background: var(--color-deep);
-  color: var(--color-paper);
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 1px solid var(--color-ink);
+    border-radius: 9999px;
+    background: var(--color-paper);
+    padding: 17px 28px;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .btn:hover {
+    border-color: var(--color-deep);
+    color: var(--color-deep);
+  }
+  .btn-primary {
+    border-color: var(--color-blue);
+    background: var(--color-blue);
+    color: var(--color-paper);
+  }
+  .btn-primary:hover {
+    border-color: var(--color-deep);
+    background: var(--color-deep);
+    color: var(--color-paper);
+  }
 }
 
 /* ── F1 hero ────────────────────────────────────────────────── */
@@ -565,5 +567,97 @@ html.lenis body {
 @media (max-height: 700px) {
   .gallery[data-pinned] .gallery-mq {
     display: none;
+  }
+}
+
+/* ── F5 Triggerfy funnel ────────────────────────────────────── */
+.funnel-link {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .funnel-link {
+    display: block;
+    position: relative;
+    flex: none;
+    width: 40px;
+    align-self: center;
+    border-top: 1px solid var(--color-blue);
+  }
+  .funnel-link b {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 14px;
+    height: 14px;
+    margin: -7.5px 0 0 -7px;
+    background: var(--color-blue);
+    transform: rotate(45deg);
+    visibility: hidden;
+  }
+  .funnel-link:last-of-type b {
+    visibility: visible;
+  }
+}
+
+/* ── F6 growth chart ────────────────────────────────────────── */
+.chart {
+  container-type: inline-size;
+}
+.chart-line {
+  fill: none;
+  stroke: var(--color-blue);
+  stroke-width: 7;
+  stroke-linejoin: miter;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+.chart-mark {
+  transform: scale(2.2);
+}
+.chart-pen {
+  visibility: hidden;
+}
+.chart-card {
+  padding: 14px 18px;
+}
+.chart-card b {
+  display: block;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--color-blue);
+}
+.chart-card p {
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+@media (min-width: 1024px) {
+  .chart-line {
+    stroke-width: 2.5;
+  }
+  .chart-mark {
+    transform: none;
+  }
+  .chart-cards {
+    display: block;
+    margin: 0;
+  }
+  /* cards sit on the chart and scale with it */
+  .chart-card {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    padding: 1.1cqw 1.4cqw;
+  }
+  .chart-card b {
+    font-size: 4.06cqw;
+  }
+  .chart-card p {
+    margin-top: 0.6cqw;
+    font-size: max(13px, 1.33cqw);
+    white-space: nowrap;
   }
 }
