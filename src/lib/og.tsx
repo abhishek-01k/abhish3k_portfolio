@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises"
+import { join } from "node:path"
 import { ImageResponse } from "next/og"
 
 import { SITE } from "@/src/config/constants"
@@ -64,6 +66,10 @@ export const renderOgImage = async (card?: OgCard) => {
     ])
   ).filter((font): font is Font => font !== null)
 
+  const avatar = await readFile(join(process.cwd(), "public", SITE.avatar))
+    .then((file) => `data:image/jpeg;base64,${file.toString("base64")}`)
+    .catch(() => null)
+
   return new ImageResponse(
     <div
       style={{
@@ -88,7 +94,19 @@ export const renderOgImage = async (card?: OgCard) => {
           fontSize: 22,
         }}
       >
-        <span>{SITE.domain}</span>
+        <span style={{ display: "flex", alignItems: "center", gap: 16 }}>
+          {avatar ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={avatar}
+              alt=""
+              width={64}
+              height={64}
+              style={{ borderRadius: 999, border: `1px solid ${INK}` }}
+            />
+          ) : null}
+          {SITE.domain}
+        </span>
         <span
           style={{
             display: "flex",

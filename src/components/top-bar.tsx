@@ -1,12 +1,13 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
 import { BrandIcon } from "@/src/components/icons"
 import { NAV, SITE } from "@/src/config/constants"
-import { cn } from "@/src/lib/utils"
+import { cn, withBasePath } from "@/src/lib/utils"
 
 const ICON_LINKS = SITE.socials.filter(
   (s) => s.label === "Instagram" || s.label === "GitHub"
@@ -39,9 +40,13 @@ export const TopBar = () => {
     <header className="fixed inset-x-0 top-0 z-50 h-16 border-b border-ink bg-paper">
       <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-5 font-mono text-[11px] font-medium sm:text-[13px] lg:px-16">
         <Link href="/#top" className="flex items-center gap-2.5">
-          <i className="grid size-7 place-items-center bg-ink font-sans text-[13px] font-extrabold tracking-[-0.04em] text-paper not-italic">
-            AK
-          </i>
+          <Image
+            src={withBasePath(SITE.avatar)}
+            alt={SITE.name}
+            width={32}
+            height={32}
+            className="size-8 rounded-full border border-ink object-cover"
+          />
           <span className="hidden sm:inline">{SITE.domain}</span>
         </Link>
         <div className="flex items-center">

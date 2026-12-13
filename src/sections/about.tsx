@@ -1,9 +1,12 @@
 "use client"
 
+import Image from "next/image"
+
 import { Fit, Fig, SectionHeader } from "@/src/components/blueprint"
 import { BrandIcon, LineIcon } from "@/src/components/icons"
-import { ABOUT } from "@/src/config/constants"
+import { ABOUT, SITE } from "@/src/config/constants"
 import { revealScene, useScene } from "@/src/lib/motion"
+import { withBasePath } from "@/src/lib/utils"
 
 /** 01. Who he is, before any work is shown. */
 export const About = () => {
@@ -23,7 +26,22 @@ export const About = () => {
           subtitle={ABOUT.subtitle}
         />
 
-        <div className="mt-9 grid items-start gap-7 lg:mt-16 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-16">
+        <div className="mt-9 grid items-center gap-7 lg:mt-16 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-16">
+          <figure className="card w-full max-w-[280px] p-2.5 lg:max-w-none">
+            <div className="relative aspect-[4/5] overflow-hidden border border-ink">
+              <Image
+                src={withBasePath(SITE.photo)}
+                alt={`Portrait of ${SITE.name}`}
+                fill
+                sizes="(min-width: 1024px) 300px, 280px"
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="mt-2 flex justify-between gap-2.5 font-mono text-[10.5px] font-medium tracking-[0.08em] text-ink/70 uppercase">
+              <span>FIG. 01 A</span>
+              <span>{SITE.name}</span>
+            </figcaption>
+          </figure>
           <p className="text-[29px] leading-[1.08] font-semibold tracking-[-0.03em] lg:text-[46px]">
             {ABOUT.lede.map((run) =>
               "em" in run ? (
@@ -38,7 +56,13 @@ export const About = () => {
               )
             )}
           </p>
-          <ul data-reveal className="grid grid-cols-2 gap-2.5 lg:gap-4">
+        </div>
+
+        <div className="mt-7 lg:mt-12">
+          <ul
+            data-reveal
+            className="grid grid-cols-2 gap-2.5 lg:grid-cols-4 lg:gap-4"
+          >
             {ABOUT.facts.map((fact) => (
               <li
                 key={fact.label}
