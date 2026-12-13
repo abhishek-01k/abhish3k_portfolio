@@ -291,18 +291,88 @@ export const JOURNEY = {
   },
 }
 
+export type Win = {
+  title: string
+  tag: string
+  /** Project name, then the prize or track, when it could be verified. */
+  detail?: string
+  /** Where the win can be checked. */
+  href?: string
+  icon?: "ethereum" | "bitcoin" | "bnbchain" | "circle" | "nvidia"
+}
+
+/**
+ * Wins and programs from the resume. `detail` and `href` are only set where
+ * the project and prize were found on the public ETHGlobal showcase (through
+ * its Medalist index) or on the GitHub profile README. No prize is invented.
+ */
 export const WINS = {
   title: "Wins",
   count: "10x",
   line: "hackathon winner",
   cards: [
-    { title: "BNB Chain", tag: "Winner", icon: "bnbchain" },
-    { title: "Circle ProDev", tag: "Winner", icon: "circle" },
-    { title: "ETH SEA", tag: "Finalist", icon: "ethereum" },
-    { title: "NVIDIA Inception", tag: "Accepted", icon: "nvidia" },
-  ] as const,
-  /** Unnamed wins still to confirm. Shown as dashed cards in development only. */
-  placeholders: 2,
+    {
+      title: "ETHGlobal Prague",
+      tag: "Winner",
+      detail: "ChainFlash Pro · 1inch and Yellow prizes",
+      href: "https://ethglobal.com/showcase/chainflash-pro-tpwb3",
+      icon: "ethereum",
+    },
+    {
+      title: "ETHGlobal Singapore",
+      tag: "Winner",
+      detail: "XChain Investments · 1inch and Sign Protocol prizes",
+      href: "https://ethglobal.com/showcase/xchain-investments-4fu2t",
+      icon: "ethereum",
+    },
+    {
+      title: "ETHGlobal Bangkok",
+      tag: "Winner",
+      detail: "Defi Simplify · Polygon AggLayer prize",
+      href: "https://ethglobal.com/showcase/defi-simplify-ocinu",
+      icon: "ethereum",
+    },
+    {
+      title: "Encode Bitcoin",
+      tag: "3 prizes",
+      detail: "One-click BTC Investments · BOB and Rootstock",
+      href: "https://github.com/abhishek-01k",
+      icon: "bitcoin",
+    },
+    {
+      title: "BNB Chain Bangkok",
+      tag: "Winner",
+      detail: "TradeX",
+      href: "https://github.com/abhishek-01k",
+      icon: "bnbchain",
+    },
+    {
+      title: "Circle ProDev",
+      tag: "Winner",
+      href: "https://github.com/abhishek-01k",
+      icon: "circle",
+    },
+    {
+      title: "ETH SEA",
+      tag: "Finalist",
+      detail: "ZK MultiPlayer Card Game",
+      href: "https://medalist.build/builders/abhishek-01k",
+      icon: "ethereum",
+    },
+    {
+      title: "Nebius x NVIDIA",
+      tag: "Built CourseIt",
+      detail: "Hackathon",
+      icon: "nvidia",
+    },
+    {
+      title: "NVIDIA Inception",
+      tag: "Accepted",
+      detail: "CourseIt · Nov 2026",
+      icon: "nvidia",
+    },
+    { title: "Base Fellowship", tag: "Alumnus" },
+  ] satisfies Win[] as Win[],
 }
 
 export const CONTACT = {
