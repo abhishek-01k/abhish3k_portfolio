@@ -42,12 +42,44 @@ export const Logo = ({
   </span>
 )
 
-/** A real screenshot in a thin blueprint frame with corner ticks and a FIG caption. */
+/** The thin blueprint frame every picture sits in: corner ticks and a FIG caption. */
+export const Frame = ({
+  caption,
+  source,
+  free = false,
+  className,
+  children,
+}: {
+  caption: string
+  source: string
+  /** The content sets the height. Without it the frame is 16:10. */
+  free?: boolean
+  className?: string
+  children: React.ReactNode
+}) => (
+  <figure className={cn("card p-2.5", className)}>
+    <div
+      className={cn(
+        "relative overflow-hidden border border-ink",
+        !free && "aspect-[16/10]"
+      )}
+    >
+      {children}
+    </div>
+    <figcaption className="mt-2 flex justify-between gap-2.5 font-mono text-[10.5px] font-medium tracking-[0.08em] text-ink/70 uppercase">
+      <span>{caption}</span>
+      <span>{source}</span>
+    </figcaption>
+  </figure>
+)
+
+/** A real screenshot or product image in the blueprint frame. */
 export const Shot = ({
   src,
   alt,
   caption,
   source,
+  fit = "cover",
   position = "top",
   priority = false,
   className,
@@ -56,27 +88,22 @@ export const Shot = ({
   alt: string
   caption: string
   source: string
+  fit?: "cover" | "contain"
   position?: string
   priority?: boolean
   className?: string
 }) => (
-  <figure className={cn("card p-2.5", className)}>
-    <div className="relative aspect-[16/10] overflow-hidden border border-ink">
-      <Image
-        src={withBasePath(src)}
-        alt={alt}
-        fill
-        sizes="(min-width: 1024px) 45vw, 92vw"
-        priority={priority}
-        className="object-cover"
-        style={{ objectPosition: position }}
-      />
-    </div>
-    <figcaption className="mt-2 flex justify-between gap-2.5 font-mono text-[10.5px] font-medium tracking-[0.08em] text-ink/70 uppercase">
-      <span>{caption}</span>
-      <span>{source}</span>
-    </figcaption>
-  </figure>
+  <Frame caption={caption} source={source} className={className}>
+    <Image
+      src={withBasePath(src)}
+      alt={alt}
+      fill
+      sizes="(min-width: 1024px) 45vw, 92vw"
+      priority={priority}
+      className={fit === "contain" ? "object-contain" : "object-cover"}
+      style={{ objectPosition: fit === "contain" ? "center" : position }}
+    />
+  </Frame>
 )
 
 /** Context first: every case study opens with what it is, before any animation. */

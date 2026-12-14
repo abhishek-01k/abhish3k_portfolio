@@ -94,7 +94,14 @@ export const shownStats = (
 ): Stat[] => stats.filter((stat): stat is Stat => stat.value !== null)
 
 /** Images live in public/brand. Screenshots keep their own colours. */
-export type Shot = { src: string; alt: string; caption: string; source: string }
+export type Shot = {
+  src: string
+  alt: string
+  caption: string
+  source: string
+  /** Shows the whole picture, for one that is not 16:10. */
+  fit?: "contain"
+}
 
 export const ABOUT = {
   title: "About",
@@ -188,14 +195,80 @@ export const COURSEIT = {
       },
       { title: "Manual Backpropagation: Simple Expression", length: "19m" },
     ],
+    /** The video's own YouTube thumbnail, saved locally. */
+    thumbnail: "/shots/karpathy-micrograd.jpg",
+    /**
+     * The same course as a signed-in learner sees it, word for word
+     * ("Logged-in data" in docs/redesign/COURSEIT-EXAMPLE.md, 14 Dec 2026).
+     */
+    placement: {
+      title: "Placement test",
+      progress: "Step 2 of 2 · Question 1 of 10",
+      covers: "Covers: Lesson 2 · Intuition for Derivatives and Gradients",
+      question:
+        "What is the numerical derivative of the function f(x) = 3x² - 4x + 5 at x = 3, approximated using h = 0.001?",
+      options: ["22.0", "14.0", "18.0"],
+      skip: "Skip this question",
+      footer: "No score to beat, and no going back.",
+    },
+    planView: {
+      title: "Your plan · 0 / 14 lessons done",
+      tabs: ["Day 1 (today)", "Day 2"],
+      summary: "13 lessons · 2h 14m",
+      rowNote: "Notes and quiz",
+    },
+    quiz: {
+      title: "Quiz · 5 questions",
+      note: "Get one wrong and we'll replay the exact moment that explains it.",
+      label: "Question 3",
+      question:
+        "In the multivariable function d=a·b+c with a=2, b=−3, c=10, what is ∂d/∂a?",
+      options: ["−3", "1", "2", "10"],
+      correct: "−3",
+      correctLabel: "Correct",
+    },
   },
+  /** How it works: one centred card per step, each showing the real screen. */
+  how: [
+    {
+      title: "Paste a YouTube link",
+      line: "Any video or playlist works. This one is Andrej Karpathy's micrograd video.",
+    },
+    {
+      title: "Placement test",
+      line: "A short test skips the lessons you already know.",
+    },
+    {
+      title: "Daily plan",
+      line: "The rest becomes a plan you can finish, one day at a time.",
+    },
+    {
+      title: "Lesson quiz",
+      line: "Every lesson comes with study notes and a quiz.",
+    },
+  ],
+  /**
+   * New learners per week, by the first day of the week (admin "Weekly
+   * cohorts", 14 Dec 2026, in FACTS.md). The chart plots the running total,
+   * which reaches 7,680. Use these for the growth chart only.
+   */
+  growth: {
+    title: "Total learners, week by week",
+    weeks: [
+      { week: "Oct 26", learners: 2 },
+      { week: "Nov 2", learners: 1177 },
+      { week: "Nov 9", learners: 3464 },
+      { week: "Nov 16", learners: 1294 },
+      { week: "Nov 23", learners: 685 },
+      { week: "Nov 30", learners: 497 },
+      { week: "Dec 7", learners: 561 },
+    ],
+    /** The label at the end of the line. */
+    end: STATS.courseit.learners,
+    launch: "Launched 3 Nov 2026",
+  },
+  /** The locked headline proof. Shown beside the growth chart. */
   counter: { value: 5000, suffix: "+", label: "learners in 2 weeks" },
-  /** Under the counter in the story. */
-  stats: shownStats([
-    STATS.courseit.courses,
-    STATS.courseit.quizQuestions,
-    STATS.courseit.biggestDay,
-  ]),
   pipeline: {
     title: "Under the hood",
     line: ["one link in,", "one course out"],
@@ -292,7 +365,48 @@ export const TRIGGERFY = {
       source: "triggerfy.xyz",
     },
   ] satisfies Shot[],
-  steps: ["Comment", "DM", "Click", "CRM"],
+  /**
+   * How it works: Comment, DM, Click, CRM. One of Triggerfy's own product
+   * images per step (public/shots/triggerfy), with the step's number.
+   */
+  how: [
+    {
+      title: "Comment",
+      line: "Someone comments a keyword on a post.",
+      stat: STATS.triggerfy.commentsReplied,
+      src: "/shots/triggerfy/comment.webp",
+      width: 488,
+      height: 338,
+      alt: "A comment asking for the link, and Triggerfy's reply with it",
+    },
+    {
+      title: "DM",
+      line: "Triggerfy sends them a DM with the link.",
+      stat: STATS.triggerfy.dmsSent,
+      src: "/shots/triggerfy/dm.webp",
+      width: 1100,
+      height: 605,
+      alt: "A Triggerfy DM with a View Link button",
+    },
+    {
+      title: "Click",
+      line: "Every click is tracked, so the creator sees which post led to a sale.",
+      stat: STATS.triggerfy.linkClicks,
+      src: "/shots/triggerfy/click.webp",
+      width: 490,
+      height: 300,
+      alt: "A product card and the DM that carries its link",
+    },
+    {
+      title: "CRM",
+      line: "Everyone who replies lands in the creator's audience CRM.",
+      stat: STATS.triggerfy.contactsCaptured,
+      src: "/shots/triggerfy/crm.webp",
+      width: 490,
+      height: 308,
+      alt: "A DM chat that asks for an email and confirms it",
+    },
+  ],
   stack: ["Fastify", "PostgreSQL", "Next.js", "Gemini"],
 }
 

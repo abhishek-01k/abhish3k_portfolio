@@ -8,6 +8,7 @@ import { Logo } from "@/src/components/media"
 import { PROJECTS_HEAD } from "@/src/config/constants"
 import { PROJECTS, workHref, type Work } from "@/src/config/work"
 import { revealScene, useScene } from "@/src/lib/motion"
+import { GrowthSpark } from "@/src/sections/growth-chart"
 import { cn, withBasePath } from "@/src/lib/utils"
 
 const Tile = ({ work }: { work: Work }) => (
@@ -63,13 +64,18 @@ const Tile = ({ work }: { work: Work }) => (
       {work.line}
     </span>
     {work.tileStat ? (
-      <span className="mt-auto flex items-baseline gap-3 px-2.5 pt-5">
-        <b className="text-[34px] leading-none font-extrabold tracking-[-0.04em] whitespace-nowrap text-blue lg:text-[40px]">
-          {work.tileStat.value}
-        </b>
-        <span className="font-mono text-[11px] font-medium tracking-[0.06em] text-ink/70 uppercase lg:text-xs">
-          {work.tileStat.label}
+      <span className="mt-auto flex items-end gap-3 px-2.5 pt-5">
+        <span className="flex items-baseline gap-3">
+          <b className="text-[34px] leading-none font-extrabold tracking-[-0.04em] whitespace-nowrap text-blue lg:text-[40px]">
+            {work.tileStat.value}
+          </b>
+          <span className="font-mono text-[11px] font-medium tracking-[0.06em] text-ink/70 uppercase lg:text-xs">
+            {work.tileStat.label}
+          </span>
         </span>
+        {work.chart === "growth" ? (
+          <GrowthSpark className="ml-auto max-w-[220px] min-w-0 flex-1" />
+        ) : null}
       </span>
     ) : null}
   </Link>

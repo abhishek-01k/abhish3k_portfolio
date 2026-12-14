@@ -4,6 +4,7 @@ import { Fit } from "@/src/components/blueprint"
 import { BrandIcon } from "@/src/components/icons"
 import { CaseHeader, Shot } from "@/src/components/media"
 import { groupOf, GROUPS, workHref, type Work } from "@/src/config/work"
+import { cn } from "@/src/lib/utils"
 import { WorkBlocks } from "@/src/sections/work-blocks"
 
 const Label = ({ children }: { children: React.ReactNode }) => (
@@ -17,14 +18,17 @@ const WRAP = "mx-auto max-w-[1440px] px-5 lg:px-16"
 /**
  * The one template every job and project page uses: hero, headline numbers,
  * "What I built", stack, and links to the next one in the same group.
- * `before` and `after` are where a project's animations go.
+ * `lead`, `before` and `after` are where a project's animations go.
  */
 export const WorkPage = ({
   work,
+  lead,
   before,
   after,
 }: {
   work: Work
+  /** Shows the first headline number its own way, above the others. */
+  lead?: React.ReactNode
   before?: React.ReactNode
   after?: React.ReactNode
 }) => {
@@ -39,6 +43,7 @@ export const WorkPage = ({
     ...(group.length > 1 ? [{ work: next, label: "Next →" }] : []),
   ]
   const fitGroup = `work-numbers-${work.slug}`
+  const numbers = work.numbers.slice(lead ? 1 : 0, 4)
 
   return (
     <article>
@@ -76,8 +81,16 @@ export const WorkPage = ({
         <section className="border-t border-ink">
           <div className={`${WRAP} py-12 lg:py-20`}>
             <Label>In numbers</Label>
-            <dl className="mt-6 grid grid-cols-2 gap-2.5 lg:grid-cols-4 lg:gap-4">
-              {work.numbers.slice(0, 4).map((stat) => (
+            {lead ? <div className="mt-6">{lead}</div> : null}
+            <dl
+              className={cn(
+                "grid gap-2.5 lg:gap-4",
+                lead
+                  ? "mt-2.5 grid-cols-1 sm:grid-cols-3 lg:mt-4"
+                  : "mt-6 grid-cols-2 lg:grid-cols-4"
+              )}
+            >
+              {numbers.map((stat) => (
                 <div
                   key={stat.label}
                   className="card px-4 py-4 lg:px-[22px] lg:py-6"
