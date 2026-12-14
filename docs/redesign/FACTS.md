@@ -78,3 +78,6 @@ Abhishek asked to use these publicly (13 Dec 2026). Show them as rounded "N+" va
 | Contacts captured, link clicks, comments replied | 14,000+, 6,700+, 14,000+ (resume, 4 Dec) | as is |
 
 **Instagram followers, live:** 7,574 on @why_singh_why (Triggerfy dashboard, 13 Dec 2026). Show as 7,500+. This replaces 6,900+.
+
+## CourseIt learner growth (admin "Weekly cohorts", new learners per week, read 14 Dec 2026)
+Week starting: Oct 26: 2 · Nov 2: 1,177 · Nov 9: 3,464 · Nov 16: 1,294 · Nov 23: 685 · Nov 30: 497 · Dec 7: 561. Running total reaches 7,680 (admin shows 7,686 learners). Use only for the growth chart; label the end "7,600+ learners".
