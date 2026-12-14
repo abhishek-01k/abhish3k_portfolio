@@ -2,12 +2,12 @@
  * Overflow check for the built page.
  *
  *   npm run build && node scripts/check-overflow.mjs
- *   node scripts/check-overflow.mjs --url http://localhost:3008   (use a running server)
+ *   node scripts/check-overflow.mjs --url http://localhost:3009   (use a running server)
  *   node scripts/check-overflow.mjs --widths 600,900,1700          (other widths)
  *
  * Needs Playwright's Chromium once: npx playwright install chromium --only-shell
  *
- * It checks the landing page and every /work/* page. At each width it loads the
+ * It checks the landing page and every /work/* and /projects/* page. At each width it loads the
  * page twice (motion on, then prefers-reduced-motion) and fails if:
  *   1. the document scrolls sideways,
  *   2. anything inside a card or stat box is wider than its box
@@ -41,12 +41,12 @@ const HEIGHTS = {
 }
 const PAGES = [
   "/",
-  "/work/courseit",
-  "/work/triggerfy",
   "/work/push-chain",
-  "/work/fluxdev",
-  "/work/omni-tutor",
-  "/work/farfield",
+  "/projects/courseit",
+  "/projects/triggerfy",
+  "/projects/fluxdev",
+  "/projects/omni-tutor",
+  "/projects/farfield",
 ]
 const argWidths = process.argv.indexOf("--widths")
 const VIEWPORTS = (
@@ -54,7 +54,7 @@ const VIEWPORTS = (
     ? process.argv[argWidths + 1].split(",").map(Number)
     : [1440, 1280, 1024, 800, 768, 390, 360]
 ).map((width) => ({ width, height: HEIGHTS[width] ?? 900 }))
-const PORT = 3010
+const PORT = 3009
 const argUrl = process.argv.indexOf("--url")
 const url = argUrl > -1 ? process.argv[argUrl + 1] : `http://localhost:${PORT}`
 
@@ -172,7 +172,11 @@ const inspect = () => {
   return out
 }
 
-const browser = await chromium.launch()
+// if the browser cannot start, do not leave the server running
+const browser = await chromium.launch().catch((error) => {
+  server?.kill()
+  throw error
+})
 let failures = 0
 
 for (const path of PAGES) {

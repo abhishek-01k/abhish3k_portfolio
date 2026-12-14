@@ -12,8 +12,13 @@ allowed on the site are the ones in `docs/redesign/FACTS.md`.
 - `CONFIRM`: values that still need the owner's confirmation. Change one here
   and the site follows. Unconfirmed items render a dashed `NEEDS` box in
   development and nothing in production.
-- `COURSEIT`, `PUSH_CHAIN`, `TRIGGERFY`, `JOURNEY`, `PROJECTS`, `WINS`,
-  `CONTACT`: one block per section
+- `COURSEIT`, `PUSH_CHAIN`, `TRIGGERFY`, `JOURNEY`, `WINS`, `CONTACT`: one
+  block per section
+
+Jobs and projects are entries in `src/config/work.ts`. `kind: "work"` is a job:
+it shows in the Work section and has a page at `/work/[slug]`.
+`kind: "project"` is something he built: it is a tile in the Projects section
+and has a page at `/projects/[slug]`.
 
 Sections are in `src/sections`, shared pieces in `src/components`, and the GSAP
 helpers in `src/lib/motion.ts`. The approved frames and the text limits are in

@@ -55,7 +55,7 @@ export const Contact = () => {
     >
       <div className="mx-auto flex min-h-[calc(100svh-64px)] max-w-[1440px] flex-col px-5 pt-16 pb-20 lg:px-16 lg:pt-28 lg:pb-24">
         <SectionHeader
-          index="05"
+          index="06"
           title={CONTACT.title}
           subtitle={CONTACT.subtitle}
         >
@@ -122,7 +122,7 @@ export const Contact = () => {
           </p>
         </div>
       </div>
-      <Fig label="05" />
+      <Fig label="06" />
     </section>
   )
 }

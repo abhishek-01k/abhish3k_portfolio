@@ -56,7 +56,7 @@ export const Wins = () => {
       className="relative scroll-mt-16 overflow-hidden border-b border-ink"
     >
       <div className="mx-auto max-w-[1440px] px-5 pt-16 pb-[72px] lg:px-16 lg:pt-28 lg:pb-[120px]">
-        <SectionHeader index="04" title={WINS.title} subtitle={WINS.line} />
+        <SectionHeader index="05" title={WINS.title} subtitle={WINS.line} />
         <b className="mt-8 block text-[34vw] leading-[0.82] font-extrabold tracking-[-0.06em] text-blue sm:text-[200px] lg:mt-12">
           {WINS.count}
         </b>
@@ -129,7 +129,7 @@ export const Wins = () => {
           ))}
         </ul>
       </div>
-      <Fig label="04" />
+      <Fig label="05" />
     </section>
   )
 }

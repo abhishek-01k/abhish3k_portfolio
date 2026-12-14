@@ -1,17 +1,17 @@
 import { SITE } from "@/src/config/constants"
-import { getWork, WORKS } from "@/src/config/work"
+import { getWork, JOBS } from "@/src/config/work"
 import { ogSize, renderOgImage } from "@/src/lib/og"
 
 export const dynamic = "force-static"
 export const dynamicParams = false
 export const generateStaticParams = () =>
-  WORKS.map((work) => ({ slug: work.slug }))
+  JOBS.map((work) => ({ slug: work.slug }))
 
 export const alt = SITE.title
 export const size = ogSize
 export const contentType = "image/png"
 
-export default async function WorkOgImage({
+export default async function JobOgImage({
   params,
 }: {
   params: Promise<{ slug: string }>

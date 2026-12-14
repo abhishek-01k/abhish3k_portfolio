@@ -1,6 +1,8 @@
 /**
- * One entry per project. Drives the Work tiles on the landing page and the
- * /work/[slug] pages. Numbers come from docs/redesign/FACTS.md through
+ * One entry per job or project. `kind: "work"` is a job: it shows in the Work
+ * section on the landing page and has a page at /work/[slug]. `kind: "project"`
+ * is something he built: it is a tile in the Projects section and has a page
+ * at /projects/[slug]. Numbers come from docs/redesign/FACTS.md through
  * src/config/constants.ts. Do not add a number that is not in one of them.
  */
 import type { BrandName } from "@/src/components/icons"
@@ -26,6 +28,8 @@ export type WorkBlock = {
 }
 
 export type Work = {
+  /** A job goes in Work, something he built goes in Projects. */
+  kind: "work" | "project"
   slug: string
   name: string
   /** Big tile on the first row of the landing page. */
@@ -53,6 +57,7 @@ export type Work = {
 
 export const WORKS: Work[] = [
   {
+    kind: "project",
     slug: "courseit",
     name: COURSEIT.name,
     featured: true,
@@ -121,6 +126,7 @@ export const WORKS: Work[] = [
     ],
   },
   {
+    kind: "project",
     slug: "triggerfy",
     name: TRIGGERFY.name,
     featured: true,
@@ -168,6 +174,7 @@ export const WORKS: Work[] = [
     ],
   },
   {
+    kind: "work",
     slug: "push-chain",
     name: PUSH_CHAIN.name,
     featured: true,
@@ -225,6 +232,7 @@ export const WORKS: Work[] = [
     ],
   },
   {
+    kind: "project",
     slug: "fluxdev",
     name: "FluxDev",
     featured: false,
@@ -260,6 +268,7 @@ export const WORKS: Work[] = [
     stack: [],
   },
   {
+    kind: "project",
     slug: "omni-tutor",
     name: "Omni Tutor",
     featured: false,
@@ -301,6 +310,7 @@ export const WORKS: Work[] = [
     ],
   },
   {
+    kind: "project",
     slug: "farfield",
     name: "Farfield",
     featured: false,
@@ -343,6 +353,25 @@ export const WORKS: Work[] = [
   },
 ]
 
+/** Jobs, newest first. */
+export const JOBS = WORKS.filter((w) => w.kind === "work")
+/** Things he built. */
+export const PROJECTS = WORKS.filter((w) => w.kind === "project")
+
 export const getWork = (slug: string) => WORKS.find((w) => w.slug === slug)
 
-export const workHref = (slug: string) => `/work/${slug}`
+/** The entries that share a section, and so share previous and next links. */
+export const groupOf = (work: Work) => (work.kind === "work" ? JOBS : PROJECTS)
+
+export const GROUPS = {
+  work: { base: "/work", anchor: "/#work", label: "Work", all: "All work" },
+  project: {
+    base: "/projects",
+    anchor: "/#projects",
+    label: "Projects",
+    all: "All projects",
+  },
+} as const
+
+export const workHref = (work: Pick<Work, "kind" | "slug">) =>
+  `${GROUPS[work.kind].base}/${work.slug}`

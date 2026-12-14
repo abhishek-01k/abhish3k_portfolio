@@ -33,6 +33,7 @@ export const SITE = {
 export const NAV = [
   { label: "About", href: "#about" },
   { label: "Work", href: "#work" },
+  { label: "Projects", href: "#projects" },
   { label: "Journey", href: "#journey" },
   { label: "Wins", href: "#wins" },
   { label: "Contact", href: "#contact" },
@@ -428,8 +429,17 @@ export const CONTACT = {
   timeLabel: "Bangalore",
 }
 
+/** Jobs. The rows come from the `kind: "work"` entries in src/config/work.ts. */
 export const WORK = {
   title: "Work",
+  subtitle: "where I have worked",
+  storiesLabel: "what I built there",
+  more: "More on",
+}
+
+/** Things he built. The tiles come from the `kind: "project"` entries. */
+export const PROJECTS_HEAD = {
+  title: "Projects",
   subtitle: "what I have built",
 }
 

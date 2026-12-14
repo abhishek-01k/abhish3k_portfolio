@@ -14,7 +14,7 @@ const ICON_LINKS = SITE.socials.filter(
 )
 
 /**
- * Fixed top bar: avatar, five section links, two social icons.
+ * Fixed top bar: avatar, six section links, two social icons.
  * Under 768px the links move into a full-screen sheet behind a menu button.
  * The active link follows the scroll.
  */
@@ -22,8 +22,12 @@ export const TopBar = () => {
   const [seen, setActive] = useState("")
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
-  // on a project page the Work link stays lit
-  const active = pathname.startsWith("/work") ? "#work" : seen
+  // on a job or project page its section link stays lit
+  const active = pathname.startsWith("/work")
+    ? "#work"
+    : pathname.startsWith("/projects")
+      ? "#projects"
+      : seen
 
   useEffect(() => {
     const all = document.querySelectorAll<HTMLElement>("[data-nav]")

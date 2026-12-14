@@ -5,13 +5,19 @@ import Link from "next/link"
 
 import { Fig, Fit, SectionHeader } from "@/src/components/blueprint"
 import { Logo } from "@/src/components/media"
-import { WORK } from "@/src/config/constants"
-import { WORKS, workHref, type Work } from "@/src/config/work"
+import { PROJECTS_HEAD } from "@/src/config/constants"
+import { PROJECTS, workHref, type Work } from "@/src/config/work"
 import { revealScene, useScene } from "@/src/lib/motion"
 import { cn, withBasePath } from "@/src/lib/utils"
 
 const Tile = ({ work }: { work: Work }) => (
-  <Link href={workHref(work.slug)} className="tile rv card lg:col-span-2">
+  <Link
+    href={workHref(work)}
+    className={cn(
+      "tile rv card",
+      work.featured ? "lg:col-span-3" : "lg:col-span-2"
+    )}
+  >
     <span
       className={cn(
         "relative block overflow-hidden border border-ink",
@@ -22,7 +28,11 @@ const Tile = ({ work }: { work: Work }) => (
         src={withBasePath(work.hero.src)}
         alt=""
         fill
-        sizes="(min-width: 1024px) 30vw, 92vw"
+        sizes={
+          work.featured
+            ? "(min-width: 1024px) 45vw, 92vw"
+            : "(min-width: 1024px) 30vw, 92vw"
+        }
         className="object-cover"
         style={{ objectPosition: work.thumbPosition ?? "top" }}
       />
@@ -65,21 +75,25 @@ const Tile = ({ work }: { work: Work }) => (
   </Link>
 )
 
-/** 02. Work as tiles: three big ones, then three smaller. Each opens its project page. */
-export const WorkTiles = () => {
+/** 03. Projects as tiles: the two big ones, then three smaller. Each opens its project page. */
+export const Projects = () => {
   const ref = useScene(revealScene)
-  const featured = WORKS.filter((w) => w.featured)
-  const rest = WORKS.filter((w) => !w.featured)
+  const featured = PROJECTS.filter((w) => w.featured)
+  const rest = PROJECTS.filter((w) => !w.featured)
 
   return (
     <section
       ref={ref}
-      id="work"
-      data-nav="#work"
+      id="projects"
+      data-nav="#projects"
       className="relative scroll-mt-16 border-b border-ink"
     >
       <div className="mx-auto max-w-[1440px] px-5 pt-16 pb-[72px] lg:px-16 lg:pt-28 lg:pb-[120px]">
-        <SectionHeader index="02" title={WORK.title} subtitle={WORK.subtitle} />
+        <SectionHeader
+          index="03"
+          title={PROJECTS_HEAD.title}
+          subtitle={PROJECTS_HEAD.subtitle}
+        />
 
         <div
           data-reveal
@@ -91,14 +105,14 @@ export const WorkTiles = () => {
         </div>
         <div
           data-reveal
-          className="work-small mt-[18px] grid gap-[18px] md:grid-cols-2 lg:grid-cols-6"
+          className="mt-[18px] grid gap-[18px] md:grid-cols-2 lg:grid-cols-6"
         >
           {rest.map((work) => (
             <Tile key={work.slug} work={work} />
           ))}
         </div>
       </div>
-      <Fig label="02" />
+      <Fig label="03" />
     </section>
   )
 }
