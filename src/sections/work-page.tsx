@@ -3,14 +3,18 @@ import Link from "next/link"
 import { Fit } from "@/src/components/blueprint"
 import { BrandIcon } from "@/src/components/icons"
 import { CaseHeader, Shot } from "@/src/components/media"
+import { Reveal, RevealGroup } from "@/src/components/motion/reveal"
 import { groupOf, GROUPS, workHref, type Work } from "@/src/config/work"
 import { cn } from "@/src/lib/utils"
 import { WorkBlocks } from "@/src/sections/work-blocks"
 
 const Label = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="flex items-center gap-3.5 font-mono text-xs font-medium tracking-[0.1em] text-blue uppercase after:flex-1 after:border-t after:border-ink">
+  <Reveal
+    as="h2"
+    className="flex items-center gap-3.5 font-mono text-xs font-medium tracking-[0.1em] text-blue uppercase after:flex-1 after:border-t after:border-ink"
+  >
     {children}
-  </h2>
+  </Reveal>
 )
 
 const WRAP = "mx-auto max-w-[1440px] px-5 lg:px-16"
@@ -69,12 +73,9 @@ export const WorkPage = ({
             site={work.site}
           />
         </div>
-        <Shot
-          {...work.hero}
-          position={work.thumbPosition}
-          priority
-          className="mt-8 lg:mt-12"
-        />
+        <Reveal className="mt-8 lg:mt-12">
+          <Shot {...work.hero} position={work.thumbPosition} priority />
+        </Reveal>
       </header>
 
       {work.numbers.length ? (
@@ -91,7 +92,7 @@ export const WorkPage = ({
               )}
             >
               {numbers.map((stat) => (
-                <div
+                <Reveal
                   key={stat.label}
                   className="card px-4 py-4 lg:px-[22px] lg:py-6"
                 >
@@ -107,22 +108,28 @@ export const WorkPage = ({
                   <dt className="mt-2.5 font-mono text-[10.5px] font-medium tracking-[0.06em] text-ink/70 uppercase lg:text-xs">
                     {stat.label}
                   </dt>
-                </div>
+                </Reveal>
               ))}
             </dl>
             {work.more.length ? (
-              <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4 border-t border-ink pt-5">
+              <RevealGroup
+                as="dl"
+                className="mt-6 flex flex-wrap gap-x-10 gap-y-4 border-t border-ink pt-5"
+              >
                 {work.more.map((stat) => (
-                  <div key={stat.label} className="flex items-baseline gap-2.5">
+                  <Reveal
+                    key={stat.label}
+                    className="flex items-baseline gap-2.5"
+                  >
                     <dd className="text-2xl leading-none font-bold tracking-[-0.03em] whitespace-nowrap lg:text-[28px]">
                       {stat.value}
                     </dd>
                     <dt className="font-mono text-[11px] text-ink/70 lg:text-[13px]">
                       {stat.label}
                     </dt>
-                  </div>
+                  </Reveal>
                 ))}
-              </dl>
+              </RevealGroup>
             ) : null}
           </div>
         </section>
@@ -145,9 +152,13 @@ export const WorkPage = ({
         <section className="border-t border-ink">
           <div className={`${WRAP} py-12 lg:py-16`}>
             <Label>Stack</Label>
-            <ul className="mt-6 flex flex-wrap gap-2.5 font-mono text-[13px] font-medium lg:text-sm">
+            <RevealGroup
+              as="ul"
+              className="mt-6 flex flex-wrap gap-2.5 font-mono text-[13px] font-medium lg:text-sm"
+            >
               {work.stack.map((item) => (
-                <li
+                <Reveal
+                  as="li"
                   key={item.label}
                   className="inline-flex min-h-10 items-center gap-2 border border-ink bg-paper px-3"
                 >
@@ -155,9 +166,9 @@ export const WorkPage = ({
                     <BrandIcon name={item.icon} colored className="text-base" />
                   ) : null}
                   {item.label}
-                </li>
+                </Reveal>
               ))}
-            </ul>
+            </RevealGroup>
           </div>
         </section>
       ) : null}
@@ -171,18 +182,19 @@ export const WorkPage = ({
             className={`${WRAP} grid gap-[18px] py-12 sm:grid-cols-2 lg:py-16`}
           >
             {others.map(({ work: other, label }) => (
-              <Link
-                key={label}
-                href={workHref(other)}
-                className="work-nav card flex min-h-24 flex-col justify-between gap-3 p-5 lg:p-[26px]"
-              >
-                <span className="font-mono text-xs font-medium tracking-[0.1em] text-blue uppercase">
-                  {label}
-                </span>
-                <b className="text-[28px] leading-none font-extrabold tracking-[-0.035em] lg:text-[40px]">
-                  {other.name}
-                </b>
-              </Link>
+              <Reveal key={label} className="flex min-w-0">
+                <Link
+                  href={workHref(other)}
+                  className="work-nav card flex min-h-24 flex-1 flex-col justify-between gap-3 p-5 lg:p-[26px]"
+                >
+                  <span className="font-mono text-xs font-medium tracking-[0.1em] text-blue uppercase">
+                    {label}
+                  </span>
+                  <b className="text-[28px] leading-none font-extrabold tracking-[-0.035em] lg:text-[40px]">
+                    {other.name}
+                  </b>
+                </Link>
+              </Reveal>
             ))}
           </div>
         </nav>

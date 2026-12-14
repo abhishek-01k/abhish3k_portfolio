@@ -1,5 +1,10 @@
 import Image from "next/image"
 
+import {
+  Reveal,
+  RevealGroup,
+  RevealWords,
+} from "@/src/components/motion/reveal"
 import { cn, withBasePath } from "@/src/lib/utils"
 
 /** Square product logo in a hairline box. Keeps its own brand colours. */
@@ -132,28 +137,41 @@ export const CaseHeader = ({
   href?: string
   site?: string
 }) => (
-  <div>
-    <p className="font-mono text-[13px] font-medium tracking-[0.1em] text-blue uppercase">
+  <RevealGroup>
+    <Reveal
+      as="p"
+      className="font-mono text-[13px] font-medium tracking-[0.1em] text-blue uppercase"
+    >
       {label}
-    </p>
+    </Reveal>
     <div className="mt-4 flex items-center gap-3.5 lg:gap-6">
       {logo ? (
-        <Logo
-          src={logo}
-          round={logoRound}
-          fit={logoFit}
-          position={logoPosition}
-          className="size-12 sm:size-16 lg:size-24"
-        />
+        <Reveal as="span" className="shrink-0">
+          <Logo
+            src={logo}
+            round={logoRound}
+            fit={logoFit}
+            position={logoPosition}
+            className="size-12 sm:size-16 lg:size-24"
+          />
+        </Reveal>
       ) : null}
-      <h1 className="text-[12.5vw] leading-[0.9] font-extrabold tracking-[-0.05em] sm:text-[88px] lg:text-[132px]">
-        {name}
-      </h1>
+      <RevealWords
+        as="h1"
+        text={name}
+        className="text-[12.5vw] leading-[0.9] font-extrabold tracking-[-0.05em] sm:text-[88px] lg:text-[132px]"
+      />
     </div>
-    <p className="mt-4 max-w-[980px] text-[23px] leading-tight font-medium tracking-[-0.02em] lg:mt-[22px] lg:text-[32px]">
+    <Reveal
+      as="p"
+      className="mt-4 max-w-[980px] text-[23px] leading-tight font-medium tracking-[-0.02em] lg:mt-[22px] lg:text-[32px]"
+    >
       {line}
-    </p>
-    <p className="mt-5 flex flex-wrap items-center gap-x-3.5 gap-y-2 font-mono text-[12.5px] font-medium text-ink/70 lg:text-sm">
+    </Reveal>
+    <Reveal
+      as="p"
+      className="mt-5 flex flex-wrap items-center gap-x-3.5 gap-y-2 font-mono text-[12.5px] font-medium text-ink/70 lg:text-sm"
+    >
       <span className="text-ink">{role}</span>
       <span aria-hidden>·</span>
       <span>{dates}</span>
@@ -170,6 +188,6 @@ export const CaseHeader = ({
           </a>
         </>
       ) : null}
-    </p>
-  </div>
+    </Reveal>
+  </RevealGroup>
 )

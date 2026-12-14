@@ -656,6 +656,9 @@ html.lenis body {
 }
 .win-slot {
   display: flex;
+  /* the tilt lives here, so the scroll reveal can have the transform */
+  rotate: var(--win-r, 0deg);
+  translate: 0 var(--win-y, 0px);
 }
 .win-slot > * {
   flex: 1;
@@ -955,4 +958,20 @@ html.lenis body {
 }
 .growth-end {
   transition: opacity 0.2s;
+}
+
+/* ── Scroll reveals (src/components/motion/reveal.tsx) ──────── */
+/* Reduced motion and print: everything is simply visible. */
+@media (prefers-reduced-motion: reduce), print {
+  [data-rv] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+/* Phones skip the blur. */
+@media (max-width: 767.98px) {
+  [data-rv] {
+    filter: none !important;
+  }
 }

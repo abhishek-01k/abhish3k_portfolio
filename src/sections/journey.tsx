@@ -4,16 +4,10 @@ import Image from "next/image"
 
 import { Fig, Fit, SectionHeader } from "@/src/components/blueprint"
 import { BrandIcon } from "@/src/components/icons"
+import { Reveal, RevealGroup } from "@/src/components/motion/reveal"
 import { Needs } from "@/src/components/needs"
 import { JOURNEY } from "@/src/config/constants"
-import {
-  boxIn,
-  gsap,
-  MOTION,
-  onEnter,
-  useScene,
-  type Scene,
-} from "@/src/lib/motion"
+import { boxIn, gsap, MOTION, useScene, type Scene } from "@/src/lib/motion"
 import { withBasePath } from "@/src/lib/utils"
 
 /**
@@ -95,16 +89,6 @@ const scene: Scene = (mm, root) => {
       tl.from(card.children, { autoAlpha: 0, duration: 0.2 }, at + 0.4)
     })
     tl.from(q(".chart-date"), { autoAlpha: 0, duration: 0.4 }, 0.88 * D)
-
-    // Instagram: numbers, then the two reels
-    const ig = q(".ig")[0]
-    const tl2 = onEnter(ig, "top 75%")
-    boxIn(tl2, q(".ig .rv"), 0, 0.15)
-    tl2.from(
-      q(".ig-stat"),
-      { autoAlpha: 0, y: 16, duration: 0.3, stagger: 0.12 },
-      0.3
-    )
   })
 }
 
@@ -126,9 +110,12 @@ export const Journey = () => {
           subtitle={JOURNEY.line}
         />
 
-        <ol className="mt-9 flex flex-wrap items-center gap-3 font-mono text-[13px] font-medium tracking-[0.06em] uppercase">
+        <RevealGroup
+          as="ol"
+          className="mt-9 flex flex-wrap items-center gap-3 font-mono text-[13px] font-medium tracking-[0.06em] uppercase"
+        >
           {JOURNEY.arc.map((step, i) => (
-            <li key={step} className="flex items-center gap-3">
+            <Reveal as="li" key={step} className="flex items-center gap-3">
               {i ? (
                 <span aria-hidden className="text-blue">
                   →
@@ -143,19 +130,23 @@ export const Journey = () => {
               >
                 {step}
               </span>
-            </li>
+            </Reveal>
           ))}
-        </ol>
+        </RevealGroup>
 
         <div className="mt-8 grid items-start gap-11 lg:mt-11 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-12">
           {/* LinkedIn */}
           <div>
-            <h3 className="flex items-center gap-3 text-2xl font-bold tracking-[-0.025em] lg:text-3xl">
+            <Reveal
+              as="h3"
+              blur
+              className="flex items-center gap-3 text-2xl font-bold tracking-[-0.025em] lg:text-3xl"
+            >
               {LI.name}
               <span className="ml-auto font-mono text-[13px] font-medium tracking-normal text-ink/70">
                 {LI.note}
               </span>
-            </h3>
+            </Reveal>
 
             <div className="chart relative mt-5">
               <span className="absolute top-0 left-3 font-mono text-[10px] font-medium tracking-[0.1em] text-ink/70 uppercase lg:text-[11px]">
@@ -237,7 +228,11 @@ export const Journey = () => {
 
           {/* Instagram */}
           <div className="ig min-w-0">
-            <h3 className="flex items-center gap-3 text-2xl font-bold tracking-[-0.025em] lg:text-3xl">
+            <Reveal
+              as="h3"
+              blur
+              className="flex items-center gap-3 text-2xl font-bold tracking-[-0.025em] lg:text-3xl"
+            >
               <BrandIcon name="instagram" colored className="text-[0.93em]" />
               {IG.name}
               <a
@@ -248,9 +243,9 @@ export const Journey = () => {
               >
                 {IG.handle}
               </a>
-            </h3>
+            </Reveal>
 
-            <dl className="ig-trio rv card mt-5">
+            <Reveal as="dl" className="ig-trio card mt-5">
               {IG.stats.slice(0, 3).map((stat) => (
                 <div key={stat.label} className="ig-stat">
                   <dd>
@@ -267,11 +262,15 @@ export const Journey = () => {
                   </dt>
                 </div>
               ))}
-            </dl>
+            </Reveal>
 
             <div className="mt-5 grid grid-cols-2 gap-4">
               {IG.reels.slice(0, 2).map((reel) => (
-                <figure key={reel.src} className="reel rv card relative p-2">
+                <Reveal
+                  as="figure"
+                  key={reel.src}
+                  className="reel card relative p-2"
+                >
                   <div className="relative aspect-[9/16] overflow-hidden border border-ink">
                     <Image
                       src={withBasePath(reel.src)}
@@ -290,7 +289,7 @@ export const Journey = () => {
                   <figcaption className="mt-2 font-mono text-[10.5px] font-medium tracking-[0.08em] text-ink/70 uppercase">
                     {reel.title}
                   </figcaption>
-                </figure>
+                </Reveal>
               ))}
             </div>
           </div>

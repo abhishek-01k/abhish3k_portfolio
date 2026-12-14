@@ -1,4 +1,9 @@
 import { Fit } from "@/src/components/fit"
+import {
+  Reveal,
+  RevealGroup,
+  RevealWords,
+} from "@/src/components/motion/reveal"
 import { cn } from "@/src/lib/utils"
 
 export { Fit }
@@ -25,20 +30,32 @@ export const SectionHeader = ({
   subtitle?: string
   children?: React.ReactNode
 }) => (
-  <header className="flex flex-wrap items-baseline gap-x-6 gap-y-1.5">
-    <span className="self-center bg-blue px-[9px] py-[5px] font-mono text-[15px] font-medium tracking-[0.06em] text-paper">
+  <RevealGroup
+    as="header"
+    className="flex flex-wrap items-baseline gap-x-6 gap-y-1.5"
+  >
+    <Reveal
+      as="span"
+      className="self-center bg-blue px-[9px] py-[5px] font-mono text-[15px] font-medium tracking-[0.06em] text-paper"
+    >
       {index}
-    </span>
-    <h2 className="text-[52px] leading-[0.92] font-extrabold tracking-[-0.045em] lg:text-[88px]">
-      {title}
-    </h2>
+    </Reveal>
+    <RevealWords
+      as="h2"
+      text={title}
+      className="text-[52px] leading-[0.92] font-extrabold tracking-[-0.045em] lg:text-[88px]"
+    />
     {subtitle ? (
-      <p className="basis-full font-serif text-2xl leading-tight text-ink/70 italic sm:basis-auto lg:text-[38px]">
+      <Reveal
+        as="p"
+        blur
+        className="basis-full font-serif text-2xl leading-tight text-ink/70 italic sm:basis-auto lg:text-[38px]"
+      >
         {subtitle}
-      </p>
+      </Reveal>
     ) : null}
     {children}
-  </header>
+  </RevealGroup>
 )
 
 /** Dimension line with end ticks, arrows and an optional label. */
@@ -68,22 +85,28 @@ export const SectionTitle = ({
   stacked?: boolean
   className?: string
 }) => (
-  <div
+  <RevealGroup
     className={cn(
       "flex flex-col gap-x-7 gap-y-1",
       !stacked && "lg:flex-row lg:items-baseline",
       className
     )}
   >
-    <h2 className="text-[13.5vw] leading-[0.9] font-extrabold tracking-[-0.045em] sm:text-7xl lg:text-[92px]">
-      {title}
-    </h2>
+    <RevealWords
+      as="h2"
+      text={title}
+      className="text-[13.5vw] leading-[0.9] font-extrabold tracking-[-0.045em] sm:text-7xl lg:text-[92px]"
+    />
     {children ? (
-      <p className="font-serif text-2xl leading-tight text-ink/70 italic sm:text-3xl lg:text-[40px]">
+      <Reveal
+        as="p"
+        blur
+        className="font-serif text-2xl leading-tight text-ink/70 italic sm:text-3xl lg:text-[40px]"
+      >
         {children}
-      </p>
+      </Reveal>
     ) : null}
-  </div>
+  </RevealGroup>
 )
 
 /** Roles pill. Hero and contact only. */

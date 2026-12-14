@@ -1,5 +1,6 @@
 "use client"
 
+import { Reveal } from "@/src/components/motion/reveal"
 import { gsap, MOTION, onEnter, useScene, type Scene } from "@/src/lib/motion"
 
 export type HowCard = {
@@ -91,9 +92,12 @@ export const HowItWorks = ({ steps }: { steps: HowCard[] }) => {
   return (
     <section ref={ref} className="relative border-t border-ink">
       <div className="mx-auto max-w-[1440px] px-5 py-12 lg:px-16 lg:py-20">
-        <h2 className="flex items-center gap-3.5 font-mono text-xs font-medium tracking-[0.1em] text-blue uppercase after:flex-1 after:border-t after:border-ink">
+        <Reveal
+          as="h2"
+          className="flex items-center gap-3.5 font-mono text-xs font-medium tracking-[0.1em] text-blue uppercase after:flex-1 after:border-t after:border-ink"
+        >
           How it works
-        </h2>
+        </Reveal>
         <ol className="mx-auto mt-8 flex max-w-[760px] flex-col items-center lg:mt-12">
           {steps.map((step, i) => (
             <li

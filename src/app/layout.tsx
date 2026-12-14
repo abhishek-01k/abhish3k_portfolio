@@ -101,6 +101,10 @@ export default function RootLayout({
       )}
     >
       <body>
+        {/* without JavaScript nothing would ever scroll in: show it all */}
+        <noscript>
+          <style>{`[data-rv]{opacity:1!important;transform:none!important;filter:none!important}`}</style>
+        </noscript>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}

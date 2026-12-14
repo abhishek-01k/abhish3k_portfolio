@@ -1,24 +1,28 @@
-"use client"
-
 import Image from "next/image"
 import Link from "next/link"
 
 import { Fig, Fit, SectionHeader } from "@/src/components/blueprint"
 import { Logo } from "@/src/components/media"
+import { Reveal } from "@/src/components/motion/reveal"
 import { PROJECTS_HEAD } from "@/src/config/constants"
 import { PROJECTS, workHref, type Work } from "@/src/config/work"
-import { revealScene, useScene } from "@/src/lib/motion"
 import { GrowthSpark } from "@/src/sections/growth-chart"
 import { cn, withBasePath } from "@/src/lib/utils"
 
+/** The tile has its own hover transition, so the reveal moves a box around it. */
 const Tile = ({ work }: { work: Work }) => (
-  <Link
-    href={workHref(work)}
+  <Reveal
     className={cn(
-      "tile rv card",
+      "flex min-w-0",
       work.featured ? "lg:col-span-3" : "lg:col-span-2"
     )}
   >
+    <TileLink work={work} />
+  </Reveal>
+)
+
+const TileLink = ({ work }: { work: Work }) => (
+  <Link href={workHref(work)} className="tile card flex-1">
     <span
       className={cn(
         "relative block overflow-hidden border border-ink",
@@ -83,13 +87,11 @@ const Tile = ({ work }: { work: Work }) => (
 
 /** 03. Projects as tiles: the two big ones, then three smaller. Each opens its project page. */
 export const Projects = () => {
-  const ref = useScene(revealScene)
   const featured = PROJECTS.filter((w) => w.featured)
   const rest = PROJECTS.filter((w) => !w.featured)
 
   return (
     <section
-      ref={ref}
       id="projects"
       data-nav="#projects"
       className="relative scroll-mt-16 border-b border-ink"
@@ -101,18 +103,12 @@ export const Projects = () => {
           subtitle={PROJECTS_HEAD.subtitle}
         />
 
-        <div
-          data-reveal
-          className="mt-9 grid gap-[18px] md:grid-cols-2 lg:mt-16 lg:grid-cols-6"
-        >
+        <div className="mt-9 grid gap-[18px] md:grid-cols-2 lg:mt-16 lg:grid-cols-6">
           {featured.map((work) => (
             <Tile key={work.slug} work={work} />
           ))}
         </div>
-        <div
-          data-reveal
-          className="mt-[18px] grid gap-[18px] md:grid-cols-2 lg:grid-cols-6"
-        >
+        <div className="mt-[18px] grid gap-[18px] md:grid-cols-2 lg:grid-cols-6">
           {rest.map((work) => (
             <Tile key={work.slug} work={work} />
           ))}
