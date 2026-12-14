@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="A drawn as a pair of dividers">
+  <path fill="none" stroke="#1f3fd1" stroke-width="3" d="M11.5 21.5q4.5 3.5 9 0"/>
+  <g fill="#0e1530">
+    <path d="M14.75 1h2.5v4.5h-2.5z"/>
+    <path d="M13.5 8h4L8.7 30h-4z"/>
+    <path d="M14.5 8h4l8.8 22h-4z"/>
+  </g>
+  <circle cx="16" cy="8" r="3.5" fill="#1f3fd1"/>
+</svg>

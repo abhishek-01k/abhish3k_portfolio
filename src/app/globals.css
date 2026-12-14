@@ -1,207 +1,1098 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
 
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: translateY(0);    }
-}
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
+/* ── Blueprint tokens: the only colours on the site ─────────── */
 @theme inline {
-    --font-heading: var(--font-sans);
-    --font-serif: var(--font-serif);
-    --font-mono: var(--font-mono);
-    --color-ink: var(--ink);
-    --color-ink-2: var(--ink-2);
-    --color-ink-3: var(--ink-3);
-    --color-bone: var(--bone);
-    --color-bone-2: var(--bone-2);
-    --color-muted-ink: var(--muted-ink);
-    --color-line: var(--line);
-    --color-line-strong: var(--line-strong);
-    --color-signal: var(--signal);
-    --color-ember: var(--ember);
-    --font-sans: var(--font-sans);
-    --color-sidebar-ring: var(--sidebar-ring);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar: var(--sidebar);
-    --color-chart-5: var(--chart-5);
-    --color-chart-4: var(--chart-4);
-    --color-chart-3: var(--chart-3);
-    --color-chart-2: var(--chart-2);
-    --color-chart-1: var(--chart-1);
-    --color-ring: var(--ring);
-    --color-input: var(--input);
-    --color-border: var(--border);
-    --color-destructive: var(--destructive);
-    --color-accent-foreground: var(--accent-foreground);
-    --color-accent: var(--accent);
-    --color-muted-foreground: var(--muted-foreground);
-    --color-muted: var(--muted);
-    --color-secondary-foreground: var(--secondary-foreground);
-    --color-secondary: var(--secondary);
-    --color-primary-foreground: var(--primary-foreground);
-    --color-primary: var(--primary);
-    --color-popover-foreground: var(--popover-foreground);
-    --color-popover: var(--popover);
-    --color-card-foreground: var(--card-foreground);
-    --color-card: var(--card);
-    --color-foreground: var(--foreground);
-    --color-background: var(--background);
-    --radius-sm: calc(var(--radius) * 0.6);
-    --radius-md: calc(var(--radius) * 0.8);
-    --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) * 1.4);
-    --radius-2xl: calc(var(--radius) * 1.8);
-    --radius-3xl: calc(var(--radius) * 2.2);
-    --radius-4xl: calc(var(--radius) * 2.6);
+  --color-paper: #f5f4ef;
+  --color-ink: #0e1530;
+  --color-blue: #1f3fd1;
+  --color-grid: #d9ddf0;
+  --color-tint: #e1e6fa;
+  --color-deep: #162c9a;
+
+  --font-sans: var(--font-bricolage), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, Menlo, monospace;
 }
 
 :root {
-    /* ── Ship Log palette ───────────────────────────────────── */
-    --ink: #0a0a0b;
-    --ink-2: #111113;
-    --ink-3: #18181b;
-    --bone: #ece8e0;
-    --bone-2: #d9d3c7;
-    --muted-ink: #8b877e;
-    --line: rgba(236, 232, 224, 0.09);
-    --line-strong: rgba(236, 232, 224, 0.18);
-    --signal: #c8ff3d;
-    --signal-ink: #0a0a0b;
-    --ember: #ff5a36;
-
-    --background: var(--ink);
-    --foreground: var(--bone);
-    --card: var(--ink-2);
-    --card-foreground: var(--bone);
-    --popover: var(--ink-2);
-    --popover-foreground: var(--bone);
-    --primary: var(--bone);
-    --primary-foreground: var(--ink);
-    --secondary: var(--ink-3);
-    --secondary-foreground: var(--bone);
-    --muted: var(--ink-3);
-    --muted-foreground: var(--muted-ink);
-    --accent: var(--ink-3);
-    --accent-foreground: var(--bone);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: var(--line);
-    --input: var(--line-strong);
-    --ring: var(--signal);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.375rem;
-    --sidebar: var(--ink-2);
-    --sidebar-foreground: var(--bone);
-    --sidebar-primary: var(--bone);
-    --sidebar-primary-foreground: var(--ink);
-    --sidebar-accent: var(--ink-3);
-    --sidebar-accent-foreground: var(--bone);
-    --sidebar-border: var(--line);
-    --sidebar-ring: var(--signal);
+  --cell: 32px;
+  --ticks:
+    linear-gradient(var(--color-blue), var(--color-blue)) 0 0 / 12px 2px no-repeat,
+    linear-gradient(var(--color-blue), var(--color-blue)) 0 0 / 2px 12px no-repeat,
+    linear-gradient(var(--color-blue), var(--color-blue)) 100% 0 / 12px 2px no-repeat,
+    linear-gradient(var(--color-blue), var(--color-blue)) 100% 0 / 2px 12px no-repeat,
+    linear-gradient(var(--color-blue), var(--color-blue)) 0 100% / 12px 2px no-repeat,
+    linear-gradient(var(--color-blue), var(--color-blue)) 0 100% / 2px 12px no-repeat,
+    linear-gradient(var(--color-blue), var(--color-blue)) 100% 100% / 12px 2px no-repeat,
+    linear-gradient(var(--color-blue), var(--color-blue)) 100% 100% / 2px 12px no-repeat;
 }
 
 @layer base {
-  *,
-  *::before,
-  *::after {
-    @apply border-border outline-ring/50;
-  }
   html {
-    @apply font-sans;
-    color-scheme: dark;
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-paper);
+    /* 32px grid, heavier line every 4 cells */
+    background-image:
+      linear-gradient(var(--color-grid) 2px, transparent 2px),
+      linear-gradient(90deg, var(--color-grid) 2px, transparent 2px),
+      linear-gradient(var(--color-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+    background-size:
+      128px 128px,
+      128px 128px,
+      32px 32px,
+      32px 32px;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
   ::selection {
-    background: var(--signal);
-    color: var(--signal-ink);
+    background: var(--color-blue);
+    color: var(--color-paper);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 3px;
   }
 }
 
 /* Lenis */
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-stopped { overflow: hidden; }
-
-/* ── Film grain ───────────────────────────────────────────── */
-.grain {
-  pointer-events: none;
-  position: fixed;
-  inset: -50%;
-  z-index: 70;
-  opacity: 0.06;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain-shift 0.9s steps(4) infinite;
+html.lenis,
+html.lenis body {
+  height: auto;
 }
-@keyframes grain-shift {
-  0%   { transform: translate(0, 0); }
-  25%  { transform: translate(-3%, 2%); }
-  50%  { transform: translate(2%, -3%); }
-  75%  { transform: translate(-2%, -1%); }
-  100% { transform: translate(0, 0); }
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
-/* ── Marquee ──────────────────────────────────────────────── */
-.marquee-track {
-  animation: marquee var(--marquee-duration, 40s) linear infinite;
-}
-.marquee:hover .marquee-track { animation-play-state: paused; }
+@layer components {
+  /* ── Blueprint parts ────────────────────────────────────────── */
+  /* Big numbers: the box is a size container, the text is sized from it and never wraps. */
+  .fit-box {
+    display: block;
+    min-width: 0;
+    container-type: inline-size;
+  }
+  .fit {
+    display: block;
+    --fit-max: var(--fit-max-m, 30px);
+    font-size: clamp(var(--fit-min, 14px), var(--fit, 20cqi), var(--fit-max));
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .fit-wrap {
+    white-space: normal;
+  }
+  @media (min-width: 1024px) {
+    .fit {
+      --fit-max: var(--fit-max-d, 46px);
+    }
+  }
 
-/* ── Live / status pulse ─────────────────────────────────── */
-@keyframes live-ping {
-  0%   { transform: scale(1); opacity: 0.7; }
-  80%, 100% { transform: scale(2.6); opacity: 0; }
+  .card {
+    min-width: 0;
+    border: 1px solid var(--color-ink);
+    background: var(--ticks), var(--color-paper);
+  }
+
+  .needs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    border: 1px dashed var(--color-ink);
+    background:
+      repeating-linear-gradient(45deg, var(--color-grid) 0 1px, transparent 1px 9px),
+      var(--color-paper);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .dim {
+    position: relative;
+    height: 15px;
+    border-left: 1px solid var(--color-blue);
+    border-right: 1px solid var(--color-blue);
+  }
+  .dim::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 7px;
+    border-top: 1px solid var(--color-blue);
+  }
+  .dim i {
+    position: absolute;
+    top: 3px;
+    border: 4px solid transparent;
+  }
+  .dim i:first-of-type {
+    left: 0;
+    border-left: 0;
+    border-right: 9px solid var(--color-blue);
+  }
+  .dim i:last-of-type {
+    right: 0;
+    border-right: 0;
+    border-left: 9px solid var(--color-blue);
+  }
+  .dim span {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    padding: 0 10px;
+    background: var(--color-paper);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-blue);
+    white-space: nowrap;
+  }
+
+  .sk {
+    display: block;
+    height: 10px;
+    background: var(--color-grid);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 1px solid var(--color-ink);
+    border-radius: 9999px;
+    background: var(--color-paper);
+    padding: 17px 28px;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .btn:hover {
+    border-color: var(--color-deep);
+    color: var(--color-deep);
+  }
+  .btn-primary {
+    border-color: var(--color-blue);
+    background: var(--color-blue);
+    color: var(--color-paper);
+  }
+  .btn-primary:hover {
+    border-color: var(--color-deep);
+    background: var(--color-deep);
+    color: var(--color-paper);
+  }
 }
-.live-dot { position: relative; }
-.live-dot::after {
+
+/* ── F1 hero ────────────────────────────────────────────────── */
+.hero-name {
+  line-height: 0.84;
+  letter-spacing: -0.05em;
+  font-size: 21.3vw;
+}
+.hero-name .l2 {
+  font-size: 1.28em;
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+  padding-left: 19.5vw;
+}
+@media (min-width: 640px) {
+  .hero-name {
+    font-size: min(16.4vw, 236px);
+  }
+  .hero-name .l2 {
+    font-size: 1.11em;
+    padding-left: min(25.8vw, 372px);
+  }
+}
+.hero-name .ch {
+  display: inline-block;
+}
+
+.crosshair {
+  width: 0;
+  height: 0;
+}
+.crosshair::before {
   content: "";
   position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  background: currentColor;
-  animation: live-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+  left: -32px;
+  top: -32px;
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--color-blue);
+  border-radius: 50%;
+}
+.crosshair::after {
+  content: "";
+  position: absolute;
+  left: -44px;
+  top: -44px;
+  width: 88px;
+  height: 88px;
+  background:
+    linear-gradient(var(--color-blue), var(--color-blue)) center / 100% 1px no-repeat,
+    linear-gradient(var(--color-blue), var(--color-blue)) center / 1px 100% no-repeat;
 }
 
-/* ── Hairline grid background ────────────────────────────── */
-.bg-grid {
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 64px 64px;
+@keyframes ch-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-96px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ch-fill {
+  from {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-blue);
+  }
+  to {
+    -webkit-text-stroke: 1.5px transparent;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .grain, .marquee-track, .live-dot::after { animation: none !important; }
+/* Motion only when the visitor allows it. Without it everything is simply visible. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-name .ch {
+    animation:
+      ch-drop 0.3s steps(3, end) both,
+      ch-fill 0.35s linear both;
+    animation-delay:
+      calc(0.3s + var(--i) * 95ms),
+      calc(0.75s + var(--i) * 95ms);
+  }
+  .hero-rise {
+    animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: var(--d, 2.3s);
+  }
+  .hero-fade {
+    animation: fade-in 0.6s 0.2s both;
+  }
+  .hero-draw {
+    stroke-dasharray: 100;
+    animation: draw 1.8s steps(48, end) 0.2s both;
+  }
 }
 
-/* ── Skills marquee ───────────────────────────────────────── */
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+/* ── CourseIt screens: link input and pane titles ───────────── */
+.yt {
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 24px;
+  background: var(--color-ink);
+}
+.yt::after {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 6px;
+  border: 6px solid transparent;
+  border-left: 10px solid var(--color-paper);
+  border-right: 0;
+}
+.pane-title {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-blue);
 }
 
-/* ── Custom cursor (enabled from JS on fine pointers only) ── */
-.has-custom-cursor,
-.has-custom-cursor * {
-  cursor: none !important;
+/* ── CourseIt story: one frame, six scenes ──────────────────── */
+/* Stacked by default: every scene is a caption and its own small frame. */
+.story-scenes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px;
 }
-.has-custom-cursor input,
-.has-custom-cursor textarea {
-  cursor: text !important;
+.story-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.story-win {
+  min-height: 0;
+}
+.story-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+}
+.story-row {
+  min-height: 44px;
+  padding-block: 8px;
+}
+.story-echo,
+.story-rail {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .story-scenes {
+    gap: 72px;
+  }
+  .story-scene {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    align-items: center;
+    gap: 48px;
+  }
+}
+
+/* Pinned layout. The scene sets data-pinned: the six captions share one cell and the six frames
+   another, so the story plays in a single frame. Each frame is its own opaque layer and only the
+   current one is shown. */
+.story[data-pinned] .story-pin {
+  height: calc(100svh - 64px);
+  justify-content: center;
+  padding-block: 28px;
+}
+.story[data-pinned] .story-scenes {
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: 760px;
+  margin-top: 20px;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 20px;
+}
+.story[data-pinned] .story-scene {
+  display: contents;
+}
+.story[data-pinned] .story-cap {
+  grid-area: 1 / 1;
+}
+.story[data-pinned] .story-win {
+  grid-area: 2 / 1;
+  isolation: isolate;
+  background-color: var(--color-paper);
+}
+.story[data-pinned] .story-screen {
+  overflow: hidden;
+}
+.story[data-pinned] .story-echo {
+  display: flex;
+}
+.story[data-pinned] .story-mid {
+  flex: 1 1 0;
+  min-height: 0;
+  justify-content: center;
+}
+/* Rows give way before anything is cut off. */
+.story[data-pinned] .story-row {
+  flex: 0 1 48px;
+  min-height: 28px;
+  padding-block: 0;
+}
+.story[data-pinned] .story-row-tall {
+  flex-basis: 56px;
+  min-height: 40px;
+}
+.story[data-pinned] .story-row-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.story[data-pinned] .story-rail {
+  display: block;
+  flex: none;
+  height: 2px;
+  margin-top: 18px;
+  background: var(--color-grid);
+}
+.story-rail b {
+  display: block;
+  height: 100%;
+  background: var(--color-blue);
+  transform-origin: 0 50%;
+}
+@media (min-width: 1024px) {
+  .story[data-pinned] .story-scenes {
+    max-height: 600px;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 48px;
+  }
+  .story[data-pinned] .story-cap {
+    align-self: center;
+  }
+  .story[data-pinned] .story-win {
+    grid-area: 1 / 2;
+  }
+}
+
+/* ── F3 pipeline ────────────────────────────────────────────── */
+.bn {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  margin-top: -15px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--color-blue);
+  border-radius: 50%;
+  background: var(--color-paper);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-blue);
+}
+.pipe-arrow {
+  position: relative;
+  flex: none;
+  height: 28px;
+}
+.pipe-arrow::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 2px;
+  border-left: 1px solid var(--color-blue);
+}
+.pipe-arrow::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  margin-left: -5px;
+  border: 5px solid transparent;
+  border-top: 10px solid var(--color-blue);
+  border-bottom: 0;
+}
+@media (min-width: 1024px) {
+  .bn {
+    top: -15px;
+    margin-top: 0;
+  }
+  .pipe-arrow {
+    width: 38px;
+    height: auto;
+  }
+  .pipe-arrow::before {
+    left: 0;
+    right: 2px;
+    top: 50%;
+    bottom: auto;
+    border-left: 0;
+    border-top: 1px solid var(--color-blue);
+  }
+  .pipe-arrow::after {
+    left: auto;
+    right: 0;
+    top: 50%;
+    bottom: auto;
+    margin: -5px 0 0;
+    border: 5px solid transparent;
+    border-left: 10px solid var(--color-blue);
+    border-right: 0;
+  }
+}
+.tl-point {
+  position: relative;
+  padding-left: 26px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+}
+.tl-point::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 13px;
+  height: 13px;
+  background: var(--color-blue);
+}
+.tl-bad::before {
+  border: 1px solid var(--color-ink);
+  background:
+    linear-gradient(45deg, transparent 46%, var(--color-ink) 46% 54%, transparent 54%),
+    linear-gradient(-45deg, transparent 46%, var(--color-ink) 46% 54%, transparent 54%),
+    var(--color-paper);
+}
+@media (min-width: 640px) {
+  .tl-point {
+    padding: 16px 12px 0 0;
+  }
+  .tl-point::before {
+    top: -7px;
+  }
+}
+
+/* ── F4 Push Chain gallery ──────────────────────────────────── */
+.gallery-card {
+  height: 400px;
+}
+.gallery-bar {
+  display: none;
+}
+.gallery-mq {
+  padding-left: 20px;
+  white-space: nowrap;
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-blue);
+}
+.gallery-mq em {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  color: var(--color-blue);
+  -webkit-text-stroke: 0;
+}
+@media (min-width: 1024px) {
+  .gallery-card {
+    height: 452px;
+  }
+  .gallery-mq {
+    font-size: 100px;
+  }
+}
+.gallery[data-pinned] .gallery-pin {
+  height: calc(100svh - 64px);
+}
+.gallery[data-pinned] .gallery-view {
+  flex: 1 1 0;
+  overflow: visible;
+  padding-bottom: 0;
+}
+.gallery[data-pinned] .gallery-track {
+  height: 100%;
+}
+.gallery[data-pinned] .gallery-card {
+  height: 100%;
+  max-height: 452px;
+}
+.gallery[data-pinned] .gallery-bar {
+  display: block;
+}
+@media (max-height: 700px) {
+  .gallery[data-pinned] .gallery-mq {
+    display: none;
+  }
+}
+
+/* ── F6 growth chart ────────────────────────────────────────── */
+.chart {
+  container-type: inline-size;
+}
+.chart-line {
+  fill: none;
+  stroke: var(--color-blue);
+  stroke-width: 7;
+  stroke-linejoin: miter;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+.chart-mark {
+  transform: scale(2.2);
+}
+.chart-pen {
+  visibility: hidden;
+}
+.chart-card {
+  padding: 14px 18px;
+}
+.chart-card b {
+  display: block;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--color-blue);
+}
+.chart-card p {
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+@media (min-width: 1024px) {
+  .chart-line {
+    stroke-width: 4;
+  }
+  .chart-mark {
+    transform: none;
+  }
+  .chart-cards {
+    display: block;
+    margin: 0;
+  }
+  /* cards sit on the chart and scale with it */
+  .chart-card {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    padding: 1.1cqw 1.4cqw;
+  }
+  .chart-card b {
+    font-size: 4.06cqw;
+  }
+  .chart-card p {
+    margin-top: 0.6cqw;
+    font-size: max(13px, 1.33cqw);
+    white-space: nowrap;
+  }
+}
+
+/* ── F7 bento ───────────────────────────────────────────────── */
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 12px 22px;
+}
+.tile p {
+  color: color-mix(in srgb, var(--color-ink) 70%, transparent);
+}
+.tile-go {
+  position: absolute;
+  z-index: 1;
+  right: 24px;
+  top: 24px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--color-ink);
+  border-radius: 50%;
+  background: var(--color-paper);
+  font-size: 20px;
+}
+.tile:hover,
+.tile:focus-visible {
+  border-color: var(--color-blue);
+  background: var(--ticks), var(--color-tint);
+  box-shadow: 8px 8px 0 var(--color-blue);
+}
+.tile:hover p,
+.tile:focus-visible p {
+  color: var(--color-ink);
+}
+.tile:hover .tile-go,
+.tile:focus-visible .tile-go {
+  border-color: var(--color-deep);
+  background: var(--color-deep);
+  color: var(--color-paper);
+  transform: rotate(-45deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tile,
+  .tile-go {
+    transition:
+      translate 0.2s steps(4, end),
+      transform 0.2s steps(4, end),
+      box-shadow 0.2s steps(4, end),
+      border-color 0.2s,
+      background-color 0.2s;
+  }
+  .tile:hover,
+  .tile:focus-visible {
+    translate: -4px -4px;
+  }
+}
+
+/* ── F8 wins: index cards pinned to the grid ────────────────── */
+.win-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 176px;
+  height: 100%;
+  padding: 12px 14px 14px;
+  border: 1px solid var(--color-ink);
+  background:
+    linear-gradient(var(--color-blue), var(--color-blue)) 0 44px / 100% 1px no-repeat,
+    repeating-linear-gradient(transparent 0 21px, var(--color-grid) 21px 22px) 0 46px / 100% 100% no-repeat,
+    var(--color-paper);
+  box-shadow: 4px 4px 0 var(--color-grid);
+  touch-action: pan-y;
+  user-select: none;
+}
+.win-card::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -8px;
+  width: 15px;
+  height: 15px;
+  margin-left: -8px;
+  border: 1px solid var(--color-ink);
+  border-radius: 50%;
+  background: var(--color-blue);
+  box-shadow: inset 0 0 0 3px var(--color-paper);
+}
+.win-card:active {
+  border-color: var(--color-blue);
+  box-shadow: 10px 10px 0 var(--color-blue);
+}
+.win-slot {
+  display: flex;
+  /* the tilt lives here, so the scroll reveal can have the transform */
+  rotate: var(--win-r, 0deg);
+  translate: 0 var(--win-y, 0px);
+}
+.win-slot > * {
+  flex: 1;
+  min-width: 0;
+}
+.win-link {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-size: 15px;
+  color: var(--color-blue);
+}
+.win-link:hover {
+  color: var(--color-deep);
+}
+.win-card p {
+  padding-right: 26px;
+}
+@media (min-width: 1024px) {
+  .win-card {
+    min-height: 200px;
+    padding: 12px 16px 14px;
+  }
+}
+
+/* ── F9 contact ─────────────────────────────────────────────── */
+.talk {
+  font-size: 21vw;
+}
+.talk em {
+  font-size: 1.1em;
+}
+@media (min-width: 640px) {
+  .talk {
+    font-size: min(20.8vw, 300px);
+  }
+}
+
+/* ── 02 Work timeline ───────────────────────────────────────── */
+.work-tl {
+  position: relative;
+}
+.work-tl::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 60px;
+  bottom: 60px;
+  border-left: 1px solid var(--color-ink);
+}
+.work-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px 14px;
+  align-items: center;
+  margin: 0 0 16px 30px;
+  padding: 18px 18px 20px;
+}
+.work-row::before {
+  content: "";
+  position: absolute;
+  left: -30px;
+  top: 50%;
+  width: 15px;
+  height: 15px;
+  margin-top: -8px;
+  border: 1px solid var(--color-blue);
+  background: var(--color-blue);
+}
+.work-past::before {
+  border-color: var(--color-ink);
+  background: var(--color-paper);
+}
+.work-row::after {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  width: 14px;
+  border-top: 1px solid var(--color-ink);
+}
+.work-when {
+  grid-column: 1 / -1;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--color-ink) 70%, transparent);
+}
+.work-what {
+  grid-column: 1 / -1;
+  font-size: 17px;
+  line-height: 1.3;
+}
+.work-stat {
+  grid-column: 1 / -1;
+}
+.work-go {
+  grid-row: 2;
+  grid-column: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-ink);
+  border-radius: 50%;
+  background: var(--color-paper);
+  font-size: 17px;
+}
+.work-row:hover,
+.work-row:focus-visible {
+  border-color: var(--color-blue);
+  background: var(--ticks), var(--color-tint);
+  box-shadow: 8px 8px 0 var(--color-blue);
+}
+.work-row:hover .work-go,
+.work-row:focus-visible .work-go {
+  border-color: var(--color-deep);
+  background: var(--color-deep);
+  color: var(--color-paper);
+}
+/* one line per row only when there is room; below this the name would run into the description */
+@media (min-width: 1280px) {
+  .work-tl::before {
+    top: 44px;
+    bottom: 44px;
+  }
+  .work-row {
+    grid-template-columns: 170px 290px minmax(0, 1.5fr) minmax(0, 1fr) 46px;
+    gap: 28px;
+    margin-left: 44px;
+    padding: 26px 28px;
+  }
+  .work-row::before {
+    left: -44px;
+  }
+  .work-row::after {
+    left: -28px;
+    width: 28px;
+  }
+  .work-when,
+  .work-what,
+  .work-stat {
+    grid-column: auto;
+  }
+  .work-what {
+    font-size: 20px;
+  }
+  .work-go {
+    grid-row: auto;
+    grid-column: auto;
+    width: 46px;
+    height: 46px;
+    font-size: 20px;
+  }
+}
+
+/* ── 04 Instagram block ─────────────────────────────────────── */
+.ig {
+  container-type: inline-size;
+}
+.ig-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.ig-stat {
+  min-width: 0;
+  padding: 18px 16px;
+  border-left: 1px solid var(--color-ink);
+}
+.ig-stat:first-child {
+  border-left: 0;
+}
+/* too narrow for three numbers side by side: stack them */
+@container (max-width: 400px) {
+  .ig-trio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ig-stat {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 12px 16px;
+    border-left: 0;
+    border-top: 1px solid var(--color-ink);
+  }
+  .ig-stat:first-child {
+    border-top: 0;
+  }
+  .ig-stat dd {
+    flex: 0 0 46%;
+    min-width: 0;
+  }
+  .ig-stat dt {
+    margin-top: 0;
+  }
+}
+.reel {
+  container-type: inline-size;
+}
+.reel-views {
+  font-size: clamp(16px, 11cqi, 30px);
+}
+
+/* ── Work tiles and project pages ───────────────────────────── */
+.work-nav:hover,
+.work-nav:focus-visible {
+  border-color: var(--color-blue);
+  background: var(--ticks), var(--color-tint);
+  box-shadow: 8px 8px 0 var(--color-blue);
+}
+
+/* Under 768px nothing pins or scrolls sideways: the gallery is a vertical stack. */
+@media (max-width: 767.98px) {
+  .gallery-view {
+    overflow: visible;
+    padding-bottom: 0;
+  }
+  .gallery-track {
+    flex-direction: column;
+    width: auto;
+  }
+  .gallery-card {
+    width: 100%;
+    max-width: none;
+    height: auto;
+    min-height: 220px;
+  }
+}
+
+/* ── Mobile menu ────────────────────────────────────────────── */
+.menu-btn {
+  position: relative;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+}
+.menu-btn i {
+  position: absolute;
+  width: 22px;
+  height: 2px;
+  background: var(--color-ink);
+}
+.menu-btn i:first-child {
+  translate: 0 -4px;
+}
+.menu-btn i:last-child {
+  translate: 0 4px;
+}
+.menu-btn[aria-expanded="true"] i:first-child {
+  translate: 0;
+  rotate: 45deg;
+}
+.menu-btn[aria-expanded="true"] i:last-child {
+  translate: 0;
+  rotate: -45deg;
+}
+
+/* ── How it works: centred cards joined by a short arrow ────── */
+.how-link {
+  position: relative;
+  display: block;
+  width: 20px;
+  height: 56px;
+}
+.how-link i {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  bottom: 15px;
+  width: 1px;
+  margin-left: -0.5px;
+  background: var(--color-blue);
+}
+.how-link b {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  margin-left: -5px;
+  border: 5px solid transparent;
+  border-top: 9px solid var(--color-blue);
+  border-bottom: 0;
+}
+
+/* ── CourseIt learner growth line ───────────────────────────── */
+.growth-line {
+  fill: none;
+  stroke: var(--color-blue);
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.growth-end {
+  transition: opacity 0.2s;
+}
+
+/* ── Scroll reveals (src/components/motion/reveal.tsx) ──────── */
+/* Reduced motion and print: everything is simply visible. */
+@media (prefers-reduced-motion: reduce), print {
+  [data-rv] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+/* Phones skip the blur. */
+@media (max-width: 767.98px) {
+  [data-rv] {
+    filter: none !important;
+  }
 }

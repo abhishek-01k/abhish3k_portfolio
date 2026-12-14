@@ -1,512 +1,582 @@
+/**
+ * All copy and numbers on the site live here.
+ * Source of truth: docs/redesign/FACTS.md. Do not add a number that is not in it.
+ */
+
 export const SITE = {
-  name: "Abhishek",
+  name: "Abhishek Kumar",
+  firstName: "Abhishek",
+  lastName: "Kumar",
   handle: "abhish3k",
+  domain: "abhish3k.xyz",
   url: "https://www.abhish3k.xyz",
-  title: "Abhishek — Full-stack engineer shipping AI & on-chain products",
+  role: "Software Engineer, Full-Stack & AI",
+  title: "Abhishek Kumar · Software Engineer, Full-Stack & AI",
   description:
-    "Abhishek is a full-stack engineer at Push Chain who designs and ships AI products and on-chain protocols from zero to mainnet. 4+ years, 15+ products, 10+ hackathon wins.",
-  role: "Full-stack Engineer",
-  company: "Push Chain",
-  location: "Bangalore, IN",
+    "Software engineer, full-stack and AI. Co-founder and lead engineer of CourseIt: 5,000+ learners in the first 2 weeks. 4 years at Push Chain. 10x hackathon winner.",
+  openTo: "Open to SDE, AI Engineer, FDE roles",
+  proof: "CourseIt: 5,000+ learners in 2 weeks · ex-Push Chain",
+  location: "Bangalore",
   timezone: "Asia/Kolkata",
-  email: "abhishekkumar214567@gmail.com",
-  resume:
-    "https://drive.google.com/file/d/1VuuiI9OtqhsbsvS98BPTulCK1tmI4kWL/view?usp=sharing",
+  email: "abhishek@triggerfy.xyz",
+  /** 4:5 portrait for the hero and About. */
+  photo: "/brand/abhishek.webp",
   socials: [
     { label: "GitHub", href: "https://github.com/abhishek-01k" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/abhishek-01k/" },
-    { label: "X / Twitter", href: "https://x.com/abhish_3k" },
+    { label: "X", href: "https://x.com/abhish_3k" },
+    { label: "Instagram", href: "https://www.instagram.com/why_singh_why/" },
   ],
 }
 
-/**
- * Drop the finished showreel into /public (mp4 or webm) and set its path here.
- * Until then the hero shows the "in production" reel frame.
- */
-export const REEL_SRC: string | null = null
-
-export const STATS = [
-  { value: 4, suffix: "+", label: "Years shipping" },
-  { value: 15, suffix: "+", label: "Products launched" },
-  { value: 10, suffix: "+", label: "Hackathon wins" },
-  { value: 16, prefix: "$", suffix: "M+", label: "TVL secured" },
-  { value: 2500, suffix: "", label: "Users in 24h" },
+export const NAV = [
+  { label: "About", href: "#about" },
+  { label: "Work", href: "#work" },
+  { label: "Projects", href: "#projects" },
+  { label: "Journey", href: "#journey" },
+  { label: "Wins", href: "#wins" },
+  { label: "Contact", href: "#contact" },
 ]
 
-export type AchievementItem = {
-  id: string
-  type: "card" | "polaroid" | "note" | "ticket"
-  title: string
-  description: string
-  date: string
-  tags: string[]
-  image: string
-  link?: string
-  rotation: number
-  size: "sm" | "md" | "lg"
-  position: { x: number; y: number }
-  pin: "thumbtack" | "washi-tape" | "binder-clip" | "paperclip"
-  pinColor?: string
+/**
+ * CONFIRM items from FACTS.md. Change a value here and the site follows.
+ * - `show: false` or `null` renders a small dashed box in development and
+ *   nothing in production.
+ */
+export const CONFIRM = {
+  /** 960 on 27 Nov 2026. Update to the current count. */
+  linkedinFollowers: { show: true, value: 960, label: "LinkedIn followers" },
+  /** 7,574 on 13 Dec 2026 (Triggerfy dashboard). Update to the current count. */
+  instagramFollowers: "7,500+",
+  /** Not in FACTS.md. Change once he confirms his title at Triggerfy. */
+  triggerfyRole: "Builder",
+  threadsFollowers: null as string | null,
 }
 
-export const ACHIEVEMENTS: AchievementItem[] = [
-  {
-    id: "treehacks-2024",
-    type: "polaroid",
-    title: "1st Place — TreeHacks 2024",
-    description:
-      "Built a cross-chain privacy mixer using ZK-SNARKs on Ethereum. Won first place out of 400+ teams across 36 hours.",
-    date: "Feb 2024",
-    tags: ["hackathon", "winner", "blockchain"],
-    image: "https://picsum.photos/seed/treehacks/400/500",
-    link: "https://devpost.com",
-    rotation: -5,
-    size: "md",
-    position: { x: 6, y: 8 },
-    pin: "thumbtack",
-    pinColor: "#e64a3b",
-  },
-  {
-    id: "ethglobal-paris",
-    type: "card",
-    title: "ETHGlobal Paris — Top 10 Finalist",
-    description:
-      "Shipped a gasless cross-chain messaging protocol using EIP-4337 bundlers. Selected top 10 from 1,200+ hackers.",
-    date: "Jul 2023",
-    tags: ["hackathon", "ethereum", "winner"],
-    image: "https://picsum.photos/seed/ethparis/600/400",
-    link: "https://ethglobal.com",
-    rotation: 3,
-    size: "lg",
-    position: { x: 38, y: 5 },
-    pin: "washi-tape",
-    pinColor: "#e64a3b",
-  },
-  {
-    id: "google-startups",
-    type: "note",
-    title: "Google for Startups — Selected",
-    description:
-      "Omnitutor accepted into Google for Startups accelerator program. One of 12 teams selected from 3,000+ applicants globally.",
-    date: "Apr 2023",
-    tags: ["award", "startup", "AI"],
-    image: "https://picsum.photos/seed/googlestartups/400/400",
-    rotation: 2,
-    size: "sm",
-    position: { x: 72, y: 6 },
-    pin: "binder-clip",
-  },
-  {
-    id: "bnb-winner",
-    type: "ticket",
-    title: "BNB Chain Hackathon — 1st Place DeFi",
-    description:
-      "Won the DeFi track at BNB Chain Hackathon with a yield-aggregator that auto-routes liquidity across 6 protocols.",
-    date: "Nov 2023",
-    tags: ["hackathon", "winner", "defi"],
-    image: "https://picsum.photos/seed/bnbchain/500/350",
-    link: "https://bnbchain.org",
-    rotation: -3,
-    size: "md",
-    position: { x: 4, y: 42 },
-    pin: "paperclip",
-  },
-  {
-    id: "omnitutor-launch",
-    type: "card",
-    title: "Omnitutor — 2,500 Users in 24 h",
-    description:
-      "Launched the Omnitutor beta and hit 2,500 signups within 24 hours with zero paid acquisition. Backed by Tavastra VC.",
-    date: "Jan 2023",
-    tags: ["project", "milestone", "AI"],
-    image: "https://picsum.photos/seed/omnitutor/600/450",
-    link: "https://omnitutor.io",
-    rotation: 4,
-    size: "lg",
-    position: { x: 34, y: 44 },
-    pin: "thumbtack",
-    pinColor: "#e64a3b",
-  },
-  {
-    id: "encode-best",
-    type: "polaroid",
-    title: "Encode Club — Best Web3 Project",
-    description:
-      "Awarded Best Web3 Project at Encode Club Hackathon for a decentralised identity layer built on Push Protocol.",
-    date: "Aug 2023",
-    tags: ["hackathon", "winner", "web3"],
-    image: "https://picsum.photos/seed/encode/380/480",
-    rotation: -6,
-    size: "sm",
-    position: { x: 72, y: 40 },
-    pin: "washi-tape",
-    pinColor: "#e64a3b",
-  },
-  {
-    id: "push-tvl",
-    type: "ticket",
-    title: "Push Protocol — $16M TVL Milestone",
-    description:
-      "Led engineering for the yield-farming product that crossed $16M in total value locked. Integrated 8 EVM chains.",
-    date: "Oct 2024",
-    tags: ["project", "milestone", "defi"],
-    image: "https://picsum.photos/seed/pushtvl/520/360",
-    rotation: 2,
-    size: "md",
-    position: { x: 5, y: 76 },
-    pin: "binder-clip",
-  },
-  {
-    id: "tavastra-vc",
-    type: "note",
-    title: "Tavastra VC — Seed Funding",
-    description:
-      "Omnitutor secured seed investment from Tavastra VC. First cheque into an AI-native adaptive learning product.",
-    date: "Mar 2023",
-    tags: ["award", "funding", "startup"],
-    image: "https://picsum.photos/seed/tavastra/400/400",
-    rotation: -2,
-    size: "sm",
-    position: { x: 38, y: 78 },
-    pin: "thumbtack",
-    pinColor: "#e64a3b",
-  },
-  {
-    id: "ethglobal-ny",
-    type: "polaroid",
-    title: "ETHGlobal New York — 2nd Place",
-    description:
-      "Built a real-time on-chain gaming engine with state channels and instant finality. 2nd place out of 800+ hackers.",
-    date: "Sep 2023",
-    tags: ["hackathon", "winner", "ethereum"],
-    image: "https://picsum.photos/seed/ethny/400/500",
-    link: "https://ethglobal.com",
-    rotation: 5,
-    size: "md",
-    position: { x: 68, y: 74 },
-    pin: "paperclip",
-  },
-  {
-    id: "push-sdk-200",
-    type: "card",
-    title: "Push SDK — 200+ Integrations",
-    description:
-      "The Push Notification SDK I shipped passed 200 live dApp integrations. Became the de-facto notification standard in web3.",
-    date: "Dec 2024",
-    tags: ["project", "milestone", "open-source"],
-    image: "https://picsum.photos/seed/pushsdk/560/380",
-    link: "https://push.org",
-    rotation: -4,
-    size: "md",
-    position: { x: 22, y: 14 },
-    pin: "washi-tape",
-    pinColor: "#e64a3b",
-  },
-]
+export type Stat = { value: string; label: string }
 
-export const PROJECTS = [
-  {
-    title: "Ramenfi",
-    bullets: [
-      "First cross-chain decentralized exchange built on Push Chain.",
-      "Enables seamless token swaps across connected ecosystems.",
-      "Reached 1,000+ MAUs with LP positions, pools, and portfolio tracking.",
-    ],
-    about:
-      "Ramenfi is the first onchain DEX built natively on Push Chain — a consumer-first L1. It lets users swap tokens, provide liquidity, and track their portfolio across the Push ecosystem, all from a single interface.",
-    longDescription:
-      "Building Ramenfi meant solving problems no existing DEX template covered: a brand-new chain with no liquidity bootstrapping playbook, no existing tooling, and a user base coming from Web3-native communities expecting a polished experience. The app shipped with LP position management, pool discovery, real-time price feeds, and a full portfolio view — built entirely from scratch in collaboration with the Push Chain core team.",
-    problemsTackled: [
-      "Bootstrapped liquidity on a brand-new chain with no prior DEX infrastructure, designing incentive flows that attracted early LPs without overpaying in emissions.",
-      "Built a multi-wallet connection layer that unified on-chain identity across heterogeneous chains so users could interact seamlessly regardless of their wallet setup.",
-      "Architected the YieldFarming V2 engine to handle $16M+ TVL at a sustained 15% APY without downtime or position loss during contract upgrades.",
-    ],
-    github:
-      "https://github.com/pushchain/push-chain-internal-ramenfi-deployment",
-    live: "https://www.ramenfi.xyz/",
-    image: "/projects/Ramenfi_demo.mp4",
-    category: "DeFi",
+/**
+ * Admin numbers, from the "Admin numbers" section of docs/redesign/FACTS.md
+ * (13 Dec 2026). Update a value here and every page follows.
+ * A `null` value hides that stat: never guess a number.
+ */
+export const STATS = {
+  courseit: {
+    learners: { value: "7,600+", label: "learners" },
+    courses: { value: "420+", label: "courses built" },
+    hoursOfVideo: { value: "2,600+", label: "hours of video" },
+    quizQuestions: { value: "39,000+", label: "quiz questions" },
+    /** Not in FACTS.md yet. */
+    dailyPlanUsers: { value: null, label: "daily-plan users" },
+    creatorsCovered: { value: "245+", label: "creators covered" },
+    biggestDay: { value: "1,219", label: "learners, biggest day" },
+    enrollments: { value: "5,900+", label: "enrollments" },
+    hoursLearned: { value: "950+", label: "hours learned" },
+    activeLearners: { value: "4,500+", label: "active, last 30 days" },
   },
-  {
-    title: "Omnitutor",
-    bullets: [
-      "AI-powered adaptive learning platform for personalized education.",
-      "Backed by Tavastra VC and Google for Startups.",
-      "Onboarded 2,500+ users in 24 hours with RAG-driven content pipelines.",
-    ],
-    about:
-      "Omnitutor is an AI-powered adaptive learning platform backed by Tavastra VC and Google for Startups. It uses RAG-driven content pipelines to deliver personalized learning paths that recalibrate in real time based on how each student interacts with the material.",
-    longDescription:
-      "The core challenge was building an AI tutor that genuinely adapts — not just streams completions, but recalibrates content difficulty and topic sequencing based on interaction patterns. We combined retrieval-augmented generation with a real-time evaluation layer, and shipped from zero to 2,500+ users within the first 24 hours of launch with no service degradation.",
-    problemsTackled: [
-      "Designed a RAG pipeline that retrieves relevant course material and reranks content against each learner's history in real time, keeping responses accurate and contextually grounded.",
-      "Built a cold-start onboarding flow that collects enough signal in under two minutes to meaningfully personalize the first learning session with no prior user data.",
-      "Scaled the inference and retrieval backend to absorb a 2,500-user spike on day one without degrading response latency or retrieval quality.",
-    ],
-    github: "https://github.com/abhishek-01k",
-    live: "https://omnitutor.live/",
-    image: "/projects/omnitutor_demo_2.mp4",
-    category: "AI Product",
+  triggerfy: {
+    dmsSent: { value: "23,000+", label: "DMs sent" },
+    contactsCaptured: { value: "14,000+", label: "contacts captured" },
+    linkClicks: { value: "6,700+", label: "link clicks" },
+    commentsReplied: { value: "14,000+", label: "comments replied" },
+    creators: { value: "20+", label: "creators" },
+    liveAutomations: { value: "70+", label: "live automations" },
   },
-  {
-    title: "Push Wallet",
-    bullets: [
-      "Universal Web3 wallet built for Push Chain.",
-      "Streamlined onboarding for chain-native accounts.",
-      "Designed wallet UX for cross-chain app access.",
-    ],
-    about:
-      "Push Wallet is the universal Web3 wallet built for Push Chain. It strips away the seed-phrase friction that blocks most new users and replaces it with a streamlined account creation flow, while still giving power users full cross-chain app access from a single identity.",
-    longDescription:
-      "The wallet was designed to feel as simple as creating a web2 account — no seed phrase in the critical onboarding path, social recovery built in, and a UI that does not assume prior Web3 experience. Under the hood it handles cross-chain account abstraction so users can jump between Push ecosystem apps without re-connecting or re-approving.",
-    problemsTackled: [
-      "Removed seed phrase friction from the critical onboarding path without compromising key custody or recovery options for advanced users.",
-      "Built cross-chain account abstraction so one Push Chain identity grants access to multiple ecosystem apps without extra wallet setup.",
-      "Implemented a real-time transaction status layer with streaming feedback so users always know exactly where their on-chain operation stands.",
-    ],
-    github: "https://github.com/abhishek-01k",
-    live: "https://wallet.push.org/",
-    image: "/projects/push_wallet.png",
-    category: "Web3",
-  },
-  {
-    title: "Push Faucet",
-    bullets: [
-      "Token faucet for Push Chain developers and testers.",
-      "Lets users claim network funds quickly.",
-      "Helps teams onboard into Push ecosystem apps faster.",
-    ],
-    about:
-      "Push Faucet is a token distribution tool for Push Chain developers and testers. It provides instant testnet fund claims to accelerate ecosystem onboarding, with abuse protection that stays invisible to legitimate users.",
-    longDescription:
-      "Faucets sound simple but carry real abuse surface: rate limiting, Sybil resistance, and reliable fund delivery under load all have to work together without adding friction for legitimate developers. Push Faucet was built to handle all three, with wallet validation and claim-rate logic that kept the reserves intact through high-traffic ecosystem events.",
-    problemsTackled: [
-      "Implemented rate limiting and Sybil resistance that blocks abuse patterns without adding any visible friction to legitimate developer claim flows.",
-      "Ensured reliable fund delivery under concurrent claim spikes during major ecosystem launch events with no failed transactions or stuck queues.",
-      "Added wallet address validation at the claim boundary to prevent invalid or misconfigured addresses from silently consuming faucet reserves.",
-    ],
-    github: "https://github.com/abhishek-01k",
-    live: "https://faucet.push.org/",
-    image: "/projects/Push_Faucet.png",
-    category: "Web3",
-  },
-  {
-    title: "Yield Farming V2",
-    bullets: [
-      "Second-generation Push yield farming app for staking and rewards.",
-      "Improved DeFi UX for tracking positions and incentives.",
-      "Supports interactions with Push ecosystem pools.",
-    ],
-    about:
-      "Yield Farming V2 is a full rearchitecture of Push's staking and rewards interface. It replaced the V1 contract architecture with a new engine that supports Uni-V2 LP token staking alongside native PUSH, while delivering a significantly cleaner DeFi UX for managing positions and tracking incentives.",
-    longDescription:
-      "V2 meant new contracts, a new UI, and a live migration path for V1 stakers — all without disrupting existing positions or reward accrual. The biggest engineering challenge was maintaining continuity for stakers who had capital at risk while introducing new pool types and incentive structures on top of a rewritten contract layer.",
-    problemsTackled: [
-      "Managed a live migration from V1 to V2 contracts while preserving all staked positions and maintaining uninterrupted reward accrual throughout the transition.",
-      "Architected support for Uni-V2 LP tokens alongside native PUSH staking in a single unified interface without fragmenting the user experience.",
-      "Kept $16M+ TVL secure at a sustained 15% APY across the upgrade window with no smart contract downtime or loss of user funds.",
-    ],
-    github: "https://github.com/abhishek-01k",
-    live: "https://app.push.org/yield",
-    image: "/projects/Push_Yield_farming.png",
-    category: "DeFi",
-  },
-  {
-    title: "FluxDev",
-    bullets: [
-      "Hosted AI product-building platform built on the OpenCode engine.",
-      "Turns prompts into live apps with branded workspaces and previews.",
-      "Handles model credits, Postgres provisioning, and GCS-backed code persistence.",
-    ],
-    github: "https://github.com/sheshyaAI/FluxDev",
-    live: "https://www.fluxdev.live/",
-    image: "/projects/fluxdev_product.mov",
-    category: "Automation",
-  },
-  {
-    title: "Push Chain Rewards",
-    bullets: [
-      "Rewards portal for Push Chain Season 3.",
-      "Helps users track eligibility, incentives, and campaign progress.",
-      "Centralizes ecosystem participation in one branded portal.",
-    ],
-    tags: ["React", "TypeScript", "Web3", "Rewards", "Push Chain"],
-    github: "Private Repo",
-    live: "https://portal.push.org/rewards",
-    image: "/projects/push_rewards_demo.mov",
-    category: "Web3",
-  },
-  {
-    title: "Farfield",
-    bullets: [
-      "Social commerce storefront built for Farcaster.",
-      "Creates a community-native shopping flow inside the Farcaster app.",
-      "Helps users discover and open products from social contexts.",
-    ],
-    tags: ["React", "TypeScript", "Farcaster", "Commerce"],
-    github: "https://github.com/abhishek-01k",
-    live: "https://www.farfield.shop/",
-    image: "/projects/Farfield_logo.png",
-    category: "Social Commerce",
-  },
-  {
-    title: "Push Scan",
-    bullets: [
-      "Donut explorer for Push Network.",
-      "Lets users inspect transactions, blocks, and addresses.",
-      "Surfaces chain activity across the Push ecosystem.",
-    ],
-    github: "Private Repo",
-    live: "https://donut.push.network/",
-    image: "/projects/Push_scan.png",
-    category: "Web3",
-  },
-  {
-    title: "Universal dApp",
-    bullets: [
-      "Universal dApp toolkit for Push Chain developers.",
-      "Helps teams create cross-chain apps from one experience.",
-      "Connects users and assets across ecosystems.",
-    ],
-    tags: ["React Native", "TypeScript", "Web3", "Push Chain", "dApp"],
-    github: "https://github.com/abhishek-01k/create-push-universal-app",
-    live: "https://www.npmjs.com/package/create-push-universal-app",
-    image: "",
-    category: "Developer Tools",
-  },
-]
+} satisfies Record<
+  string,
+  Record<string, { value: string | null; label: string }>
+>
 
-export const RECOMMENDATIONS = [
-  {
-    quote:
-      "Working with Abhishek is quite smooth, he delivers what he commits quite smoothly. From ideation to deployment he stays completely involved and ensures everything stays on track.",
-    name: "Rohit Malhotra",
-    role: "Lead Frontend Engineer",
-    company: "Push Chain",
-    photo: "/recommenders/rohit.jpeg",
-    initials: "RM",
-    relationship: "Rohit managed Abhishek directly",
-    linkedin: "https://www.linkedin.com/in/rohitmalhotra1420/",
-  },
-  {
-    quote:
-      "Abhishek has a knack for identifying UX problems that directly improve a product’s conversion rates and has deep insights into the product development lifecycle. I have worked with him on different products over time, and his insights have consistently helped improve our product development cycles.",
-    name: "Sankhya Siddesh",
-    role: "Engineer",
-    company: "Privy (acq by Stripe)",
-    photo: "/recommenders/siddesh.jpeg",
-    initials: "SS",
-    relationship: "Co-founded Farfield together",
-    linkedin: "https://www.linkedin.com/in/sankhyasiddesh/",
-  },
-  {
-    quote:
-      "Abhishek have worked with me on multiple React JS projects for 3-4 months — he has a good understanding of ReactJS and was able to quickly learn and deliver efficient work within the defined time. Certainly someone I’d want to have on my team.",
-    name: "Ramesh Upadhaya",
-    role: "Full Stack Developer",
-    company: "MERN · React · Next.js · Node",
-    photo: "/recommenders/ramesh_up.jpeg",
-    initials: "RU",
-    relationship: "Managed Abhishek directly",
-    linkedin: "https://www.linkedin.com/in/ramesh-upadhaya/",
-  },
-]
+/** Keeps only the stats that have a value. */
+export const shownStats = (
+  stats: { value: string | null; label: string }[]
+): Stat[] => stats.filter((stat): stat is Stat => stat.value !== null)
 
-export const TIMELINE = [
-  {
-    year: 2026,
-    company: "Push Chain",
-    role: "Full Stack Developer",
-    period: "2022 – Present",
-    bullets: [
-      "Focused on Ramenfi for Push Chain and built the product indexer.",
-      "Created a chess game for Push and shipped core gameplay flows.",
-      "Built Oakline for investment workflows and portfolio experiences.",
-    ],
-  },
-  {
-    year: 2025,
-    company: "Push Chain",
-    role: "Blockchain Developer",
-    period: "2022 – Present",
-    bullets: [
-      "Built Push Wallet and Farfield across product, UI, and integrations.",
-      "Won 4 hackathons and got selected for the Base Fellowship Program.",
-      "Farfield won Onchain Summer Rewards.",
-    ],
-  },
-  {
-    year: 2024,
-    company: "Push Protocol",
-    role: "Senior Frontend Developer",
-    period: "2022 – Present",
-    bullets: [
-      "Worked on Push Notifications and redesigned the Create Channel Flow.",
-      "Redesigned the Notifications page and improved Push Chat experiences.",
-      "Won 6 global hackathons while shipping Push ecosystem products.",
-    ],
-  },
-  {
-    year: 2023,
-    company: "Push Protocol",
-    role: "Frontend Developer",
-    period: "2022 – Present",
-    bullets: [
-      "Worked on Yield Farming V2 and improved DeFi user flows.",
-      "Built MetaMask Push Snap for wallet-native Push experiences.",
-      "Contributed to Push Chat features and frontend product polish.",
-    ],
-  },
-  {
-    year: 2022,
-    company: "Push Protocol",
-    role: "Junior Frontend Developer",
-    period: "Jun 2022 – Dec 2022",
-    bullets: [
-      "Joined Push Protocol, then EPNS, to work on Push Chat.",
-      "Built chat-facing UI flows and helped shape early wallet messaging UX.",
-      "Collaborated across product and engineering as Push expanded beyond notifications.",
-    ],
-  },
-  {
-    year: 2022,
-    company: "Workspaceio",
-    role: "React Developer",
-    period: "Mar 2022 – Jun 2022",
-    bullets: [
-      "Shipped 3 customer-facing features end-to-end under a tight 10 week sprint.",
-      "Worked in a cross-functional team of 5-8 engineers to deliver client-facing projects.",
-      "Owned frontend architecture across UI design, components, third-party APIs, and Next.js delivery.",
-    ],
-  },
-  {
-    year: 2021,
-    company: "BlockPay",
-    role: "Blockchain Developer",
-    period: "Dec 2021 – Mar 2022",
-    bullets: [
-      "Collaborated with a 4-member startup building a blockchain payment system.",
-      "Developed authentication, user registration flows, and the MVP UI.",
-      "Implemented real-time blockchain transaction status using WebSockets.",
-    ],
-  },
-]
+/** Images live in public/brand. Screenshots keep their own colours. */
+export type Shot = {
+  src: string
+  alt: string
+  caption: string
+  source: string
+  /** Shows the whole picture, for one that is not 16:10. */
+  fit?: "contain"
+}
 
-export const AREAS = [
-  {
-    heading: "Software Engineer",
-    body: "Building scalable products across web3, AI, and consumer apps. I focus on reliable systems, crisp interfaces, and fast shipping.",
+export const ABOUT = {
+  title: "About",
+  subtitle: "who is behind this",
+  /** Plain text and emphasised runs, in order. */
+  lede: [
+    { text: "I am a software engineer who builds " },
+    { text: "full-stack and AI", em: true },
+    { text: " products. After 4 years at Push Chain, I am now building " },
+    { text: "CourseIt", em: true },
+    { text: " and " },
+    { text: "Triggerfy", em: true },
+    { text: "." },
+  ],
+  facts: [
+    { value: "B.Tech", label: "DTU", icon: "cap" },
+    { value: "4 years", label: "at Push Chain", icon: "clock" },
+    { value: "10x", label: "hackathon winner", icon: "trophy" },
+    { value: "Bangalore", label: "based in", icon: "pin" },
+  ] as const,
+  doTitle: "What I do",
+  does: [
+    { title: "Full-stack", line: "Web apps, from database to interface" },
+    { title: "AI products", line: "LLM pipelines and multi-agent tutors" },
+    { title: "On-chain", line: "DeFi apps, wallets and explorers" },
+  ],
+  stack: [
+    { icon: "nextdotjs", label: "Next.js" },
+    { icon: "typescript", label: "TypeScript" },
+    { icon: "nodedotjs", label: "Node.js" },
+    { icon: "fastify", label: "Fastify" },
+    { icon: "postgresql", label: "PostgreSQL" },
+    { icon: "python", label: "Python" },
+    { icon: "langgraph", label: "LangGraph" },
+    { icon: "googlecloud", label: "GCP" },
+    { icon: "solidity", label: "Solidity" },
+  ] as const,
+}
+
+export const COURSEIT = {
+  name: "CourseIt",
+  id: "courseit",
+  label: "02.1 / Work",
+  logo: "/brand/courseit-logo.svg",
+  href: "https://www.courseit.xyz",
+  site: "courseit.xyz",
+  dates: "Oct 2026 to now",
+  line: "Turns any YouTube playlist into a structured course in about a minute.",
+  shots: [
+    {
+      src: "/shots/courseit-home.webp",
+      alt: "CourseIt home page",
+      caption: "FIG. 02.1 A · Home",
+      source: "courseit.xyz",
+    },
+    {
+      src: "/shots/courseit-course.webp",
+      alt: "A CourseIt course page with its daily plan",
+      caption: "FIG. 02.1 B · A course",
+      source: "courseit.xyz",
+    },
+  ] satisfies Shot[],
+  role: "Co-founder & Lead Engineer",
+  /**
+   * A real public course, used in the story animation and on the project page.
+   * Facts and URLs are recorded in docs/redesign/COURSEIT-EXAMPLE.md.
+   */
+  example: {
+    author: "Andrej Karpathy",
+    title:
+      "The spelled-out intro to neural networks and backpropagation: building micrograd",
+    short: "Karpathy's micrograd video",
+    source: "youtube.com/watch?v=VMj-3S1tku0",
+    sourceHref: "https://www.youtube.com/watch?v=VMj-3S1tku0",
+    courseHref:
+      "https://www.courseit.xyz/courses/the-spelled-out-intro-to-neural-networks-and-mck3",
+    lessons: 14,
+    length: "2h 26m",
+    plan: "2 days at 90 min a day",
+    days: [
+      { label: "Day 1", lessons: 9 },
+      { label: "Day 2", lessons: 5 },
+    ],
+    /** The first six lesson titles, as they appear in the plan. */
+    firstLessons: [
+      { title: "Course Introduction and Micrograd Overview", length: "8m" },
+      { title: "Intuition for Derivatives and Gradients", length: "11m" },
+      {
+        title: "Building the Value Object and Expression Graph",
+        length: "13m",
+      },
+      { title: "Manual Backpropagation: Simple Expression", length: "19m" },
+      { title: "Manual Backpropagation: Neuron Example", length: "18m" },
+      {
+        title: "Automating Backpropagation with _backward Functions",
+        length: "9m",
+      },
+    ],
+    /** The video's own YouTube thumbnail, saved locally. */
+    thumbnail: "/shots/karpathy-micrograd.jpg",
+    /**
+     * The same course as a signed-in learner sees it, word for word
+     * ("Logged-in data" in docs/redesign/COURSEIT-EXAMPLE.md, 14 Dec 2026).
+     */
+    placement: {
+      title: "Placement test",
+      progress: "Step 2 of 2 · Question 1 of 10",
+      covers: "Covers: Lesson 2 · Intuition for Derivatives and Gradients",
+      question:
+        "What is the numerical derivative of the function f(x) = 3x² - 4x + 5 at x = 3, approximated using h = 0.001?",
+      options: ["22.0", "14.0", "18.0"],
+      /**
+       * The story's own choices: nothing was answered in the real test.
+       * f'(3) = 6 x 3 - 4 = 14, so it picks 14.0, then ticks off the first
+       * `known` lessons to show what the test is for.
+       */
+      picked: "14.0",
+      known: 2,
+      skip: "Skip this question",
+      footer: "No score to beat, and no going back.",
+    },
+    planView: {
+      title: "Your plan · 0 / 14 lessons done",
+      tabs: ["Day 1 (today)", "Day 2"],
+      summary: "13 lessons · 2h 14m",
+      rowNote: "Notes and quiz",
+    },
+    quiz: {
+      title: "Quiz · 5 questions",
+      note: "Get one wrong and we'll replay the exact moment that explains it.",
+      label: "Question 3",
+      question:
+        "In the multivariable function d=a·b+c with a=2, b=−3, c=10, what is ∂d/∂a?",
+      options: ["−3", "1", "2", "10"],
+      correct: "−3",
+      correctLabel: "Correct",
+    },
   },
-  {
-    heading: "Product Designer",
-    body: "Designing clear user flows, interfaces, and product stories. I turn rough ideas into usable experiences that feel intentional.",
+  /** How it works: one caption per scene of the story played in one frame. */
+  how: [
+    {
+      title: "Paste a YouTube link",
+      line: "Any video or playlist works. This one is Andrej Karpathy's micrograd video.",
+    },
+    {
+      title: "The course builds",
+      line: "About a minute later, the video is a course.",
+    },
+    {
+      title: "Lessons appear",
+      line: "One long video becomes short lessons you can take one at a time.",
+    },
+    {
+      title: "Placement test",
+      line: "A short test skips the lessons you already know.",
+    },
+    {
+      title: "Daily plan",
+      line: "The rest becomes a plan you can finish, one day at a time.",
+    },
+    {
+      title: "Lesson quiz",
+      line: "Every lesson comes with study notes and a quiz.",
+    },
+  ],
+  /**
+   * New learners per week, by the first day of the week (admin "Weekly
+   * cohorts", 14 Dec 2026, in FACTS.md). The chart plots the running total,
+   * which reaches 7,680. Use these for the growth chart only.
+   */
+  growth: {
+    title: "Total learners, week by week",
+    weeks: [
+      { week: "Oct 26", learners: 2 },
+      { week: "Nov 2", learners: 1177 },
+      { week: "Nov 9", learners: 3464 },
+      { week: "Nov 16", learners: 1294 },
+      { week: "Nov 23", learners: 685 },
+      { week: "Nov 30", learners: 497 },
+      { week: "Dec 7", learners: 561 },
+    ],
+    /** The label at the end of the line. */
+    end: STATS.courseit.learners,
+    launch: "Launched 3 Nov 2026",
   },
-  {
-    heading: "Content Creator",
-    body: "Explaining complex ideas through simple technical content. I write, demo, and teach so builders can understand faster.",
+  /** The locked headline proof. Shown beside the growth chart. */
+  counter: { value: 5000, suffix: "+", label: "learners in 2 weeks" },
+  pipeline: {
+    title: "Under the hood",
+    line: ["one link in,", "one course out"],
+    dimension: "About 1 minute per course",
+    steps: [
+      { word: "YouTube", tool: "" },
+      { word: "Transcript", tool: "Supadata" },
+      { word: "Jobs", tool: "Inngest" },
+      { word: "Search", tool: "Tavily" },
+      { word: "Lessons", tool: "NVIDIA Nemotron via Nebius" },
+      { word: "Course", tool: "" },
+    ],
+    detail: [
+      { text: "Launch day", bad: false },
+      { text: "Day 2: builds broke", bad: true },
+      { text: "Two days later: 99% success", bad: false },
+    ],
+    stat: { value: "99%", label: "build success" } satisfies Stat,
   },
-  {
-    heading: "Founder",
-    body: "Starting and building early-stage products from zero. I care about sharp positioning, quick validation, and durable momentum.",
+}
+
+export const PUSH_CHAIN = {
+  name: "Push Chain",
+  id: "pushchain",
+  label: "02.3 / Work",
+  logo: "/brand/push-chain-logo.svg",
+  dates: "Jul 2022 to Jul 2026",
+  line: "A Web3 communication protocol. I built its exchange, indexer, explorer and wallet.",
+  shots: [
+    {
+      src: "/shots/push-explorer.webp",
+      alt: "Push Chain block explorer",
+      caption: "FIG. 02.3 A · Explorer",
+      source: "screenshot",
+    },
+    {
+      src: "/shots/push-rewards.webp",
+      alt: "Push Chain rewards portal",
+      caption: "FIG. 02.3 B · Rewards",
+      source: "screenshot",
+    },
+    {
+      src: "/shots/push-wallet.webp",
+      alt: "Push Wallet",
+      caption: "FIG. 02.3 C · Wallet",
+      source: "screenshot",
+    },
+  ] satisfies Shot[],
+  role: "Software Engineer",
+  years: "4 years",
+  marquee: ["Push Chain", "four years"],
+  cards: [
+    { name: "Ramenfi", metric: "1,000+", label: "monthly active users" },
+    {
+      name: "Data indexer",
+      metric: "2.4s → under 300ms",
+      label: "Median load time",
+      dimension: true,
+    },
+    { name: "Block explorer", metric: "10,000+", label: "transactions a day" },
+    { name: "Yield Farming V2", metric: "$16M+", label: "held at peak" },
+    { name: "Push Wallet", metric: null, label: "universal account" },
+  ] as {
+    name: string
+    metric: string | null
+    label: string
+    dimension?: boolean
+  }[],
+}
+
+export const TRIGGERFY = {
+  name: "Triggerfy",
+  id: "triggerfy",
+  label: "02.2 / Work",
+  logo: "/brand/triggerfy-logo.png",
+  /** The live site shows this mark in a circle, zoomed in. */
+  logoRound: true,
+  href: "https://triggerfy.xyz",
+  site: "triggerfy.xyz",
+  role: CONFIRM.triggerfyRole,
+  dates: "Sep 2026 to now",
+  line: "Turns Instagram comments into DMs, contacts and sales.",
+  shots: [
+    {
+      src: "/shots/triggerfy-home.webp",
+      alt: "Triggerfy home page",
+      caption: "FIG. 02.2 A · Home",
+      source: "triggerfy.xyz",
+    },
+    {
+      src: "/shots/triggerfy-features.webp",
+      alt: "Triggerfy features page",
+      caption: "FIG. 02.2 B · Features",
+      source: "triggerfy.xyz",
+    },
+  ] satisfies Shot[],
+  /**
+   * How it works: Comment, DM, Click, CRM. One of Triggerfy's own product
+   * images per step (public/shots/triggerfy), with the step's number.
+   */
+  how: [
+    {
+      title: "Comment",
+      line: "Someone comments a keyword on a post.",
+      stat: STATS.triggerfy.commentsReplied,
+      src: "/shots/triggerfy/comment.webp",
+      width: 488,
+      height: 338,
+      alt: "A comment asking for the link, and Triggerfy's reply with it",
+    },
+    {
+      title: "DM",
+      line: "Triggerfy sends them a DM with the link.",
+      stat: STATS.triggerfy.dmsSent,
+      src: "/shots/triggerfy/dm.webp",
+      width: 1100,
+      height: 605,
+      alt: "A Triggerfy DM with a View Link button",
+    },
+    {
+      title: "Click",
+      line: "Every click is tracked, so the creator sees which post led to a sale.",
+      stat: STATS.triggerfy.linkClicks,
+      src: "/shots/triggerfy/click.webp",
+      width: 490,
+      height: 300,
+      alt: "A product card and the DM that carries its link",
+    },
+    {
+      title: "CRM",
+      line: "Everyone who replies lands in the creator's audience CRM.",
+      stat: STATS.triggerfy.contactsCaptured,
+      src: "/shots/triggerfy/crm.webp",
+      width: 490,
+      height: 308,
+      alt: "A DM chat that asks for an email and confirms it",
+    },
+  ],
+  stack: ["Fastify", "PostgreSQL", "Next.js", "Gemini"],
+}
+
+export const JOURNEY = {
+  title: "Building in public",
+  line: "the content journey",
+  arc: ["Engineer", "Builds in public", "Audience"],
+  linkedin: {
+    name: "LinkedIn",
+    note: "top posts, impressions",
+    axis: "impressions",
+    /** Heights are to scale with impressions. x positions are illustrative. */
+    posts: [
+      { impressions: "86.7k", hook: "YC and EdTech" },
+      { impressions: "54k", hook: "“A stranger paid $19”" },
+      { impressions: "9k", hook: "Sahayak, AI for Bharat" },
+      { impressions: "7.6k", hook: "Claude Code" },
+    ],
+    marker: "8 Dec 2026: daily posts",
   },
-]
+  instagram: {
+    name: "Instagram",
+    handle: "@why_singh_why",
+    href: "https://www.instagram.com/why_singh_why/",
+    stats: [
+      { value: "1M+", label: "reel views" },
+      { value: "8,000+", label: "follows from reels" },
+      { value: CONFIRM.instagramFollowers, label: "followers" },
+    ] satisfies Stat[],
+    reels: [
+      {
+        views: "138k",
+        title: "CourseIt launch reel",
+        src: "/shots/reel-courseit-launch.webp",
+      },
+      {
+        views: "162k",
+        title: "Krish Naik course reel",
+        src: "/shots/reel-krish-naik.webp",
+      },
+    ],
+  },
+}
+
+export type Win = {
+  title: string
+  tag: string
+  /** Project name, then the prize or track, when it could be verified. */
+  detail?: string
+  /** Where the win can be checked. */
+  href?: string
+  icon?: "ethereum" | "bitcoin" | "bnbchain" | "circle" | "nvidia"
+}
+
+/**
+ * Wins and programs from the resume. `detail` and `href` are only set where
+ * the project and prize were found on the public ETHGlobal showcase (through
+ * its Medalist index) or on the GitHub profile README. No prize is invented.
+ */
+export const WINS = {
+  title: "Wins",
+  count: "10x",
+  line: "hackathon winner",
+  cards: [
+    {
+      title: "ETHGlobal Prague",
+      tag: "Winner",
+      detail: "ChainFlash Pro · 1inch and Yellow prizes",
+      href: "https://ethglobal.com/showcase/chainflash-pro-tpwb3",
+      icon: "ethereum",
+    },
+    {
+      title: "ETHGlobal Singapore",
+      tag: "Winner",
+      detail: "XChain Investments · 1inch and Sign Protocol prizes",
+      href: "https://ethglobal.com/showcase/xchain-investments-4fu2t",
+      icon: "ethereum",
+    },
+    {
+      title: "ETHGlobal Bangkok",
+      tag: "Winner",
+      detail: "Defi Simplify · Polygon AggLayer prize",
+      href: "https://ethglobal.com/showcase/defi-simplify-ocinu",
+      icon: "ethereum",
+    },
+    {
+      title: "Encode Bitcoin",
+      tag: "3 prizes",
+      detail: "One-click BTC Investments · BOB and Rootstock",
+      href: "https://github.com/abhishek-01k",
+      icon: "bitcoin",
+    },
+    {
+      title: "BNB Chain Bangkok",
+      tag: "Winner",
+      detail: "TradeX",
+      href: "https://github.com/abhishek-01k",
+      icon: "bnbchain",
+    },
+    {
+      title: "Circle ProDev",
+      tag: "Winner",
+      href: "https://github.com/abhishek-01k",
+      icon: "circle",
+    },
+    {
+      title: "ETH SEA",
+      tag: "Finalist",
+      detail: "ZK MultiPlayer Card Game",
+      href: "https://medalist.build/builders/abhishek-01k",
+      icon: "ethereum",
+    },
+    {
+      title: "Nebius x NVIDIA",
+      tag: "Built CourseIt",
+      detail: "Hackathon",
+      icon: "nvidia",
+    },
+    {
+      title: "NVIDIA Inception",
+      tag: "Accepted",
+      detail: "CourseIt · Nov 2026",
+      icon: "nvidia",
+    },
+    { title: "Base Fellowship", tag: "Alumnus" },
+  ] satisfies Win[] as Win[],
+}
+
+export const CONTACT = {
+  title: "Contact",
+  subtitle: "one email away",
+  lead: "Let's",
+  accent: "talk",
+  timeLabel: "Bangalore",
+}
+
+/** Jobs. The rows come from the `kind: "work"` entries in src/config/work.ts. */
+export const WORK = {
+  title: "Work",
+  subtitle: "where I have worked",
+  storiesLabel: "what I built there",
+  more: "More on",
+}
+
+/** Things he built. The tiles come from the `kind: "project"` entries. */
+export const PROJECTS_HEAD = {
+  title: "Projects",
+  subtitle: "what I have built",
+}
+
+export const FOOTER = {
+  year: "2026",
+  top: "Back to top",
+}

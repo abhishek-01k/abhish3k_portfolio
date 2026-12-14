@@ -1,25 +1,25 @@
-import { Manifesto } from "@/src/modules/about/components/manifesto"
-import { SkillSlashGame } from "@/src/modules/about/components/skill-slash-game"
-import { ContactCta } from "@/src/modules/contact/components/contact-cta"
-import { Changelog } from "@/src/modules/experience/components/changelog"
-import { FooterSection } from "@/src/modules/footer/footer-section"
-import HomePage from "@/src/modules/home/home-page"
-import { WorkSection } from "@/src/modules/projects/components/work-section"
-import { Testimonials } from "@/src/modules/recommendations/components/testimonials"
-import { WinsWall } from "@/src/modules/wins/wins-wall"
+import { About } from "@/src/sections/about"
+import { Contact } from "@/src/sections/contact"
+import { Footer } from "@/src/sections/footer"
+import { Hero } from "@/src/sections/hero"
+import { Journey } from "@/src/sections/journey"
+import { Projects } from "@/src/sections/projects"
+import { Wins } from "@/src/sections/wins"
+import { Work } from "@/src/sections/work"
 
 export default function Page() {
   return (
-    <main>
-      <HomePage />
-      <WorkSection />
-      <WinsWall />
-      <Changelog />
-      <Manifesto />
-      <SkillSlashGame />
-      <Testimonials />
-      <ContactCta />
-      <FooterSection />
-    </main>
+    <>
+      <main id="top" className="pt-16">
+        <Hero />
+        <About />
+        <Work />
+        <Projects />
+        <Journey />
+        <Wins />
+        <Contact />
+      </main>
+      <Footer />
+    </>
   )
 }

@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>abhish3k.xyz · frames REV C · page structure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5F4EF;--ink:#0E1530;--blue:#1F3FD1;--grid:#D9DDF0;--tint:#E1E6FA;--deep:#162C9A;--mut:rgba(14,21,48,.7);
+  --g:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--s:"Instrument Serif",Georgia,serif;--m:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --gridbg:linear-gradient(var(--grid) 2px,transparent 2px) 0 0/128px 128px,linear-gradient(90deg,var(--grid) 2px,transparent 2px) 0 0/128px 128px,linear-gradient(var(--grid) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/32px 32px,var(--paper);
+  --ticks:linear-gradient(var(--blue),var(--blue)) 0 0/12px 2px no-repeat,linear-gradient(var(--blue),var(--blue)) 0 0/2px 12px no-repeat,linear-gradient(var(--blue),var(--blue)) 100% 0/12px 2px no-repeat,linear-gradient(var(--blue),var(--blue)) 100% 0/2px 12px no-repeat,linear-gradient(var(--blue),var(--blue)) 0 100%/12px 2px no-repeat,linear-gradient(var(--blue),var(--blue)) 0 100%/2px 12px no-repeat,linear-gradient(var(--blue),var(--blue)) 100% 100%/12px 2px no-repeat,linear-gradient(var(--blue),var(--blue)) 100% 100%/2px 12px no-repeat}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--gridbg);color:var(--ink);font-family:var(--g);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* ---------- shared parts ---------- */
+.site,.phone{container-type:inline-size}
+.wrap{max-width:1440px;margin:0 auto;padding:0 64px}
+.card{border:1px solid var(--ink);background:var(--ticks),var(--paper)}
+.mono{font:500 13px var(--m);letter-spacing:.04em}
+.mut{color:var(--mut)}
+.blue{color:var(--blue)}
+.fig{position:absolute;right:64px;bottom:20px;font:500 10px var(--m);letter-spacing:.1em;color:var(--mut)}
+.pill{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--blue);border-radius:99px;background:var(--paper);color:var(--blue);padding:8px 14px;font:500 13px var(--m)}
+.pill i,.dot{width:7px;height:7px;background:var(--blue);display:inline-block;flex:none}
+.btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--ink);border-radius:99px;background:var(--paper);padding:17px 28px;font-size:17px;font-weight:600;line-height:1}
+.btn.p{background:var(--blue);border-color:var(--blue);color:var(--paper)}
+.btn:hover{border-color:var(--deep);color:var(--deep)}.btn.p:hover{background:var(--deep);color:var(--paper)}
+.confirm{font:500 10px var(--m);letter-spacing:.06em;border:1px dashed var(--ink);padding:2px 6px;margin-left:8px;vertical-align:middle;white-space:nowrap}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;height:64px;border-bottom:1px solid var(--ink);background:var(--paper)}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;font:500 13px var(--m)}
+.nav nav{display:flex;gap:30px;color:var(--mut)}
+.nav nav a{border-bottom:1px solid transparent;padding:2px 0}
+.nav nav a:hover,.nav nav a.on{color:var(--blue);border-color:var(--blue)}
+
+/* section + the one header pattern */
+.sec{position:relative;border-bottom:1px solid var(--ink)}
+.sec>.wrap{padding-top:112px;padding-bottom:120px}
+.sh{display:flex;align-items:baseline;gap:24px;flex-wrap:wrap}
+.sh .idx{font:500 15px var(--m);color:var(--paper);background:var(--blue);padding:5px 9px;align-self:center;letter-spacing:.06em}
+.sh h2{font-size:88px;font-weight:800;letter-spacing:-.045em;line-height:.92}
+.sh p{font:italic 400 38px/1.1 var(--s);color:var(--mut)}
+
+/* ---------- 00 hero ---------- */
+.hero{overflow:hidden}
+.hero>.wrap{position:relative;min-height:836px;padding-top:20px;padding-bottom:64px;display:flex;flex-direction:column}
+.hero svg{position:absolute;right:-64px;top:40px;width:704px;height:704px}
+.hero .cells i{position:absolute;width:31px;height:31px;background:var(--tint)}
+.hero .top{display:flex;justify-content:flex-end;position:relative}
+.name{position:relative;margin-top:22px;font-weight:800;font-size:min(16.4cqw,236px);line-height:.84;letter-spacing:-.05em;white-space:nowrap}
+.name em{display:block;font-family:var(--s);font-weight:400;font-size:1.11em;line-height:.86;letter-spacing:-.03em;color:var(--blue);padding-left:min(25.8cqw,372px)}
+.hb{position:relative;margin-top:auto;padding-top:48px;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.hb .role{font-size:36px;font-weight:500;letter-spacing:-.02em}
+.hb .proof{margin-top:16px;display:flex;align-items:center;gap:10px;font:500 15px var(--m)}
+.hb .cta{display:flex;gap:12px}
+
+/* ---------- 01 about ---------- */
+.about-grid{margin-top:64px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:64px;align-items:start}
+.lede{font-size:46px;font-weight:600;line-height:1.08;letter-spacing:-.03em}
+.lede em{font-family:var(--s);font-weight:400;color:var(--blue);letter-spacing:-.01em;font-size:1.08em}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fact{padding:20px 22px}
+.fact b{display:block;font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--blue)}
+.fact span{display:block;margin-top:10px;font:500 12px var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.sub{margin-top:80px;font:500 12px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:14px}
+.sub::after{content:"";flex:1;border-top:1px solid var(--ink)}
+.do{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.do div{padding:26px}
+.do h3{font-size:38px;font-weight:800;letter-spacing:-.035em;line-height:1}
+.do p{margin-top:12px;font-size:19px;line-height:1.3;color:var(--mut)}
+.stack{margin-top:32px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;font:500 14px var(--m)}
+.stack b{font-weight:500;color:var(--blue);letter-spacing:.1em;text-transform:uppercase;font-size:12px;margin-right:6px}
+.stack span+span::before{content:"·";margin-right:22px;color:var(--mut)}
+
+/* ---------- 02 work: timeline ---------- */
+.tl{margin-top:64px;position:relative}
+.tl::before{content:"";position:absolute;left:7px;top:44px;bottom:44px;border-left:1px solid var(--ink)}
+.row{position:relative;display:grid;grid-template-columns:200px minmax(0,1.05fr) minmax(0,1.5fr) minmax(0,1fr) 46px;gap:28px;align-items:center;margin-left:44px;padding:26px 28px;margin-bottom:16px}
+.row::before{content:"";position:absolute;left:-44px;top:50%;width:15px;height:15px;margin-top:-8px;background:var(--blue);border:1px solid var(--blue)}
+.row.past::before{background:var(--paper);border-color:var(--ink)}
+.row::after{content:"";position:absolute;left:-28px;top:50%;width:28px;border-top:1px solid var(--ink)}
+.row:hover{border-color:var(--blue);background:var(--ticks),var(--tint);box-shadow:8px 8px 0 var(--blue)}
+.row .when{font:500 13px var(--m);color:var(--mut)}
+.row h3{font-size:40px;font-weight:800;letter-spacing:-.035em;line-height:1}
+.row .rl{margin-top:8px;font:500 13px var(--m);color:var(--mut)}
+.row .what{font-size:20px;line-height:1.3}
+.row .stat b{display:block;font-size:46px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--blue)}
+.row .stat span{display:block;margin-top:8px;font:500 12px var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.row .stat.chips{display:flex;flex-wrap:wrap;gap:6px}
+.row .stat.chips i{font:500 12px var(--m);font-style:normal;border:1px solid var(--ink);background:var(--paper);padding:5px 9px}
+.row .go{width:46px;height:46px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:20px;background:var(--paper)}
+.row:hover .go{background:var(--deep);border-color:var(--deep);color:var(--paper)}
+
+/* case-study opener: context first, animation after */
+.cs{position:relative;border-top:1px solid var(--ink);margin-top:96px;padding-top:72px}
+.cs .lab{font:500 13px var(--m);letter-spacing:.1em;color:var(--blue)}
+.cs h3{margin-top:14px;font-size:132px;font-weight:800;letter-spacing:-.05em;line-height:.9}
+.cs .line{margin-top:22px;font-size:32px;font-weight:500;line-height:1.2;letter-spacing:-.02em;max-width:980px}
+.cs .meta{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font:500 14px var(--m);color:var(--mut)}
+.cs .meta i{font-style:normal;color:var(--ink)}
+.anim{margin-top:44px;height:300px;border:1px dashed var(--ink);background:repeating-linear-gradient(45deg,var(--grid) 0 1px,transparent 1px 11px),var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px}
+.anim .play{width:54px;height:54px;border:1px solid var(--blue);border-radius:50%;position:relative;background:var(--paper)}
+.anim .play::after{content:"";position:absolute;left:21px;top:16px;border:10px solid transparent;border-left:16px solid var(--blue);border-right:0}
+.anim b{font:500 12px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.anim span{font-size:22px;font-weight:600;letter-spacing:-.01em;background:var(--paper);padding:0 10px}
+.anim small{font:400 13px var(--m);color:var(--mut);background:var(--paper);padding:0 10px}
+
+/* ---------- 03 projects ---------- */
+.proj{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tile{position:relative;display:flex;flex-direction:column;min-height:300px;padding:26px}
+.tile .go{position:absolute;right:22px;top:22px;width:46px;height:46px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:20px;background:var(--paper)}
+.tile h3{margin-top:auto;font-size:48px;font-weight:800;letter-spacing:-.035em;line-height:1}
+.tile p{margin-top:14px;font:500 14px var(--m);letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.tile:hover{border-color:var(--blue);background:var(--ticks),var(--tint);box-shadow:8px 8px 0 var(--blue)}
+.tile:hover .go{background:var(--deep);border-color:var(--deep);color:var(--paper);transform:rotate(-45deg)}
+
+/* ---------- 04 journey ---------- */
+.chartph{position:relative;margin-top:64px}
+.chartph svg{display:block;width:100%;height:auto;overflow:visible}
+.chartph .tag{position:absolute;left:16px;top:8px;display:flex;flex-direction:column;gap:6px;border:1px dashed var(--ink);background:var(--paper);padding:10px 14px}
+.chartph .tag b{font:500 11px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.chartph .tag span{font:400 13px var(--m);color:var(--mut)}
+.posts{margin-top:28px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.post{padding:18px 20px}
+.post b{display:block;font-size:56px;font-weight:800;letter-spacing:-.045em;line-height:1;color:var(--blue)}
+.post p{margin-top:10px;font-size:18px;font-weight:500;line-height:1.25}
+
+/* ---------- 05 wins ---------- */
+.wins{margin-top:72px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:72px;align-items:center}
+.wins .ten{font-size:230px;font-weight:800;letter-spacing:-.06em;line-height:.82;color:var(--blue)}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.win{position:relative;display:flex;flex-direction:column;height:170px;padding:12px 16px 14px;border:1px solid var(--ink);box-shadow:4px 4px 0 var(--grid);rotate:var(--r);translate:0 var(--y);
+  background:linear-gradient(var(--blue),var(--blue)) 0 44px/100% 1px no-repeat,repeating-linear-gradient(transparent 0 21px,var(--grid) 21px 22px) 0 46px/100% 100% no-repeat,var(--paper)}
+.win::before{content:"";position:absolute;left:50%;top:-8px;width:15px;height:15px;margin-left:-8px;border:1px solid var(--ink);border-radius:50%;background:var(--blue);box-shadow:inset 0 0 0 3px var(--paper)}
+.win span{align-self:flex-start;font:500 11px var(--m);background:var(--blue);color:var(--paper);padding:4px 8px}
+.win span.k{background:var(--ink)}
+.win h3{margin-top:auto;font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1}
+
+/* ---------- 06 contact + footer ---------- */
+.contact>.wrap{padding-bottom:96px}
+.talk{margin-top:36px;font-size:min(20.8cqw,300px);font-weight:800;letter-spacing:-.06em;line-height:1;white-space:nowrap}
+.talk em{font-family:var(--s);font-weight:400;font-size:1.1em;letter-spacing:-.03em;color:var(--blue)}
+.reach{margin-top:40px;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.mail{font-size:54px;font-weight:600;letter-spacing:-.03em;border-bottom:2px solid var(--blue);padding-bottom:6px}
+.links{display:flex;gap:40px;font-size:34px;font-weight:600;letter-spacing:-.02em}
+.links a:hover,.mail:hover,.foot a:hover{color:var(--deep)}
+.foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:26px;padding-bottom:26px;font:500 13px var(--m)}
+.foot nav{display:flex;gap:26px;color:var(--mut)}
+
+/* ---------- narrow layout (real phones and the 390px strip) ---------- */
+@container (max-width:760px){
+  .wrap{padding:0 20px}
+  .fig{right:20px}
+  .nav nav{gap:12px;font-size:11px}
+  .sec>.wrap{padding-top:64px;padding-bottom:72px}
+  .sh{gap:6px 14px}
+  .sh h2{font-size:52px}
+  .sh p{font-size:24px;flex-basis:100%}
+  .about-grid{margin-top:36px;grid-template-columns:1fr;gap:28px}
+  .lede{font-size:29px}
+  .facts{gap:10px}.fact{padding:14px 16px}.fact b{font-size:30px}.fact span{font-size:10.5px}
+  .sub{margin-top:44px}
+  .do{grid-template-columns:1fr;gap:10px}.do div{padding:18px 20px}.do h3{font-size:28px}.do p{font-size:16px;margin-top:6px}
+  .stack{font-size:12.5px;gap:6px 12px}.stack span+span::before{margin-right:12px}
+  .tl{margin-top:36px}
+  .tl::before{top:60px;bottom:60px}
+  .row{grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;margin-left:30px;padding:18px 18px 20px}
+  .row::before{left:-30px}.row::after{left:-14px;width:14px}
+  .row .when{grid-column:1/-1}
+  .row h3{font-size:32px}
+  .row .go{grid-row:2;grid-column:2;width:40px;height:40px;font-size:17px}
+  .row .what{grid-column:1/-1;font-size:17px}
+  .row .stat{grid-column:1/-1}
+  .row .stat b{font-size:36px}
+  .cs{margin-top:56px;padding-top:44px}
+  .cs h3{font-size:68px}
+  .cs .line{font-size:23px;margin-top:16px}
+  .cs .meta{font-size:12.5px}
+  .anim{height:230px;margin-top:30px}.anim span{font-size:18px}
+  .proj{grid-template-columns:1fr}.tile{min-height:190px}
+  .posts{grid-template-columns:1fr 1fr}
+  .wins{grid-template-columns:1fr;gap:44px}.wins .ten{font-size:40cqw}
+  .board{grid-template-columns:1fr 1fr}
+  .hero>.wrap{min-height:640px}
+  .hero svg{width:400px;height:400px;right:-96px;top:96px}
+  .name{font-size:21.3cqw}.name em{font-size:1.28em;padding-left:19.5cqw}
+  .hb .role{font-size:25px}.hb .proof{font-size:12px}.hb .cta{flex-direction:column;width:100%}.hb .cta .btn{justify-content:center}
+  .talk{font-size:21cqw}.mail{font-size:6.3cqw}.links{font-size:24px;gap:24px}
+}
+
+/* ---------- reviewer chrome: not part of the site ---------- */
+.note{background:var(--ink);color:var(--paper);font:400 12.5px/1.6 var(--m);padding:12px 24px;text-align:center}
+.note b{font-weight:500;color:var(--tint)}
+.strip{background:var(--paper);border-top:1px solid var(--ink);padding:72px 40px 120px}
+.strip h2{font-size:44px;font-weight:800;letter-spacing:-.04em}
+.strip>p{margin-top:10px;font:400 13px/1.6 var(--m);color:var(--mut);max-width:820px}
+.phones{margin-top:36px;display:flex;gap:36px;align-items:flex-start;overflow-x:auto;padding-bottom:20px}
+.phones figure{flex:none}
+.phone{width:390px;border:1px solid var(--ink);border-radius:30px;overflow:hidden;background:var(--gridbg)}
+.phone .sec{border-bottom:0}
+.phones figcaption{margin-top:12px;font:500 12px var(--m);color:var(--mut)}
+.phones figcaption b{color:var(--blue);font-weight:500}
+</style>
+</head>
+<body>
+
+<div class="note"><b>FRAMES REV C · page structure.</b> Static mockup of the full homepage in the new order. Dashed hatched boxes mark where an existing animation plays; they are not rebuilt here. Mobile strip at the bottom.</div>
+
+<div class="site" id="top">
+
+<!-- 1. sticky nav -->
+<div class="nav"><div class="wrap">
+  <a href="#top">abhish3k.xyz</a>
+  <nav aria-label="Sections"><a href="#about">About</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#wins">Wins</a><a href="#contact">Contact</a></nav>
+</div></div>
+
+<!-- 00 HERO (as now) -->
+<section class="sec hero"><div class="wrap">
+  <svg aria-hidden="true" viewBox="0 0 704 704" fill="none" stroke="#1F3FD1" stroke-width="1"><circle cx="352" cy="352" r="256"/><circle cx="352" cy="352" r="351" stroke-dasharray="4 8"/><g stroke-dasharray="22 6 3 6"><line x1="0" y1="352" x2="704" y2="352"/><line x1="352" y1="0" x2="352" y2="704"/></g></svg>
+  <div class="top"><span class="pill"><i></i>Open to SDE, AI Engineer, FDE roles</span></div>
+  <h1 class="name">Abhishek<em>Kumar</em></h1>
+  <div class="hb">
+    <div><p class="role">Software Engineer, Full-Stack &amp; AI</p><p class="proof"><i class="dot"></i>CourseIt: 5,000+ learners in 2 weeks · ex-Push Chain</p></div>
+    <div class="cta"><a class="btn p" href="#work">See the work ↓</a><a class="btn" href="mailto:abhishek@triggerfy.xyz">Email me</a></div>
+  </div>
+</div><span class="fig">FIG. 00</span></section>
+
+<!-- 01 ABOUT (new) -->
+<section class="sec" id="about"><div class="wrap">
+  <header class="sh"><span class="idx">01</span><h2>About</h2><p>who is behind this</p></header>
+  <div class="about-grid">
+    <p class="lede">I am a software engineer who builds <em>full-stack and AI</em> products. After 4 years at Push Chain, I am now building <em>CourseIt</em> and <em>Triggerfy</em>.</p>
+    <div class="facts">
+      <div class="fact card"><b>B.Tech</b><span>DTU</span></div>
+      <div class="fact card"><b>4 years</b><span>at Push Chain</span></div>
+      <div class="fact card"><b>10x</b><span>hackathon winner</span></div>
+      <div class="fact card"><b>Bangalore</b><span>based in</span></div>
+    </div>
+  </div>
+  <div class="sub">What I do</div>
+  <div class="do">
+    <div class="card"><h3>Full-stack</h3><p>Web apps, from database to interface</p></div>
+    <div class="card"><h3>AI products</h3><p>LLM pipelines and multi-agent tutors</p></div>
+    <div class="card"><h3>On-chain</h3><p>DeFi apps, wallets and explorers</p></div>
+  </div>
+  <div class="stack"><b>Stack</b><span>Next.js</span><span>TypeScript</span><span>Node/Fastify</span><span>PostgreSQL</span><span>Python</span><span>LangGraph</span><span>GCP</span><span>Solidity</span></div>
+</div><span class="fig">FIG. 01</span></section>
+
+<!-- 02 WORK: timeline, then three case-study openers -->
+<section class="sec" id="work"><div class="wrap">
+  <header class="sh"><span class="idx">02</span><h2>Work</h2><p>where I have built</p></header>
+
+  <div class="tl">
+    <a class="row card" href="#courseit">
+      <span class="when">Oct 2026 to now</span>
+      <div><h3>CourseIt</h3><p class="rl">Co-founder &amp; Lead Engineer</p></div>
+      <p class="what">Turns any YouTube playlist into a structured course with quizzes.</p>
+      <div class="stat"><b>5,000+</b><span>learners in 2 weeks</span></div>
+      <span class="go" aria-hidden="true">↓</span>
+    </a>
+    <a class="row card" href="#triggerfy">
+      <span class="when">Sep 2026 to now</span>
+      <div><h3>Triggerfy</h3><p class="rl">Builder<span class="confirm">CONFIRM ROLE</span></p></div>
+      <p class="what">Turns Instagram comments into DMs, contacts and sales.</p>
+      <div class="stat chips"><i>Fastify</i><i>PostgreSQL</i><i>Next.js</i><i>Gemini</i></div>
+      <span class="go" aria-hidden="true">↓</span>
+    </a>
+    <a class="row card past" href="#pushchain">
+      <span class="when">Jul 2022 to Jul 2026</span>
+      <div><h3>Push Chain</h3><p class="rl">Software Engineer</p></div>
+      <p class="what">Web3 communication protocol.</p>
+      <div class="stat"><b>$16M+</b><span>held at peak</span></div>
+      <span class="go" aria-hidden="true">↓</span>
+    </a>
+  </div>
+
+  <article class="cs" id="courseit">
+    <p class="lab">02.1 / WORK</p>
+    <h3>CourseIt</h3>
+    <p class="line">Turns any YouTube playlist into a structured course in about a minute.</p>
+    <p class="meta"><i>Co-founder &amp; Lead Engineer</i>·<span>Oct 2026 to now</span></p>
+    <div class="anim"><i class="play"></i><b>Animation plays here</b><span>CourseIt playlist → course animation</span><small>pinned scroll story ending on the 5,000+ counter, then the pipeline diagram</small></div>
+  </article>
+
+  <article class="cs" id="triggerfy">
+    <p class="lab">02.2 / WORK</p>
+    <h3>Triggerfy</h3>
+    <p class="line">Turns Instagram comments into DMs, contacts and sales.</p>
+    <p class="meta"><i>Builder</i><span class="confirm" style="margin:0">CONFIRM ROLE</span>·<span>Sep 2026 to now</span></p>
+    <div class="anim"><i class="play"></i><b>Animation plays here</b><span>Triggerfy comment → DM → click → CRM funnel</span><small>steps outline then fill, a packet crosses each connector</small></div>
+  </article>
+
+  <article class="cs" id="pushchain">
+    <p class="lab">02.3 / WORK</p>
+    <h3>Push Chain</h3>
+    <p class="line">A Web3 communication protocol. I built its exchange, indexer, explorer and wallet.</p>
+    <p class="meta"><i>Software Engineer</i>·<span>Jul 2022 to Jul 2026</span></p>
+    <div class="anim"><i class="play"></i><b>Animation plays here</b><span>Push Chain horizontal card gallery</span><small>scrolling down moves five cards sideways, with the marquee</small></div>
+  </article>
+</div><span class="fig">FIG. 02</span></section>
+
+<!-- 03 PROJECTS -->
+<section class="sec" id="projects"><div class="wrap">
+  <header class="sh"><span class="idx">03</span><h2>Projects</h2><p>side projects and hackathon work</p></header>
+  <div class="proj">
+    <a class="tile card" href="#projects"><span class="go" aria-hidden="true">→</span><h3>FluxDev</h3><p>AI product-building platform</p></a>
+    <a class="tile card" href="#projects"><span class="go" aria-hidden="true">→</span><h3>Omni Tutor</h3><p>Multi-agent tutor on LangGraph</p></a>
+    <a class="tile card" href="#projects"><span class="go" aria-hidden="true">→</span><h3>Farfield</h3><p>Social commerce for Farcaster</p></a>
+  </div>
+</div><span class="fig">FIG. 03</span></section>
+
+<!-- 04 BUILDING IN PUBLIC -->
+<section class="sec" id="journey"><div class="wrap">
+  <header class="sh"><span class="idx">04</span><h2>Building in public</h2><p>the content journey</p></header>
+  <div class="chartph">
+    <svg viewBox="0 0 1280 440" role="img" aria-label="Placeholder for the growth line chart">
+      <g stroke="#0E1530" fill="none"><line x1="0" y1="400" x2="1280" y2="400"/><line x1="0" y1="24" x2="0" y2="400"/></g>
+      <path d="M0,396 L180,394 L220,368 L262,392 L440,390 L480,363 L524,388 L730,384 L780,176 L836,372 L1000,366 L1060,40 L1130,340 L1280,330" fill="none" stroke="#1F3FD1" stroke-width="2.5" stroke-dasharray="10 8"/>
+      <g stroke="#0E1530"><path d="M205,368h30M220,353v30M465,363h30M480,348v30M765,176h30M780,161v30M1045,40h30M1060,25v30" fill="none"/></g>
+      <g fill="#F5F4EF" stroke="#1F3FD1" stroke-width="1.5"><circle cx="220" cy="368" r="6"/><circle cx="480" cy="363" r="6"/><circle cx="780" cy="176" r="6"/><circle cx="1060" cy="40" r="6"/></g>
+    </svg>
+    <div class="tag"><b>Animation plays here</b><span>growth line plots itself on scroll</span></div>
+  </div>
+  <div class="posts">
+    <div class="post card"><b>86.7k</b><p>YC and EdTech</p></div>
+    <div class="post card"><b>54k</b><p>"A stranger paid $19"</p></div>
+    <div class="post card"><b>9k</b><p>Sahayak, AI for Bharat</p></div>
+    <div class="post card"><b>7.6k</b><p>Claude Code</p></div>
+  </div>
+</div><span class="fig">FIG. 04</span></section>
+
+<!-- 05 WINS -->
+<section class="sec" id="wins"><div class="wrap">
+  <header class="sh"><span class="idx">05</span><h2>Wins</h2><p>hackathon winner</p></header>
+  <div class="wins">
+    <div class="ten">10x</div>
+    <div class="board">
+      <div class="win" style="--r:-4deg;--y:0px"><span>Winner</span><h3>BNB Chain</h3></div>
+      <div class="win" style="--r:5deg;--y:-22px"><span>Winner</span><h3>Circle ProDev</h3></div>
+      <div class="win" style="--r:-3deg;--y:18px"><span class="k">Finalist</span><h3>ETH SEA</h3></div>
+      <div class="win" style="--r:4deg;--y:4px"><span>Accepted</span><h3>NVIDIA Inception</h3></div>
+    </div>
+  </div>
+</div><span class="fig">FIG. 05</span></section>
+
+<!-- 06 CONTACT -->
+<section class="sec contact" id="contact"><div class="wrap">
+  <header class="sh"><span class="idx">06</span><h2>Contact</h2><p>one email away</p><span class="pill" style="margin-left:auto;align-self:center"><i></i>Open to SDE, AI Engineer, FDE roles</span></header>
+  <div class="talk">Let's <em>talk</em></div>
+  <div class="reach">
+    <a class="mail" href="mailto:abhishek@triggerfy.xyz">abhishek@triggerfy.xyz ↗</a>
+    <div class="links"><a href="#contact">GitHub ↗</a><a href="#contact">LinkedIn ↗</a><a href="#contact">X ↗</a></div>
+  </div>
+</div><span class="fig">FIG. 06</span></section>
+
+<!-- footer -->
+<footer class="foot"><div class="wrap">
+  <span>Abhishek Kumar · © 2026</span>
+  <nav aria-label="Footer"><a href="#contact">GitHub</a><a href="#contact">LinkedIn</a><a href="#contact">X</a></nav>
+  <a href="#top">Back to top ↑</a>
+</div></footer>
+
+</div><!-- /site -->
+
+<!-- ================= MOBILE STRIP ================= -->
+<div class="strip">
+  <h2>Mobile strip</h2>
+  <p>Three parts of the same page at 390px wide: About, the Work timeline and one case-study opener. Same markup and styles as above, in their narrow layout.</p>
+  <div class="phones">
+
+    <figure><div class="phone">
+      <section class="sec"><div class="wrap">
+        <header class="sh"><span class="idx">01</span><h2>About</h2><p>who is behind this</p></header>
+        <div class="about-grid">
+          <p class="lede">I am a software engineer who builds <em>full-stack and AI</em> products. After 4 years at Push Chain, I am now building <em>CourseIt</em> and <em>Triggerfy</em>.</p>
+          <div class="facts">
+            <div class="fact card"><b>B.Tech</b><span>DTU</span></div>
+            <div class="fact card"><b>4 years</b><span>at Push Chain</span></div>
+            <div class="fact card"><b>10x</b><span>hackathon winner</span></div>
+            <div class="fact card"><b>Bangalore</b><span>based in</span></div>
+          </div>
+        </div>
+        <div class="sub">What I do</div>
+        <div class="do">
+          <div class="card"><h3>Full-stack</h3><p>Web apps, from database to interface</p></div>
+          <div class="card"><h3>AI products</h3><p>LLM pipelines and multi-agent tutors</p></div>
+          <div class="card"><h3>On-chain</h3><p>DeFi apps, wallets and explorers</p></div>
+        </div>
+        <div class="stack"><b>Stack</b><span>Next.js</span><span>TypeScript</span><span>Node/Fastify</span><span>PostgreSQL</span><span>Python</span><span>LangGraph</span><span>GCP</span><span>Solidity</span></div>
+      </div><span class="fig">FIG. 01</span></section>
+    </div><figcaption><b>M · 01</b> About</figcaption></figure>
+
+    <figure><div class="phone">
+      <section class="sec"><div class="wrap">
+        <header class="sh"><span class="idx">02</span><h2>Work</h2><p>where I have built</p></header>
+        <div class="tl">
+          <a class="row card" href="#courseit">
+            <span class="when">Oct 2026 to now</span>
+            <div><h3>CourseIt</h3><p class="rl">Co-founder &amp; Lead Engineer</p></div>
+            <p class="what">Turns any YouTube playlist into a structured course with quizzes.</p>
+            <div class="stat"><b>5,000+</b><span>learners in 2 weeks</span></div>
+            <span class="go" aria-hidden="true">↓</span>
+          </a>
+          <a class="row card" href="#triggerfy">
+            <span class="when">Sep 2026 to now</span>
+            <div><h3>Triggerfy</h3><p class="rl">Builder<span class="confirm">CONFIRM ROLE</span></p></div>
+            <p class="what">Turns Instagram comments into DMs, contacts and sales.</p>
+            <div class="stat chips"><i>Fastify</i><i>PostgreSQL</i><i>Next.js</i><i>Gemini</i></div>
+            <span class="go" aria-hidden="true">↓</span>
+          </a>
+          <a class="row card past" href="#pushchain">
+            <span class="when">Jul 2022 to Jul 2026</span>
+            <div><h3>Push Chain</h3><p class="rl">Software Engineer</p></div>
+            <p class="what">Web3 communication protocol.</p>
+            <div class="stat"><b>$16M+</b><span>held at peak</span></div>
+            <span class="go" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div><span class="fig">FIG. 02</span></section>
+    </div><figcaption><b>M · 02</b> Work timeline</figcaption></figure>
+
+    <figure><div class="phone">
+      <section class="sec"><div class="wrap" style="padding-top:0">
+        <article class="cs" style="margin-top:0;border-top:0">
+          <p class="lab">02.1 / WORK</p>
+          <h3>CourseIt</h3>
+          <p class="line">Turns any YouTube playlist into a structured course in about a minute.</p>
+          <p class="meta"><i>Co-founder &amp; Lead Engineer</i>·<span>Oct 2026 to now</span></p>
+          <div class="anim"><i class="play"></i><b>Animation plays here</b><span>CourseIt playlist → course animation</span><small>pinned scroll story, then the pipeline diagram</small></div>
+        </article>
+      </div></section>
+    </div><figcaption><b>M · 02.1</b> Case-study opener</figcaption></figure>
+
+  </div>
+</div>
+</body>
+</html>
