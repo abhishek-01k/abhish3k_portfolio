@@ -385,7 +385,8 @@ html.lenis body {
 }
 
 /* Pinned layout. The scene sets data-pinned: the six captions share one cell and the six frames
-   another, so the story plays in a single frame. Later frames cover earlier ones. */
+   another, so the story plays in a single frame. Each frame is its own opaque layer and only the
+   current one is shown. */
 .story[data-pinned] .story-pin {
   height: calc(100svh - 64px);
   justify-content: center;
@@ -407,6 +408,8 @@ html.lenis body {
 }
 .story[data-pinned] .story-win {
   grid-area: 2 / 1;
+  isolation: isolate;
+  background-color: var(--color-paper);
 }
 .story[data-pinned] .story-screen {
   overflow: hidden;

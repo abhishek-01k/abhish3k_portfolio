@@ -60,7 +60,12 @@ const play = (tl: gsap.core.Timeline, win: Element, at: number) => {
   // parts build in one by one
   const parts = all("[data-play]")
   if (parts.length) {
-    tl.from(parts, { autoAlpha: 0, y: 12, duration: 0.3, stagger: 0.14 }, t)
+    tl.fromTo(
+      parts,
+      { autoAlpha: 0, y: 12 },
+      { autoAlpha: 1, y: 0, duration: 0.3, stagger: 0.14 },
+      t
+    )
     t += 0.3 + (parts.length - 1) * 0.14
   }
 
@@ -126,7 +131,13 @@ const pinned = (root: HTMLElement) => {
         { autoAlpha: 1, y: 0, duration: 0.25 },
         t + 0.25
       )
-      tl.from(win, { autoAlpha: 0, duration: 0.3 }, t + 0.1)
+      tl.fromTo(win, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, t + 0.1)
+      tl.fromTo(
+        wins[i - 1],
+        { autoAlpha: 1 },
+        { autoAlpha: 0, duration: 0.1, immediateRender: false },
+        t + 0.4
+      )
       t += 0.5
     }
     t = play(tl, win, t)
