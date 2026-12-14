@@ -19,9 +19,8 @@ export const SITE = {
   location: "Bangalore",
   timezone: "Asia/Kolkata",
   email: "abhishek@triggerfy.xyz",
-  /** 4:5 portrait for About, square crop for the nav avatar and the OG image. */
+  /** 4:5 portrait for the hero and About. */
   photo: "/brand/abhishek.webp",
-  avatar: "/brand/abhishek-avatar.jpg",
   socials: [
     { label: "GitHub", href: "https://github.com/abhishek-01k" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/abhishek-01k/" },

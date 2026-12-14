@@ -1,20 +1,19 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
-import { BrandIcon } from "@/src/components/icons"
+import { BrandIcon, Mark } from "@/src/components/icons"
 import { NAV, SITE } from "@/src/config/constants"
-import { cn, withBasePath } from "@/src/lib/utils"
+import { cn } from "@/src/lib/utils"
 
 const ICON_LINKS = SITE.socials.filter(
   (s) => s.label === "Instagram" || s.label === "GitHub"
 )
 
 /**
- * Fixed top bar: avatar, six section links, two social icons.
+ * Fixed top bar: the mark, six section links, two social icons.
  * Under 768px the links move into a full-screen sheet behind a menu button.
  * The active link follows the scroll.
  */
@@ -65,13 +64,7 @@ export const TopBar = () => {
           onClick={() => setOpen(false)}
           className="flex min-h-11 items-center gap-2.5"
         >
-          <Image
-            src={withBasePath(SITE.avatar)}
-            alt={SITE.name}
-            width={32}
-            height={32}
-            className="size-8 rounded-full border border-ink object-cover"
-          />
+          <Mark />
           <span>{SITE.domain}</span>
         </Link>
 

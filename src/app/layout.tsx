@@ -9,7 +9,7 @@ import "./globals.css"
 import { SmoothScroll } from "@/src/components/smooth-scroll"
 import { TopBar } from "@/src/components/top-bar"
 import { SITE } from "@/src/config/constants"
-import { cn, withBasePath } from "@/src/lib/utils"
+import { cn } from "@/src/lib/utils"
 
 const fontSans = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -25,8 +25,6 @@ const fontMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains",
 })
-
-const siteIcon = withBasePath("/Abhishek_logo.png")
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -48,7 +46,6 @@ export const metadata: Metadata = {
     "Push Chain",
     "Bangalore",
   ],
-  icons: { icon: siteIcon, shortcut: siteIcon, apple: siteIcon },
   openGraph: {
     type: "website",
     url: SITE.url,

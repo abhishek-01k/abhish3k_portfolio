@@ -1,7 +1,6 @@
-import { readFile } from "node:fs/promises"
-import { join } from "node:path"
 import { ImageResponse } from "next/og"
 
+import { MARK } from "@/src/components/icons"
 import { SITE } from "@/src/config/constants"
 
 export const ogSize = { width: 1200, height: 630 }
@@ -66,10 +65,6 @@ export const renderOgImage = async (card?: OgCard) => {
     ])
   ).filter((font): font is Font => font !== null)
 
-  const avatar = await readFile(join(process.cwd(), "public", SITE.avatar))
-    .then((file) => `data:image/jpeg;base64,${file.toString("base64")}`)
-    .catch(() => null)
-
   return new ImageResponse(
     <div
       style={{
@@ -95,16 +90,10 @@ export const renderOgImage = async (card?: OgCard) => {
         }}
       >
         <span style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          {avatar ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={avatar}
-              alt=""
-              width={64}
-              height={64}
-              style={{ borderRadius: 999, border: `1px solid ${INK}` }}
-            />
-          ) : null}
+          <svg width={64} height={64} viewBox="0 0 32 32">
+            <path d={MARK.tile} fill={BLUE} />
+            <path d={MARK.three} fill="none" stroke={PAPER} strokeWidth={4} />
+          </svg>
           {SITE.domain}
         </span>
         <span
