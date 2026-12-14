@@ -185,7 +185,7 @@ export const COURSEIT = {
       { label: "Day 1", lessons: 9 },
       { label: "Day 2", lessons: 5 },
     ],
-    /** The first four lesson titles, as they appear on the course page. */
+    /** The first six lesson titles, as they appear in the plan. */
     firstLessons: [
       { title: "Course Introduction and Micrograd Overview", length: "8m" },
       { title: "Intuition for Derivatives and Gradients", length: "11m" },
@@ -194,6 +194,11 @@ export const COURSEIT = {
         length: "13m",
       },
       { title: "Manual Backpropagation: Simple Expression", length: "19m" },
+      { title: "Manual Backpropagation: Neuron Example", length: "18m" },
+      {
+        title: "Automating Backpropagation with _backward Functions",
+        length: "9m",
+      },
     ],
     /** The video's own YouTube thumbnail, saved locally. */
     thumbnail: "/shots/karpathy-micrograd.jpg",
@@ -208,6 +213,13 @@ export const COURSEIT = {
       question:
         "What is the numerical derivative of the function f(x) = 3x² - 4x + 5 at x = 3, approximated using h = 0.001?",
       options: ["22.0", "14.0", "18.0"],
+      /**
+       * The story's own choices: nothing was answered in the real test.
+       * f'(3) = 6 x 3 - 4 = 14, so it picks 14.0, then ticks off the first
+       * `known` lessons to show what the test is for.
+       */
+      picked: "14.0",
+      known: 2,
       skip: "Skip this question",
       footer: "No score to beat, and no going back.",
     },
@@ -228,11 +240,19 @@ export const COURSEIT = {
       correctLabel: "Correct",
     },
   },
-  /** How it works: one centred card per step, each showing the real screen. */
+  /** How it works: one caption per scene of the story played in one frame. */
   how: [
     {
       title: "Paste a YouTube link",
       line: "Any video or playlist works. This one is Andrej Karpathy's micrograd video.",
+    },
+    {
+      title: "The course builds",
+      line: "About a minute later, the video is a course.",
+    },
+    {
+      title: "Lessons appear",
+      line: "One long video becomes short lessons you can take one at a time.",
     },
     {
       title: "Placement test",

@@ -344,6 +344,124 @@ html.lenis body {
   color: var(--color-blue);
 }
 
+/* ── CourseIt story: one frame, six scenes ──────────────────── */
+/* Stacked by default: every scene is a caption and its own small frame. */
+.story-scenes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px;
+}
+.story-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.story-win {
+  min-height: 0;
+}
+.story-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+}
+.story-row {
+  min-height: 44px;
+  padding-block: 8px;
+}
+.story-echo,
+.story-rail {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .story-scenes {
+    gap: 72px;
+  }
+  .story-scene {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    align-items: center;
+    gap: 48px;
+  }
+}
+
+/* Pinned layout. The scene sets data-pinned: the six captions share one cell and the six frames
+   another, so the story plays in a single frame. Later frames cover earlier ones. */
+.story[data-pinned] .story-pin {
+  height: calc(100svh - 64px);
+  justify-content: center;
+  padding-block: 28px;
+}
+.story[data-pinned] .story-scenes {
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: 760px;
+  margin-top: 20px;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 20px;
+}
+.story[data-pinned] .story-scene {
+  display: contents;
+}
+.story[data-pinned] .story-cap {
+  grid-area: 1 / 1;
+}
+.story[data-pinned] .story-win {
+  grid-area: 2 / 1;
+}
+.story[data-pinned] .story-screen {
+  overflow: hidden;
+}
+.story[data-pinned] .story-echo {
+  display: flex;
+}
+.story[data-pinned] .story-mid {
+  flex: 1 1 0;
+  min-height: 0;
+  justify-content: center;
+}
+/* Rows give way before anything is cut off. */
+.story[data-pinned] .story-row {
+  flex: 0 1 48px;
+  min-height: 28px;
+  padding-block: 0;
+}
+.story[data-pinned] .story-row-tall {
+  flex-basis: 56px;
+  min-height: 40px;
+}
+.story[data-pinned] .story-row-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.story[data-pinned] .story-rail {
+  display: block;
+  flex: none;
+  height: 2px;
+  margin-top: 18px;
+  background: var(--color-grid);
+}
+.story-rail b {
+  display: block;
+  height: 100%;
+  background: var(--color-blue);
+  transform-origin: 0 50%;
+}
+@media (min-width: 1024px) {
+  .story[data-pinned] .story-scenes {
+    max-height: 600px;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 48px;
+  }
+  .story[data-pinned] .story-cap {
+    align-self: center;
+  }
+  .story[data-pinned] .story-win {
+    grid-area: 1 / 2;
+  }
+}
+
 /* ── F3 pipeline ────────────────────────────────────────────── */
 .bn {
   position: absolute;

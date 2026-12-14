@@ -2,9 +2,9 @@ import type { Metadata } from "next"
 
 import { SITE } from "@/src/config/constants"
 import { workHref, type Work } from "@/src/config/work"
+import { CourseItStory } from "@/src/sections/courseit-story"
 import { Footer } from "@/src/sections/footer"
 import { GrowthChart } from "@/src/sections/growth-chart"
-import { CourseItHow } from "@/src/sections/how-courseit"
 import { SimpleHow } from "@/src/sections/how-simple"
 import { TriggerfyHow } from "@/src/sections/how-triggerfy"
 import { Pipeline } from "@/src/sections/pipeline"
@@ -29,7 +29,7 @@ const SCENES: Record<
 > = {
   courseit: {
     lead: <GrowthChart />,
-    before: <CourseItHow />,
+    before: <CourseItStory />,
     after: <Pipeline />,
   },
   triggerfy: { before: <TriggerfyHow /> },

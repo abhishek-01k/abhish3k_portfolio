@@ -19,7 +19,7 @@
  *
  * Elements under [data-overflow-ok] are skipped: the hero construction drawing,
  * the Push Chain card track and marquee (they move sideways on purpose) and the
- * truncated URL in the CourseIt input.
+ * truncated URL and lesson titles in the CourseIt story frame.
  */
 import { spawn } from "node:child_process"
 import { existsSync } from "node:fs"
