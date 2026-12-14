@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>abhish3k.xyz · logo options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* colours copied from src/app/globals.css */
+:root{--paper:#f5f4ef;--ink:#0e1530;--blue:#1f3fd1;--grid:#d9ddf0;--tint:#e1e6fa;--deep:#162c9a;--mut:rgba(14,21,48,.7);
+  --g:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--m:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --ticks:linear-gradient(var(--blue),var(--blue)) 0 0/12px 2px no-repeat,linear-gradient(var(--blue),var(--blue)) 0 0/2px 12px no-repeat,linear-gradient(var(--blue),var(--blue)) 100% 0/12px 2px no-repeat,linear-gradient(var(--blue),var(--blue)) 100% 0/2px 12px no-repeat,linear-gradient(var(--blue),var(--blue)) 0 100%/12px 2px no-repeat,linear-gradient(var(--blue),var(--blue)) 0 100%/2px 12px no-repeat,linear-gradient(var(--blue),var(--blue)) 100% 100%/12px 2px no-repeat,linear-gradient(var(--blue),var(--blue)) 100% 100%/2px 12px no-repeat}
+*{box-sizing:border-box;margin:0;padding:0}
+body{color:var(--ink);font-family:var(--g);-webkit-font-smoothing:antialiased;
+  background:linear-gradient(var(--grid) 2px,transparent 2px) 0 0/128px 128px,linear-gradient(90deg,var(--grid) 2px,transparent 2px) 0 0/128px 128px,linear-gradient(var(--grid) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/32px 32px,var(--paper)}
+svg{display:block}
+.wrap{max-width:1440px;margin:0 auto;padding:64px 20px 96px}
+@media (min-width:1024px){.wrap{padding:96px 64px 128px}}
+.mono{font:500 13px var(--m);letter-spacing:.04em}
+.blue{color:var(--blue)}
+h1{margin-top:16px;font-size:clamp(44px,7vw,88px);font-weight:800;line-height:.95;letter-spacing:-.04em}
+.lede{margin-top:20px;max-width:620px;font-size:19px;line-height:1.4;color:var(--mut)}
+
+/* mark colours: ink parts follow the text colour, blue stays blue */
+.i{fill:currentColor}
+.il{fill:none;stroke:currentColor}
+.b{fill:var(--blue)}
+.bl{fill:none;stroke:var(--blue)}
+.pl{fill:none;stroke:var(--paper)}
+.m240{width:240px;height:240px}
+.m28{width:28px;height:28px;flex:none}
+
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,600px),1fr));gap:32px;margin-top:64px}
+.opt{container-type:inline-size;display:flex;flex-direction:column;gap:16px;min-width:0;padding:20px;border:1px solid var(--ink);background:var(--ticks),var(--paper)}
+.opt-h{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:baseline;padding:4px 4px 8px}
+.opt-h h2{font-size:30px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.opt-h p{grid-column:2/-1;font-size:17px;line-height:1.35;color:var(--mut)}
+.pick{align-self:center;border:1px solid var(--blue);border-radius:99px;padding:5px 11px;font:500 11px var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.file{grid-column:2/-1;font:400 12px var(--m);color:var(--mut)}
+
+.on-paper{background-color:var(--paper);color:var(--ink)}
+.on-ink{background-color:var(--ink);color:var(--paper)}
+.cap{font:500 10px var(--m);letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+
+.big{display:flex;flex-wrap:wrap;gap:16px}
+.pane{position:relative;flex:1 1 256px;display:grid;place-items:center;min-width:0;padding:24px 0;border:1px solid var(--ink);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px;background-position:center}
+.pane.on-paper{--line:var(--grid)}
+.pane.on-ink{--line:rgba(245,244,239,.08)}
+.pane .cap{position:absolute;left:10px;bottom:8px}
+
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px;padding:0 20px;border:1px solid var(--ink);font:500 13px var(--m);overflow:hidden}
+.lock{display:flex;align-items:center;gap:10px}
+.links{display:none;gap:24px;opacity:.7;white-space:nowrap}
+@container (min-width:520px){.links{display:flex}}
+
+/* favicons: line marks sit on a paper square so they hold up on a dark tab; the 3 fills the square */
+.favs{display:flex;flex-wrap:wrap;gap:16px}
+.tab{flex:1 1 256px;display:flex;align-items:center;gap:16px;min-width:0;height:64px;padding:0 20px;border:1px solid var(--ink)}
+.tab.on-paper{background-color:var(--tint)}
+.fav{flex:none;display:grid;place-items:center;background:var(--paper);color:var(--ink)}
+.fav svg{width:81.25%;height:81.25%}
+.fav.bleed svg{width:100%;height:100%}
+.f32{width:32px;height:32px}
+.f16{width:16px;height:16px}
+.tab .cap{margin-left:auto;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<!-- The six marks. Each is drawn on a 32 by 32 grid; the same shapes are saved in logos/<name>.svg -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="m-ak-monogram" viewBox="0 0 32 32">
+    <path class="i" d="M14 4h4v24h-4z"/>
+    <path class="i" d="M13.6 4H18L6.4 28H2z"/>
+    <path class="i" d="M18 12.82 24.6 4h5L18 19.5z"/>
+    <path class="i" d="M18.9 17.39 21.5 13.92 29.85 28H25.2z"/>
+    <path class="b" d="M10.75 19H14v3H9.3z"/>
+  </symbol>
+  <symbol id="m-three" viewBox="0 0 32 32">
+    <path class="b" d="M0 0h32v32H0z"/>
+    <path class="pl" stroke-width="4" d="M8.5 6.5H17a4.75 4.75 0 0 1 0 9.5h-4.5M17 16a4.75 4.75 0 0 1 0 9.5H8.5"/>
+  </symbol>
+  <symbol id="m-crosshair" viewBox="0 0 32 32">
+    <path class="bl" stroke-width="2.5" d="M16 1v30M1 16h30"/>
+    <circle class="il" cx="16" cy="16" r="9" stroke-width="3"/>
+  </symbol>
+  <symbol id="m-prompt" viewBox="0 0 32 32">
+    <path class="il" stroke-width="4" d="M5 7l10 9-10 9"/>
+    <path class="b" d="M18 23h11v4H18z"/>
+  </symbol>
+  <symbol id="m-dividers" viewBox="0 0 32 32">
+    <path class="bl" stroke-width="3" d="M11.5 21.5q4.5 3.5 9 0"/>
+    <path class="i" d="M14.75 1h2.5v4.5h-2.5z"/>
+    <path class="i" d="M13.5 8h4L8.7 30h-4z"/>
+    <path class="i" d="M14.5 8h4l8.8 22h-4z"/>
+    <circle class="b" cx="16" cy="8" r="3.5"/>
+  </symbol>
+  <symbol id="m-framed-a" viewBox="0 0 32 32">
+    <path class="bl" stroke-width="2.5" d="M1.25 9V1.25H9M23 1.25h7.75V9M30.75 23v7.75H23M9 30.75H1.25V23"/>
+    <circle class="il" cx="15.5" cy="16" r="5.5" stroke-width="4"/>
+    <path class="i" d="M19.5 8.5h4v15h-4z"/>
+  </symbol>
+</svg>
+
+<main class="wrap">
+  <p class="mono blue">abhish3k.xyz · logo options</p>
+  <h1>Six logo marks</h1>
+  <p class="lede">Each mark is shown at 240px, at 28px in the top bar and as a favicon, on paper and on ink. Nothing on the site has changed yet.</p>
+
+  <div class="opts">
+
+    <article class="opt" id="ak-monogram">
+      <header class="opt-h">
+        <span class="mono blue">01</span>
+        <h2>AK monogram</h2>
+        <p>A and K share one upright. The crossbar of the A is the only blue.</p>
+        <span class="file">logos/ak-monogram.svg</span>
+      </header>
+      <div class="big">
+        <figure class="pane on-paper"><svg class="m240" role="img" aria-label="AK monogram on paper"><use href="#m-ak-monogram"/></svg><figcaption class="cap">240px · paper</figcaption></figure>
+        <figure class="pane on-ink"><svg class="m240" role="img" aria-label="AK monogram on ink"><use href="#m-ak-monogram"/></svg><figcaption class="cap">240px · ink</figcaption></figure>
+      </div>
+      <div class="bar on-paper"><span class="lock"><svg class="m28" aria-hidden="true"><use href="#m-ak-monogram"/></svg><span>abhish3k.xyz</span></span><span class="links"><span>About</span><span>Work</span><span>Projects</span><span>Contact</span></span></div>
+      <div class="bar on-ink"><span class="lock"><svg class="m28" aria-hidden="true"><use href="#m-ak-monogram"/></svg><span>abhish3k.xyz</span></span><span class="links"><span>About</span><span>Work</span><span>Projects</span><span>Contact</span></span></div>
+      <div class="favs">
+        <div class="tab on-paper"><span class="fav f32"><svg aria-hidden="true"><use href="#m-ak-monogram"/></svg></span><span class="fav f16"><svg aria-hidden="true"><use href="#m-ak-monogram"/></svg></span><span class="cap">Favicon 32 · 16</span></div>
+        <div class="tab on-ink"><span class="fav f32"><svg aria-hidden="true"><use href="#m-ak-monogram"/></svg></span><span class="fav f16"><svg aria-hidden="true"><use href="#m-ak-monogram"/></svg></span><span class="cap">Favicon 32 · 16</span></div>
+      </div>
+    </article>
+
+    <article class="opt" id="three">
+      <header class="opt-h">
+        <span class="mono blue">02</span>
+        <h2>The 3</h2>
+        <span class="pick">Recommended</span>
+        <p>The 3 that replaces the e in abhish3k, on a blue tile.</p>
+        <span class="file">logos/three.svg</span>
+      </header>
+      <div class="big">
+        <figure class="pane on-paper"><svg class="m240" role="img" aria-label="The 3 on paper"><use href="#m-three"/></svg><figcaption class="cap">240px · paper</figcaption></figure>
+        <figure class="pane on-ink"><svg class="m240" role="img" aria-label="The 3 on ink"><use href="#m-three"/></svg><figcaption class="cap">240px · ink</figcaption></figure>
+      </div>
+      <div class="bar on-paper"><span class="lock"><svg class="m28" aria-hidden="true"><use href="#m-three"/></svg><span>abhish3k.xyz</span></span><span class="links"><span>About</span><span>Work</span><span>Projects</span><span>Contact</span></span></div>
+      <div class="bar on-ink"><span class="lock"><svg class="m28" aria-hidden="true"><use href="#m-three"/></svg><span>abhish3k.xyz</span></span><span class="links"><span>About</span><span>Work</span><span>Projects</span><span>Contact</span></span></div>
+      <div class="favs">
+        <div class="tab on-paper"><span class="fav bleed f32"><svg aria-hidden="true"><use href="#m-three"/></svg></span><span class="fav bleed f16"><svg aria-hidden="true"><use href="#m-three"/></svg></span><span class="cap">Favicon 32 · 16</span></div>
+        <div class="tab on-ink"><span class="fav bleed f32"><svg aria-hidden="true"><use href="#m-three"/></svg></span><span class="fav bleed f16"><svg aria-hidden="true"><use href="#m-three"/></svg></span><span class="cap">Favicon 32 · 16</span></div>
+      </div>
+    </article>
+
+    <article class="opt" id="crosshair">
+      <header class="opt-h">
+        <span class="mono blue">03</span>
+        <h2>Crosshair</h2>
+        <p>The registration mark that follows the cursor on the site: one ring, one cross.</p>
+        <span class="file">logos/crosshair.svg</span>
+      </header>
+      <div class="big">
+        <figure class="pane on-paper"><svg class="m240" role="img" aria-label="Crosshair on paper"><use href="#m-crosshair"/></svg><figcaption class="cap">240px · paper</figcaption></figure>
+        <figure class="pane on-ink"><svg class="m240" role="img" aria-label="Crosshair on ink"><use href="#m-crosshair"/></svg><figcaption class="cap">240px · ink</figcaption></figure>
+      </div>
+      <div class="bar on-paper"><span class="lock"><svg class="m28" aria-hidden="true"><use href="#m-crosshair"/></svg><span>abhish3k.xyz</span></span><span class="links"><span>About</span><span>Work</span><span>Projects</span><span>Contact</span></span></div>
+      <div class="bar on-ink"><span class="lock"><svg class="m28" aria-hidden="true"><use href="#m-crosshair"/></svg><span>abhish3k.xyz</span></span><span class="links"><span>About</span><span>Work</span><span>Projects</span><span>Contact</span></span></div>
+      <div class="favs">
+        <div class="tab on-paper"><span class="fav f32"><svg aria-hidden="true"><use href="#m-crosshair"/></svg></span><span class="fav f16"><svg aria-hidden="true"><use href="#m-crosshair"/></svg></span><span class="cap">Favicon 32 · 16</span></div>
+        <div class="tab on-ink"><span class="fav f32"><svg aria-hidden="true"><use href="#m-crosshair"/></svg></span><span class="fav f16"><svg aria-hidden="true"><use href="#m-crosshair"/></svg></span><span class="cap">Favicon 32 · 16</span></div>
+      </div>
+    </article>
+
+    <article class="opt" id="prompt">
+      <header class="opt-h">
+        <span class="mono blue">04</span>
+        <h2>Prompt</h2>
+        <p>A terminal prompt: the chevron in ink, the cursor in blue.</p>
+        <span class="file">logos/prompt.svg</span>
+      </header>
+      <div class="big">
+        <figure class="pane on-paper"><svg class="m240" role="img" aria-label="Prompt on paper"><use href="#m-prompt"/></svg><figcaption class="cap">240px · paper</figcaption></figure>
+        <figure class="pane on-ink"><svg class="m240" role="img" aria-label="Prompt on ink"><use href="#m-prompt"/></svg><figcaption class="cap">240px · ink</figcaption></figure>
+      </div>
+      <div class="bar on-paper"><span class="lock"><svg class="m28" aria-hidden="true"><use href="#m-prompt"/></svg><span>abhish3k.xyz</span></span><span class="links"><span>About</span><span>Work</span><span>Projects</span><span>Contact</span></span></div>
+      <div class="bar on-ink"><span class="lock"><svg class="m28" aria-hidden="true"><use href="#m-prompt"/></svg><span>abhish3k.xyz</span></span><span class="links"><span>About</span><span>Work</span><span>Projects</span><span>Contact</span></span></div>
+      <div class="favs">
+        <div class="tab on-paper"><span class="fav f32"><svg aria-hidden="true"><use href="#m-prompt"/></svg></span><span class="fav f16"><svg aria-hidden="true"><use href="#m-prompt"/></svg></span><span class="cap">Favicon 32 · 16</span></div>
+        <div class="tab on-ink"><span class="fav f32"><svg aria-hidden="true"><use href="#m-prompt"/></svg></span><span class="fav f16"><svg aria-hidden="true"><use href="#m-prompt"/></svg></span><span class="cap">Favicon 32 · 16</span></div>
+      </div>
+    </article>
+
+    <article class="opt" id="dividers">
+      <header class="opt-h">
+        <span class="mono blue">05</span>
+        <h2>Dividers</h2>
+        <p>The letter A drawn as a pair of drafting dividers. The arc they draw is its crossbar.</p>
+        <span class="file">logos/dividers.svg</span>
+      </header>
+      <div class="big">
+        <figure class="pane on-paper"><svg class="m240" role="img" aria-label="Dividers on paper"><use href="#m-dividers"/></svg><figcaption class="cap">240px · paper</figcaption></figure>
+        <figure class="pane on-ink"><svg class="m240" role="img" aria-label="Dividers on ink"><use href="#m-dividers"/></svg><figcaption class="cap">240px · ink</figcaption></figure>
+      </div>
+      <div class="bar on-paper"><span class="lock"><svg class="m28" aria-hidden="true"><use href="#m-dividers"/></svg><span>abhish3k.xyz</span></span><span class="links"><span>About</span><span>Work</span><span>Projects</span><span>Contact</span></span></div>
+      <div class="bar on-ink"><span class="lock"><svg class="m28" aria-hidden="true"><use href="#m-dividers"/></svg><span>abhish3k.xyz</span></span><span class="links"><span>About</span><span>Work</span><span>Projects</span><span>Contact</span></span></div>
+      <div class="favs">
+        <div class="tab on-paper"><span class="fav f32"><svg aria-hidden="true"><use href="#m-dividers"/></svg></span><span class="fav f16"><svg aria-hidden="true"><use href="#m-dividers"/></svg></span><span class="cap">Favicon 32 · 16</span></div>
+        <div class="tab on-ink"><span class="fav f32"><svg aria-hidden="true"><use href="#m-dividers"/></svg></span><span class="fav f16"><svg aria-hidden="true"><use href="#m-dividers"/></svg></span><span class="cap">Favicon 32 · 16</span></div>
+      </div>
+    </article>
+
+    <article class="opt" id="framed-a">
+      <header class="opt-h">
+        <span class="mono blue">06</span>
+        <h2>Framed a</h2>
+        <p>A lowercase a inside the blue corner ticks that every card on the site has.</p>
+        <span class="file">logos/framed-a.svg</span>
+      </header>
+      <div class="big">
+        <figure class="pane on-paper"><svg class="m240" role="img" aria-label="Framed a on paper"><use href="#m-framed-a"/></svg><figcaption class="cap">240px · paper</figcaption></figure>
+        <figure class="pane on-ink"><svg class="m240" role="img" aria-label="Framed a on ink"><use href="#m-framed-a"/></svg><figcaption class="cap">240px · ink</figcaption></figure>
+      </div>
+      <div class="bar on-paper"><span class="lock"><svg class="m28" aria-hidden="true"><use href="#m-framed-a"/></svg><span>abhish3k.xyz</span></span><span class="links"><span>About</span><span>Work</span><span>Projects</span><span>Contact</span></span></div>
+      <div class="bar on-ink"><span class="lock"><svg class="m28" aria-hidden="true"><use href="#m-framed-a"/></svg><span>abhish3k.xyz</span></span><span class="links"><span>About</span><span>Work</span><span>Projects</span><span>Contact</span></span></div>
+      <div class="favs">
+        <div class="tab on-paper"><span class="fav f32"><svg aria-hidden="true"><use href="#m-framed-a"/></svg></span><span class="fav f16"><svg aria-hidden="true"><use href="#m-framed-a"/></svg></span><span class="cap">Favicon 32 · 16</span></div>
+        <div class="tab on-ink"><span class="fav f32"><svg aria-hidden="true"><use href="#m-framed-a"/></svg></span><span class="fav f16"><svg aria-hidden="true"><use href="#m-framed-a"/></svg></span><span class="cap">Favicon 32 · 16</span></div>
+      </div>
+    </article>
+
+  </div>
+</main>
+</body>
+</html>

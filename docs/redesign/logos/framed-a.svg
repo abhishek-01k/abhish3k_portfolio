@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Lowercase a inside corner ticks">
+  <path fill="none" stroke="#1f3fd1" stroke-width="2.5" d="M1.25 9V1.25H9M23 1.25h7.75V9M30.75 23v7.75H23M9 30.75H1.25V23"/>
+  <circle cx="15.5" cy="16" r="5.5" fill="none" stroke="#0e1530" stroke-width="4"/>
+  <path fill="#0e1530" d="M19.5 8.5h4v15h-4z"/>
+</svg>
